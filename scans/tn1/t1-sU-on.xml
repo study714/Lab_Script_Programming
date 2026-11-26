@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Wed Nov 25 10:53:48 2026 as: /usr/lib/nmap/nmap -n -sU -Pn -p 53,123,161,9999 -&#45;reason -oA scans/tn1/t1-sU-on 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sU -Pn -p 53,123,161,9999 -&#45;reason -oA scans/tn1/t1-sU-on 192.168.56.20" start="1795622028" startstr="Wed Nov 25 10:53:48 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="4" services="53,123,161,9999"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795622028" endtime="1795622029"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="123"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="ntp" method="table" conf="3"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="9999"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="distinct" method="table" conf="3"/></port>
+</ports>
+<times srtt="580" rttvar="3903" to="100000"/>
+</host>
+<runstats><finished time="1795622029" timestr="Wed Nov 25 10:53:49 2026" summary="Nmap done at Wed Nov 25 10:53:49 2026; 1 IP address (1 host up) scanned in 1.55 seconds" elapsed="1.55" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

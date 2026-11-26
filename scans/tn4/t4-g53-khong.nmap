@@ -1,0 +1,9 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:11:39 2026 as: /usr/lib/nmap/nmap -n -Pn --reason -sS -p 6379 -oA scans/tn4/t4-g53-khong 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00036s latency).
+
+PORT     STATE    SERVICE REASON
+6379/tcp filtered redis   no-response
+MAC Address: 00:50:56:3A:56:20 (VMware)
+
+# Nmap done at Wed Nov 25 11:11:40 2026 -- 1 IP address (1 host up) scanned in 0.38 seconds

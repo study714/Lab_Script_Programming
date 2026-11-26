@@ -1,0 +1,63 @@
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-11-25 10:59 -0500
+NSOCK INFO [0.1030s] nsock_iod_new2(): nsock_iod_new (IOD #1)
+NSOCK INFO [0.2340s] nsock_connect_tcp(): TCP connection requested to 192.168.56.20:21 (IOD #1) (timeout: 1000ms) EID 8
+NSOCK INFO [0.2350s] nsock_trace_handler_callback(): Callback: CONNECT SUCCESS for EID 8 [192.168.56.20:21]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | CONNECT
+NSOCK INFO [0.2350s] nsock_read(): Read request from IOD #1 [192.168.56.20:21] (timeout: 9000ms) EID 18
+NSOCK INFO [0.2370s] nsock_trace_handler_callback(): Callback: READ SUCCESS for EID 18 [192.168.56.20:21] (20 bytes): 220 (vsFTPd 3.0.3)..
+NSE: TCP 192.168.56.10:58018 < 192.168.56.20:21 | 00000000: 32 32 30 20 28 76 73 46 54 50 64 20 33 2e 30 2e 220 (vsFTPd 3.0.
+00000010: 33 29 0d 0a                                     3)  
+
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | 00000000: 55 53 45 52 20 61 6e 6f 6e 79 6d 6f 75 73 0d 0a USER anonymous  
+
+NSOCK INFO [0.2370s] nsock_write(): Write request for 16 bytes to IOD #1 EID 27 [192.168.56.20:21]
+NSOCK INFO [0.2380s] nsock_trace_handler_callback(): Callback: WRITE SUCCESS for EID 27 [192.168.56.20:21]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | SEND
+NSOCK INFO [0.2380s] nsock_read(): Read request from IOD #1 [192.168.56.20:21] (timeout: 9000ms) EID 34
+NSOCK INFO [0.2400s] nsock_trace_handler_callback(): Callback: READ SUCCESS for EID 34 [192.168.56.20:21] (23 bytes): 230 Login successful...
+NSE: TCP 192.168.56.10:58018 < 192.168.56.20:21 | 00000000: 32 33 30 20 4c 6f 67 69 6e 20 73 75 63 63 65 73 230 Login succes
+00000010: 73 66 75 6c 2e 0d 0a                            sful.  
+
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | 00000000: 50 41 53 56 0d 0a                               PASV  
+
+NSOCK INFO [0.2410s] nsock_write(): Write request for 6 bytes to IOD #1 EID 43 [192.168.56.20:21]
+NSOCK INFO [0.2410s] nsock_trace_handler_callback(): Callback: WRITE SUCCESS for EID 43 [192.168.56.20:21]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | SEND
+NSOCK INFO [0.2420s] nsock_read(): Read request from IOD #1 [192.168.56.20:21] (timeout: 9000ms) EID 50
+NSOCK INFO [0.2420s] nsock_trace_handler_callback(): Callback: READ SUCCESS for EID 50 [192.168.56.20:21] (51 bytes): 227 Entering Passive Mode (192,168,56,20,82,110)...
+NSE: TCP 192.168.56.10:58018 < 192.168.56.20:21 | 227 Entering Passive Mode (192,168,56,20,82,110).
+
+NSOCK INFO [0.2420s] nsock_iod_new2(): nsock_iod_new (IOD #2)
+NSOCK INFO [0.2430s] nsock_connect_tcp(): TCP connection requested to 192.168.56.20:21102 (IOD #2) (timeout: 30000ms) EID 56
+NSOCK INFO [0.2430s] nsock_trace_handler_callback(): Callback: CONNECT SUCCESS for EID 56 [192.168.56.20:21102]
+NSE: TCP 192.168.56.10:47584 > 192.168.56.20:21102 | CONNECT
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | 00000000: 4c 49 53 54 0d 0a                               LIST  
+
+NSOCK INFO [0.2440s] nsock_write(): Write request for 6 bytes to IOD #1 EID 67 [192.168.56.20:21]
+NSOCK INFO [0.2440s] nsock_trace_handler_callback(): Callback: WRITE SUCCESS for EID 67 [192.168.56.20:21]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | SEND
+NSOCK INFO [0.2440s] nsock_read(): Read request from IOD #2 [192.168.56.20:21102] (timeout: 30000ms) EID 74
+NSOCK INFO [0.2450s] nsock_trace_handler_callback(): Callback: READ SUCCESS for EID 74 [192.168.56.20:21102] (61 bytes): drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub..
+NSE: TCP 192.168.56.10:47584 < 192.168.56.20:21102 | drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
+
+NSOCK INFO [0.2460s] nsock_read(): Read request from IOD #2 [192.168.56.20:21102] (timeout: 30000ms) EID 82
+NSOCK INFO [0.2460s] nsock_trace_handler_callback(): Callback: READ EOF for EID 82 [192.168.56.20:21102]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | 00000000: 51 55 49 54 0d 0a                               QUIT  
+
+NSOCK INFO [0.2460s] nsock_write(): Write request for 6 bytes to IOD #1 EID 91 [192.168.56.20:21]
+NSOCK INFO [0.2470s] nsock_trace_handler_callback(): Callback: WRITE SUCCESS for EID 91 [192.168.56.20:21]
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | SEND
+NSE: TCP 192.168.56.10:47584 > 192.168.56.20:21102 | CLOSE
+NSOCK INFO [0.2470s] nsock_iod_delete(): nsock_iod_delete (IOD #2)
+NSE: TCP 192.168.56.10:58018 > 192.168.56.20:21 | CLOSE
+NSOCK INFO [0.2480s] nsock_iod_delete(): nsock_iod_delete (IOD #1)
+Nmap scan report for 192.168.56.20
+Host is up (0.00068s latency).
+
+PORT   STATE SERVICE
+21/tcp open  ftp
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
+MAC Address: 00:50:56:3A:56:20 (VMware)
+
+Nmap done: 1 IP address (1 host up) scanned in 0.25 seconds

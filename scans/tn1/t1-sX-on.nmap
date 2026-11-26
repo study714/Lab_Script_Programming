@@ -1,0 +1,15 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:46 2026 as: /usr/lib/nmap/nmap -n -sX -Pn -p 21,22,80,443,1883,6379,8888 --reason -oA scans/tn1/t1-sX-on 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00057s latency).
+
+PORT     STATE         SERVICE        REASON
+21/tcp   open|filtered ftp            no-response
+22/tcp   open|filtered ssh            no-response
+80/tcp   open|filtered http           no-response
+443/tcp  open|filtered https          no-response
+1883/tcp open|filtered mqtt           no-response
+6379/tcp open|filtered redis          no-response
+8888/tcp open|filtered sun-answerbook no-response
+MAC Address: 00:50:56:3A:56:20 (VMware)
+
+# Nmap done at Wed Nov 25 10:53:47 2026 -- 1 IP address (1 host up) scanned in 1.39 seconds

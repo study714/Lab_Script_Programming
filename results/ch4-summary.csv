@@ -1,0 +1,8 @@
+ID,cau_hinh_yeu,phat_hien_boi,ket_luan,duong_tinh_gia,ghi_chu
+W1,FTP ẩn danh,ftp-anon (default); ftp-anon (safe); ftp-anon (dich_vu),đúng,không,
+W2,SSH mật khẩu + CBC/hmac-sha1,ssh-auth-methods + ssh2-enum-algos (dich_vu),đúng,không,
+W3,Apache 2.4.49 + Indexes,vulners + http-enum (vuln); vulners + http-enum (dich_vu),đúng,không,
+W4,TLS 1.0/1.1,ssl-enum-ciphers (dich_vu),đúng,không,
+W5,MQTT ẩn danh,mqtt-subscribe (default); mqtt-subscribe (safe); mqtt-subscribe (vuln); mqtt-subscribe (dich_vu); mqtt-anon (tự viết) (tu_viet),đúng,không,
+W6,Redis không mật khẩu sau luật ufw sai,,bỏ_sót,không,"redis-info không chạy vì cổng filtered — bỏ sót do giới hạn của -g, không phải lỗi dựng lab (R5)"
+W7,SNMP community public,snmp-sysdescr + snmp-netstat + snmp-processes (default); snmp-sysdescr + snmp-netstat + snmp-processes (safe); -sV (snmp probe) (vuln); snmp-sysdescr (dich_vu),đúng,không,

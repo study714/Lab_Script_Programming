@@ -1,0 +1,7 @@
+nhom,so_W_dung,so_W_mot_phan,so_W,ty_le_dung_phan_tram,ghi_chu
+default,3,1,7,42.9,
+safe,3,2,7,42.9,
+vuln,3,0,7,42.9,
+dich_vu,6,0,7,85.7,
+tu_viet,1,0,1,100.0,chỉ 1/7 W được chấm — không so sánh với các nhóm x/7
+tong (bat ky nhom nao),6,0,7,85.7,

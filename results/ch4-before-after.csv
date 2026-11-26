@@ -1,0 +1,18 @@
+chi_so,truoc,sau
+Cổng TCP open (7 cổng lab),5,5
+W1 ftp-anon: cho đăng nhập ẩn danh,có,không
+W2 ssh-auth-methods: có password,có,không
+W2 ssh2-enum-algos: có *-cbc,có,không
+W2 ssh2-enum-algos: có hmac-sha1,có,không
+W3 phiên bản Apache,2.4.49,2.4.62
+W3 http-enum: /files/ liệt kê thư mục,có,không
+W3 vulners: CVE-2021-41773,có,không
+W4 ssl-enum-ciphers: có TLSv1.0/1.1,có,không
+W4 ssl-enum-ciphers: least strength,F,A
+W5 mqtt-anon (tự viết): anonymous_allowed,có,không
+W5 mqtt-subscribe: đọc được lab/sensor/temp,có,không
+W6 trạng thái 6379/tcp,filtered,filtered
+W7 -sV thấy community public,có,không
+vulners: số dòng CVE (mọi cổng),215,188
+vulners: số CVE khác nhau (mọi cổng),164,132
+Thời gian quét (s),29.85,26.84

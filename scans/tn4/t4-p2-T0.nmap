@@ -1,0 +1,10 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:08:47 2026 as: /usr/lib/nmap/nmap -n -Pn --reason -sS -T0 -p 21,22 -oA scans/tn4/t4-p2-T0 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00046s latency).
+
+PORT   STATE SERVICE REASON
+21/tcp open  ftp     syn-ack ttl 64
+22/tcp open  ssh     syn-ack ttl 64
+MAC Address: 00:50:56:3A:56:20 (VMware)
+
+# Nmap done at Wed Nov 25 11:23:47 2026 -- 1 IP address (1 host up) scanned in 900.29 seconds

@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:23 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21,8888 --packet-trace --reason -oA scans/tn1/t1-trace-off 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp///, 8888/closed/tcp//sun-answerbook///
+# Nmap done at Wed Nov 25 10:53:23 2026 -- 1 IP address (1 host up) scanned in 0.18 seconds

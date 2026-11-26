@@ -1,0 +1,21 @@
+#cloud-config
+# Máy mục tiêu của lab (Ubuntu Server 24.04 cloud image) — cấu hình lần khởi động đầu.
+# __SSH_KEY__ được make-vms.sh thay bằng khóa công khai của máy thật.
+hostname: ubuntu-target
+fqdn: ubuntu-target.lab
+manage_etc_hosts: true
+timezone: Asia/Ho_Chi_Minh
+users:
+  - name: labuser
+    gecos: Lab User
+    groups: [sudo]
+    shell: /bin/bash
+    # Chỉ dùng trong lab cô lập: sudo không mật khẩu để tự động hóa T3–T5.
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: false
+    # Mật khẩu lab: Abc@1234 (W2 cần SSH cho đăng nhập bằng mật khẩu)
+    passwd: "$6$nmaplab26$m/ufAQ8uTlrIiIrlNry2htGFgqj.Z9lDleEO74B45gFZrRa0fZtJN6XZ7bv12wK7fdLBdw.FIjTP.uSclSIqL0"
+    ssh_authorized_keys:
+      - __SSH_KEY__
+ssh_pwauth: true
+package_update: false

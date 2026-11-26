@@ -1,0 +1,5 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:11 2026 as: /usr/lib/nmap/nmap -n -sn --reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24
+Host: 192.168.56.1 ()	Status: Up
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.10 ()	Status: Up
+# Nmap done at Wed Nov 25 10:53:13 2026 -- 256 IP addresses (3 hosts up) scanned in 1.91 seconds

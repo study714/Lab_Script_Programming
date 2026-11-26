@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:18 2026 as: /usr/lib/nmap/nmap -n -sT -Pn -p 21,22,80,443,1883,6379,8888 --reason -oA scans/tn1/t1-sT-off 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp///, 22/open/tcp//ssh///, 80/open/tcp//http///, 443/open/tcp//https///, 1883/open/tcp//mqtt///, 6379/open/tcp//redis///, 8888/closed/tcp//sun-answerbook///
+# Nmap done at Wed Nov 25 10:53:18 2026 -- 1 IP address (1 host up) scanned in 0.04 seconds

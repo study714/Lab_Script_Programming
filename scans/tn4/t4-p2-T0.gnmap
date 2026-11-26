@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:08:47 2026 as: /usr/lib/nmap/nmap -n -Pn --reason -sS -T0 -p 21,22 -oA scans/tn4/t4-p2-T0 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp///, 22/open/tcp//ssh///
+# Nmap done at Wed Nov 25 11:23:47 2026 -- 1 IP address (1 host up) scanned in 900.29 seconds

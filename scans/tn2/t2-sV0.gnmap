@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:55:06 2026 as: /usr/lib/nmap/nmap -n -sV --version-intensity 0 -Pn -p 21,22,80,443,1883,6379,8888 --reason -oA scans/tn2/t2-sV0 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp//vsftpd 3.0.3/, 22/open/tcp//ssh//OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)/, 80/open/tcp//http//Apache httpd 2.4.49 ((Unix))/, 443/open/tcp//ssl|http//nginx 1.27.5/, 1883/open/tcp//mqtt///, 6379/filtered/tcp//redis///, 8888/filtered/tcp//sun-answerbook///
+# Nmap done at Wed Nov 25 10:55:20 2026 -- 1 IP address (1 host up) scanned in 13.81 seconds

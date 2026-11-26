@@ -1,0 +1,8 @@
+port,sS-off,sS-on,sT-off,sT-on,sA-off,sA-on,sF-off,sF-on,sN-off,sN-on,sX-off,sX-on
+21,open,open,open,open,unfiltered,unfiltered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+22,open,open,open,open,unfiltered,unfiltered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+80,open,open,open,open,unfiltered,unfiltered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+443,open,open,open,open,unfiltered,unfiltered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+1883,open,open,open,open,unfiltered,unfiltered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+6379,open,filtered,open,filtered,unfiltered,filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered,open|filtered
+8888,closed,filtered,closed,filtered,unfiltered,filtered,closed,open|filtered,closed,open|filtered,closed,open|filtered

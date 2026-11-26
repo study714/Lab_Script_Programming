@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:56:02 2026 as: /usr/lib/nmap/nmap -n -sU -sV -Pn -p 161 --reason -oA scans/tn2/t2-sUV 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 161/open/udp//snmp//SNMPv1 server; net-snmp SNMPv3 server (public)/
+# Nmap done at Wed Nov 25 10:56:02 2026 -- 1 IP address (1 host up) scanned in 0.66 seconds

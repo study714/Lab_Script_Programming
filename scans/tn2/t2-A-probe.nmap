@@ -1,0 +1,124 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:57:25 2026 as: /usr/lib/nmap/nmap -n -A -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 -sS -sU --reason -oA scans/tn2/t2-A-probe 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00063s latency).
+
+PORT     STATE    SERVICE                  REASON              VERSION
+21/tcp   open     ftp                      syn-ack ttl 64      vsftpd 3.0.3
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to 192.168.56.10
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      At session startup, client count was 1
+|      vsFTPd 3.0.3 - secure, fast, stable
+|_End of status
+22/tcp   open     ssh                      syn-ack ttl 64      OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
+|_  256 91:8d:3a:53:5c:b2:2a:e4:ee:c2:b7:bd:ae:0a:fc:b6 (ED25519)
+80/tcp   open     http                     syn-ack ttl 64      Apache httpd 2.4.49 ((Unix))
+|_http-title: Lab Nmap
+|_http-server-header: Apache/2.4.49 (Unix)
+| http-methods: 
+|_  Potentially risky methods: TRACE
+443/tcp  open     ssl/http                 syn-ack ttl 64      nginx 1.27.5
+|_ssl-date: TLS randomness does not represent time
+| tls-alpn: 
+|   http/1.1
+|   http/1.0
+|_  http/0.9
+|_http-server-header: nginx/1.27.5
+|_http-title: Welcome to nginx!
+| ssl-cert: Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
+| Not valid before: 2026-11-25T15:49:39
+|_Not valid after:  2027-11-25T15:49:39
+1883/tcp open     mosquitto version 2.0.23 syn-ack ttl 64
+| mqtt-subscribe: 
+|   Topics and their most recent payloads: 
+|     $SYS/broker/load/publish/received/5min: 0.20
+|     $SYS/broker/clients/active: 1
+|     $SYS/broker/publish/messages/received: 1
+|     $SYS/broker/load/bytes/sent/5min: 980.47
+|     $SYS/broker/clients/maximum: 3
+|     $SYS/broker/load/bytes/received/5min: 35.89
+|     $SYS/broker/load/bytes/sent/15min: 387.02
+|     $SYS/broker/load/publish/received/1min: 0.06
+|     $SYS/broker/load/connections/1min: 2.20
+|     $SYS/broker/clients/inactive: 2
+|     $SYS/broker/bytes/sent: 7479
+|     $SYS/broker/clients/connected: 1
+|     $SYS/broker/load/publish/dropped/15min: 0.00
+|     lab/sensor/temp: 23.5
+|     $SYS/broker/version: mosquitto version 2.0.23
+|     $SYS/broker/load/publish/dropped/1min: 0.00
+|     $SYS/broker/store/messages/bytes: 201
+|     $SYS/broker/uptime: 363 seconds
+|     $SYS/broker/load/sockets/1min: 2.09
+|     $SYS/broker/subscriptions/count: 6
+|     $SYS/broker/store/messages/count: 52
+|     $SYS/broker/load/connections/5min: 1.08
+|     $SYS/broker/clients/disconnected: 2
+|     $SYS/broker/shared_subscriptions/count: 0
+|     $SYS/broker/load/publish/dropped/5min: 0.00
+|     $SYS/broker/load/messages/sent/15min: 10.43
+|     $SYS/broker/load/bytes/sent/1min: 2556.88
+|     $SYS/broker/publish/messages/sent: 185
+|     $SYS/broker/publish/messages/dropped: 0
+|     $SYS/broker/messages/sent: 196
+|     $SYS/broker/load/bytes/received/1min: 78.45
+|     $SYS/broker/messages/stored: 52
+|     $SYS/broker/clients/expired: 0
+|     $SYS/broker/bytes/received: 260
+|     $SYS/broker/publish/bytes/sent: 703
+|     $SYS/broker/load/publish/received/15min: 0.07
+|     $SYS/broker/load/sockets/15min: 0.61
+|     $SYS/broker/load/messages/received/15min: 0.81
+|     $SYS/broker/load/messages/received/1min: 3.61
+|     $SYS/broker/publish/bytes/received: 1
+|     $SYS/broker/load/publish/sent/1min: 64.84
+|     $SYS/broker/messages/received: 14
+|     $SYS/broker/load/sockets/5min: 1.30
+|     $SYS/broker/load/publish/sent/5min: 24.72
+|     $SYS/broker/load/bytes/received/15min: 15.15
+|     $SYS/broker/load/messages/sent/5min: 26.32
+|     $SYS/broker/load/connections/15min: 0.46
+|     $SYS/broker/clients/total: 3
+|     $SYS/broker/load/messages/received/5min: 1.86
+|     $SYS/broker/retained messages/count: 52
+|     $SYS/broker/load/publish/sent/15min: 9.74
+|_    $SYS/broker/load/messages/sent/1min: 68.20
+6379/tcp filtered redis                    no-response
+8888/tcp closed   sun-answerbook           reset ttl 64
+9999/udp closed   distinct                 port-unreach ttl 64
+MAC Address: 00:50:56:3A:56:20 (VMware)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.991%E=4%D=11/25%OT=21%CT=8888%CU=9999%PV=Y%DS=1%DC=D%G=Y%M=0050
+OS:56%TM=6B070589%P=x86_64-pc-linux-gnu)SEQ(SP=101%GCD=1%ISR=10F%TI=Z%CI=Z%
+OS:TS=A)SEQ(SP=102%GCD=1%ISR=10E%TI=Z%CI=Z%TS=A)SEQ(SP=105%GCD=1%ISR=108%TI
+OS:=Z%CI=Z%TS=A)SEQ(SP=107%GCD=1%ISR=109%TI=Z%CI=Z%TS=A)SEQ(SP=FF%GCD=1%ISR
+OS:=108%TI=Z%CI=Z%II=I%TS=A)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11N
+OS:W7%O4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE88
+OS:%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW7%CC=Y%Q=)T
+OS:1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0
+OS:%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=
+OS:B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=N)U1
+OS:(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(
+OS:R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+TRACEROUTE
+HOP RTT     ADDRESS
+1   0.63 ms 192.168.56.20
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 25 10:58:01 2026 -- 1 IP address (1 host up) scanned in 36.27 seconds

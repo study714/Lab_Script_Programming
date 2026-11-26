@@ -1,0 +1,10 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:11 2026 as: /usr/lib/nmap/nmap -n -sn --reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24
+Nmap scan report for 192.168.56.1
+Host is up, received arp-response (0.00015s latency).
+MAC Address: 00:50:56:C0:00:01 (VMware)
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00056s latency).
+MAC Address: 00:50:56:3A:56:20 (VMware)
+Nmap scan report for 192.168.56.10
+Host is up, received localhost-response.
+# Nmap done at Wed Nov 25 10:53:13 2026 -- 256 IP addresses (3 hosts up) scanned in 1.91 seconds

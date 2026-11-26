@@ -1,0 +1,8 @@
+ID,phien_ban_that,sV0,sV7,sV9,ket_luan_sV7
+W1,vsftpd 3.0.3,ftp vsftpd 3.0.3,ftp vsftpd 3.0.3,ftp vsftpd 3.0.3,đúng
+W2,OpenSSH 9.6p1,ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20,ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20,ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20,đúng
+W3,Apache httpd 2.4.49,http Apache httpd 2.4.49,http Apache httpd 2.4.49,http Apache httpd 2.4.49,đúng
+W4,nginx 1.27.5,http nginx 1.27.5,http nginx 1.27.5,http nginx 1.27.5,đúng
+W5,mosquitto 2.0.23,mqtt,mosquitto version 2.0.23,mosquitto version 2.0.23,đúng
+W6,redis 7.2.17,filtered,filtered,filtered,bỏ_sót
+W7,net-snmp 5.9.4,—,snmp SNMPv1 server; net-snmp SNMPv3 server,—,một_phần

@@ -1,0 +1,34 @@
+ID,cau_hinh_yeu,script,nhom,ket_qua,duong_tinh_gia,ghi_chu
+W1,FTP ẩn danh,ftp-anon,default,đúng,không,"Anonymous FTP login allowed (FTP code 230), thấy thư mục pub"
+W1,FTP ẩn danh,ftp-anon,safe,đúng,không,như default
+W1,FTP ẩn danh,(không có),vuln,bỏ_sót,không,ftp-anon không thuộc nhóm vuln; chỉ có vulners theo phiên bản
+W1,FTP ẩn danh,ftp-anon,dich_vu,đúng,không,như default
+W2,SSH mật khẩu + CBC/hmac-sha1,(không có),default,bỏ_sót,không,chỉ có ssh-hostkey
+W2,SSH mật khẩu + CBC/hmac-sha1,ssh2-enum-algos,safe,một_phần,không,"ssh2-enum-algos liệt kê aes128-cbc, aes256-cbc, hmac-sha1 nhưng ssh-auth-methods (nhóm intrusive) không chạy nên không thấy password → một phần"
+W2,SSH mật khẩu + CBC/hmac-sha1,(không có),vuln,bỏ_sót,không,chỉ có vulners theo phiên bản (dương tính giả FP1)
+W2,SSH mật khẩu + CBC/hmac-sha1,ssh-auth-methods + ssh2-enum-algos,dich_vu,đúng,không,"ssh-auth-methods: publickey, password; ssh2-enum-algos: aes128-cbc, aes256-cbc, hmac-sha1"
+W3,Apache 2.4.49 + Indexes,http-server-header + -sV,default,một_phần,không,lộ phiên bản Apache/2.4.49 (bản có CVE-2021-41773/42013) qua -sV và http-server-header nhưng không cảnh báo và không thấy /files/ → một phần
+W3,Apache 2.4.49 + Indexes,vulners,safe,một_phần,không,"vulners nêu CVE-2021-41773, CVE-2021-42013 (9.8) theo phiên bản nhưng không thấy /files/ (http-enum không thuộc safe) → một phần"
+W3,Apache 2.4.49 + Indexes,vulners + http-enum,vuln,đúng,không,CVE-2021-41773/42013 + /files/: Potentially interesting folder w/ directory listing
+W3,Apache 2.4.49 + Indexes,vulners + http-enum,dich_vu,đúng,không,như vuln
+W4,TLS 1.0/1.1,(không có),default,bỏ_sót,không,chỉ có ssl-cert/ssl-date/tls-alpn
+W4,TLS 1.0/1.1,(không có),safe,bỏ_sót,không,ssl-enum-ciphers thuộc nhóm intrusive nên không chạy
+W4,TLS 1.0/1.1,(không có),vuln,bỏ_sót,không,không có script kiểm tra phiên bản TLS trong nhóm vuln
+W4,TLS 1.0/1.1,ssl-enum-ciphers,dich_vu,đúng,không,"TLSv1.0, TLSv1.1, TLSv1.2; least strength: F"
+W5,MQTT ẩn danh,mqtt-subscribe,default,đúng,không,đọc được lab/sensor/temp: 23.5 không cần tài khoản; mqtt-subscribe thuộc nhóm version nên luôn chạy cùng -sV (do -sV)
+W5,MQTT ẩn danh,mqtt-subscribe,safe,đúng,không,như default (do -sV)
+W5,MQTT ẩn danh,mqtt-subscribe,vuln,đúng,không,như default (chạy do -sV chứ không do nhóm vuln) (do -sV)
+W5,MQTT ẩn danh,mqtt-subscribe,dich_vu,đúng,không,như default
+W5,MQTT ẩn danh,mqtt-anon (tự viết),tu_viet,đúng,không,"anonymous_allowed: true, return_code: 0 (Connection Accepted); 0,24 s; không cần topic có dữ liệu như mqtt-subscribe"
+W6,Redis không mật khẩu sau luật ufw sai,(không có),default,bỏ_sót,không,6379 filtered; -sV/NSE không dùng được -g 53 (R5)
+W6,Redis không mật khẩu sau luật ufw sai,(không có),safe,bỏ_sót,không,như default (R5)
+W6,Redis không mật khẩu sau luật ufw sai,(không có),vuln,bỏ_sót,không,như default (R5)
+W6,Redis không mật khẩu sau luật ufw sai,redis-info,dich_vu,bỏ_sót,không,"redis-info không chạy vì cổng filtered — bỏ sót do giới hạn của -g, không phải lỗi dựng lab (R5)"
+W7,SNMP community public,snmp-sysdescr + snmp-netstat + snmp-processes,default,đúng,không,"đọc sysDescr, bảng kết nối, tiến trình, gói cài đặt bằng community mặc định public"
+W7,SNMP community public,snmp-sysdescr + snmp-netstat + snmp-processes,safe,đúng,không,như default
+W7,SNMP community public,-sV (snmp probe),vuln,đúng,không,"dòng -sV ghi ""net-snmp SNMPv3 server (public)"": agent trả lời community public (do -sV, không do nhóm vuln)"
+W7,SNMP community public,snmp-sysdescr,dich_vu,đúng,không,Linux ubuntu-target 6.8.0-147-generic …
+FP1,(không có trong đáp án),vulners,safe;vuln;dich_vu,sai,có,OpenSSH 9.6p1 Ubuntu-3ubuntu13.20: vulners liệt kê CVE-2024-6387 (regreSSHion) và các CVE 2026 theo phiên bản upstream; changelog gói có debian/patches/CVE-2024-6387.patch → đã vá bằng backport
+FP2,(không có trong đáp án),http-vuln-cve2011-3192,safe;vuln,sai,có,báo VULNERABLE Apache byterange DoS trên cổng 443 nhưng dịch vụ là nginx 1.27.5; script chỉ dựa vào phản hồi 206 với nhiều range chồng nhau
+X1,(ngoài đáp án),http-trace + http-methods,default;safe;vuln,đúng,không,Apache bật TRACE (TraceEnable mặc định) — phát hiện thật nhưng không thuộc 7 cấu hình yếu đã cài
+X2,(ngoài đáp án),vulners,safe;vuln;dich_vu,chưa_xác_minh,không,"CVE theo phiên bản cho vsftpd 3.0.3, nginx 1.27.5 và các CVE khác của Apache 2.4.49 (vd CVE-2021-44790 mod_lua) — đúng theo phiên bản upstream, chưa đối chiếu bản vá của từng gói"

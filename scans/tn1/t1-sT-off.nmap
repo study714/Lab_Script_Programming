@@ -1,0 +1,14 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:53:18 2026 as: /usr/lib/nmap/nmap -n -sT -Pn -p 21,22,80,443,1883,6379,8888 --reason -oA scans/tn1/t1-sT-off 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received user-set (0.00061s latency).
+
+PORT     STATE  SERVICE        REASON
+21/tcp   open   ftp            syn-ack
+22/tcp   open   ssh            syn-ack
+80/tcp   open   http           syn-ack
+443/tcp  open   https          syn-ack
+1883/tcp open   mqtt           syn-ack
+6379/tcp open   redis          syn-ack
+8888/tcp closed sun-answerbook conn-refused
+
+# Nmap done at Wed Nov 25 10:53:18 2026 -- 1 IP address (1 host up) scanned in 0.04 seconds

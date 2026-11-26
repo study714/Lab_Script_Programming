@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Wed Nov 25 10:53:18 2026 as: /usr/lib/nmap/nmap -n -sA -Pn -p 21,22,80,443,1883,6379,8888 -&#45;reason -oA scans/tn1/t1-sA-off 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sA -Pn -p 21,22,80,443,1883,6379,8888 -&#45;reason -oA scans/tn1/t1-sA-off 192.168.56.20" start="1795621998" startstr="Wed Nov 25 10:53:18 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="ack" protocol="tcp" numservices="7" services="21-22,80,443,1883,6379,8888"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795621998" endtime="1795621998"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="21"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="ftp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="22"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="80"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="1883"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="mqtt" method="table" conf="3"/></port>
+<port protocol="tcp" portid="6379"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="redis" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8888"><state state="unfiltered" reason="reset" reason_ttl="64"/><service name="sun-answerbook" method="table" conf="3"/></port>
+</ports>
+<times srtt="436" rttvar="827" to="100000"/>
+</host>
+<runstats><finished time="1795621998" timestr="Wed Nov 25 10:53:18 2026" summary="Nmap done at Wed Nov 25 10:53:18 2026; 1 IP address (1 host up) scanned in 0.20 seconds" elapsed="0.20" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

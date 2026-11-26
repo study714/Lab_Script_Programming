@@ -1,0 +1,7 @@
+IP 192.168.56.10.47105 > 192.168.56.20.21: Flags [S], seq 271475874, win 1024, options [mss 1460], length 0
+IP 192.168.56.20.21 > 192.168.56.10.47105: Flags [S.], seq 3043002940, ack 271475875, win 64240, options [mss 1460], length 0
+IP 192.168.56.10.47105 > 192.168.56.20.21: Flags [R], seq 271475875, win 0, length 0
+IP 192.168.56.10.60772 > 192.168.56.20.21: Flags [S], seq 2279462022, win 64240, options [mss 1460,sackOK,TS val 3982936506 ecr 0,nop,wscale 9], length 0
+IP 192.168.56.20.21 > 192.168.56.10.60772: Flags [S.], seq 1038233288, ack 2279462023, win 65160, options [mss 1460,sackOK,TS val 2762022865 ecr 3982936506,nop,wscale 7], length 0
+IP 192.168.56.10.60772 > 192.168.56.20.21: Flags [.], ack 1, win 126, options [nop,nop,TS val 3982936507 ecr 2762022865], length 0
+IP 192.168.56.10.60772 > 192.168.56.20.21: Flags [R.], seq 1, ack 1, win 126, options [nop,nop,TS val 3982936507 ecr 2762022865], length 0

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sS -p 21 -oA host-down 192.168.56.99" start="1764150000" version="7.95" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1" services="21"/>
+<runstats><finished time="1764150003" timestr="Wed Nov 26 08:00:03 2026" summary="Nmap done at Wed Nov 26 08:00:03 2026; 1 IP address (0 hosts up) scanned in 3.01 seconds" elapsed="3.01" exit="success"/><hosts up="0" down="1" total="1"/>
+</runstats>
+</nmaprun>

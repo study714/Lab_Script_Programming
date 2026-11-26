@@ -1,0 +1,1284 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:00:15 2026 as: /usr/lib/nmap/nmap -n -sS -sU -sV -Pn -p T:21,22,80,443,1883,6379,8888,U:161 --reason --script default -oA scans/tn3/t3-default 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00079s latency).
+
+PORT     STATE    SERVICE                  REASON              VERSION
+21/tcp   open     ftp                      syn-ack ttl 64      vsftpd 3.0.3
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
+| ftp-syst: 
+|   STAT: 
+| FTP server status:
+|      Connected to 192.168.56.10
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
+|      Control connection is plain text
+|      Data connections will be plain text
+|      At session startup, client count was 3
+|      vsFTPd 3.0.3 - secure, fast, stable
+|_End of status
+22/tcp   open     ssh                      syn-ack ttl 64      OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
+|_  256 91:8d:3a:53:5c:b2:2a:e4:ee:c2:b7:bd:ae:0a:fc:b6 (ED25519)
+80/tcp   open     http                     syn-ack ttl 64      Apache httpd 2.4.49 ((Unix))
+| http-methods: 
+|_  Potentially risky methods: TRACE
+|_http-server-header: Apache/2.4.49 (Unix)
+|_http-title: Lab Nmap
+443/tcp  open     ssl/http                 syn-ack ttl 64      nginx 1.27.5
+|_http-server-header: nginx/1.27.5
+| ssl-cert: Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
+| Not valid before: 2026-11-25T15:49:39
+|_Not valid after:  2027-11-25T15:49:39
+|_http-title: Welcome to nginx!
+| tls-alpn: 
+|   http/1.1
+|   http/1.0
+|_  http/0.9
+|_ssl-date: TLS randomness does not represent time
+1883/tcp open     mosquitto version 2.0.23 syn-ack ttl 64
+| mqtt-subscribe: 
+|   Topics and their most recent payloads: 
+|     $SYS/broker/publish/bytes/sent: 706
+|     $SYS/broker/load/publish/sent/15min: 8.44
+|     $SYS/broker/load/connections/15min: 0.46
+|     $SYS/broker/load/sockets/5min: 0.97
+|     $SYS/broker/load/publish/received/1min: 0.06
+|     $SYS/broker/load/publish/sent/1min: 5.32
+|     $SYS/broker/load/messages/sent/15min: 9.14
+|     $SYS/broker/load/bytes/sent/15min: 330.21
+|     $SYS/broker/load/connections/5min: 0.84
+|     $SYS/broker/clients/inactive: 3
+|     $SYS/broker/load/messages/received/1min: 1.28
+|     $SYS/broker/store/messages/bytes: 197
+|     $SYS/broker/load/bytes/sent/5min: 595.76
+|     $SYS/broker/messages/sent: 202
+|     $SYS/broker/load/publish/dropped/15min: 0.00
+|     $SYS/broker/clients/disconnected: 3
+|     $SYS/broker/subscriptions/count: 6
+|     $SYS/broker/version: mosquitto version 2.0.23
+|     $SYS/broker/uptime: 517 seconds
+|     lab/sensor/temp: 23.5
+|     $SYS/broker/store/messages/count: 52
+|     $SYS/broker/shared_subscriptions/count: 0
+|     $SYS/broker/retained messages/count: 52
+|     $SYS/broker/load/bytes/received/15min: 14.08
+|     $SYS/broker/clients/active: 0
+|     $SYS/broker/load/messages/sent/5min: 16.56
+|     $SYS/broker/publish/messages/sent: 189
+|     $SYS/broker/load/messages/received/5min: 1.43
+|     $SYS/broker/publish/messages/dropped: 0
+|     $SYS/broker/publish/bytes/received: 1
+|     $SYS/broker/messages/stored: 52
+|     $SYS/broker/load/sockets/15min: 0.58
+|     $SYS/broker/clients/expired: 0
+|     $SYS/broker/clients/total: 3
+|     $SYS/broker/load/publish/dropped/5min: 0.00
+|     $SYS/broker/clients/connected: 0
+|     $SYS/broker/messages/received: 16
+|     $SYS/broker/bytes/received: 280
+|     $SYS/broker/clients/maximum: 3
+|     $SYS/broker/load/sockets/1min: 0.92
+|     $SYS/broker/load/publish/sent/5min: 15.28
+|     $SYS/broker/bytes/sent: 7550
+|     $SYS/broker/load/bytes/received/5min: 25.26
+|     $SYS/broker/load/messages/sent/1min: 6.57
+|     $SYS/broker/load/bytes/received/1min: 22.64
+|     $SYS/broker/load/messages/received/15min: 0.80
+|     $SYS/broker/load/bytes/sent/1min: 205.65
+|     $SYS/broker/load/connections/1min: 1.08
+|     $SYS/broker/load/publish/dropped/1min: 0.00
+|     $SYS/broker/publish/messages/received: 1
+|     $SYS/broker/load/publish/received/15min: 0.07
+|_    $SYS/broker/load/publish/received/5min: 0.20
+6379/tcp filtered redis                    no-response
+8888/tcp filtered sun-answerbook           no-response
+161/udp  open     snmp                     udp-response ttl 64 SNMPv1 server; net-snmp SNMPv3 server (public)
+| snmp-info: 
+|   enterprise: net-snmp
+|   engineIDFormat: unknown
+|   engineIDData: 2b79537bd603076b00000000
+|   snmpEngineBoots: 3
+|_  snmpEngineTime: 8m40s
+| snmp-netstat: 
+|   TCP  0.0.0.0:21           0.0.0.0:0
+|   TCP  0.0.0.0:22           0.0.0.0:0
+|   TCP  0.0.0.0:443          0.0.0.0:0
+|   TCP  0.0.0.0:1883         0.0.0.0:0
+|   TCP  0.0.0.0:6379         0.0.0.0:0
+|   TCP  127.0.0.1:45273      0.0.0.0:0
+|   TCP  127.0.0.53:53        0.0.0.0:0
+|   TCP  127.0.0.54:53        0.0.0.0:0
+|   TCP  192.168.56.20:21     192.168.56.10:47512
+|   TCP  192.168.56.20:21     192.168.56.10:47522
+|   TCP  192.168.56.20:21     192.168.56.10:47524
+|   TCP  192.168.56.20:22     192.168.56.10:44738
+|   TCP  192.168.56.20:22     192.168.56.10:44746
+|   TCP  192.168.56.20:22     192.168.56.10:44756
+|   TCP  192.168.56.20:443    192.168.56.10:40593
+|   TCP  192.168.56.20:443    192.168.56.10:52552
+|   TCP  192.168.56.20:443    192.168.56.10:52596
+|   TCP  192.168.56.20:443    192.168.56.10:52626
+|   TCP  192.168.56.20:443    192.168.56.10:52632
+|   TCP  192.168.56.20:443    192.168.56.10:52638
+|   TCP  192.168.56.20:443    192.168.56.10:52642
+|   TCP  192.168.56.20:1883   192.168.56.10:34158
+|   TCP  192.168.56.20:21102  192.168.56.10:47584
+|   UDP  0.0.0.0:161          *:*
+|   UDP  127.0.0.53:53        *:*
+|   UDP  127.0.0.54:53        *:*
+|_  UDP  192.168.122.134:68   *:*
+| snmp-sysdescr: Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
+|_  System uptime: 8m41.52s (52152 timeticks)
+| snmp-interfaces: 
+|   lo
+|     IP address: 127.0.0.1  Netmask: 255.0.0.0
+|     Type: softwareLoopback  Speed: 10 Mbps
+|     Traffic stats: 6.35 Kb sent, 6.35 Kb received
+|   ens160
+|     IP address: 192.168.56.20  Netmask: 255.255.255.0
+|     MAC address: 00:50:56:3a:56:20 (VMware)
+|     Type: ethernetCsmacd  Speed: 4 Gbps
+|     Traffic stats: 488.30 Kb sent, 841.90 Kb received
+|   ens192
+|     IP address: 192.168.122.134  Netmask: 255.255.255.0
+|     MAC address: 00:50:56:3a:57:20 (VMware)
+|     Type: ethernetCsmacd  Speed: 4 Gbps
+|_    Traffic stats: 2.66 Kb sent, 2.94 Kb received
+| snmp-win32-software: 
+|   adduser_3.137ubuntu1_all; 2026-10-17T19:55:11
+|   apparmor_4.0.1really4.0.1-0ubuntu0.24.04.9_amd64; 2026-10-17T19:56:20
+|   apport-core-dump-handler_2.28.3-0ubuntu0.1_all; 2026-10-17T19:56:18
+|   apport-symptoms_0.25_all; 2026-10-17T19:56:24
+|   apport_2.28.3-0ubuntu0.1_all; 2026-10-17T19:56:18
+|   appstream_1.0.2-1build6_amd64; 2026-10-17T19:56:24
+|   apt-utils_2.8.3_amd64; 2026-10-17T19:55:54
+|   apt_2.8.3_amd64; 2026-10-17T19:55:54
+|   base-files_13ubuntu10.5_amd64; 2026-10-17T19:55:48
+|   base-passwd_3.6.3build1_amd64; 2026-10-17T19:55:02
+|   bash-completion_1:2.11-8_all; 2026-10-17T19:55:39
+|   bash_5.2.21-2ubuntu4_amd64; 2026-10-17T19:55:02
+|   bc_1.07.1-3ubuntu4_amd64; 2026-10-17T19:56:24
+|   bcache-tools_1.0.8-5build1_amd64; 2026-10-17T19:56:24
+|   bind9-dnsutils_1:9.18.39-0ubuntu0.24.04.8_amd64; 2026-10-17T19:56:21
+|   bind9-host_1:9.18.39-0ubuntu0.24.04.8_amd64; 2026-10-17T19:56:20
+|   bind9-libs_1:9.18.39-0ubuntu0.24.04.8_amd64; 2026-10-17T19:56:20
+|   bolt_0.9.7-1_amd64; 2026-10-17T19:56:24
+|   bpfcc-tools_0.29.1+ds-1ubuntu7_all; 2026-10-17T19:56:25
+|   bpftrace_0.20.2-1ubuntu4.3_amd64; 2026-10-17T19:56:26
+|   bridge-utils_1.7.1-1ubuntu2_amd64; 2026-11-25T22:49:11
+|   bsdextrautils_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:56:00
+|   bsdutils_1:2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:48
+|   btrfs-progs_6.6.3-1.1build2_amd64; 2026-10-17T19:56:26
+|   busybox-initramfs_1:1.36.1-6ubuntu3.1_amd64; 2026-10-17T19:56:26
+|   busybox-static_1:1.36.1-6ubuntu3.1_amd64; 2026-10-17T19:56:21
+|   byobu_6.11-0ubuntu1.1_all; 2026-10-17T19:56:26
+|   ca-certificates_20260601~24.04.1_all; 2026-10-17T19:55:57
+|   cloud-guest-utils_0.33-1_all; 2026-10-17T19:56:43
+|   cloud-init_26.1-0ubuntu1~24.04.1_all; 2026-10-17T19:56:45
+|   cloud-initramfs-copymods_0.49~24.04.1_all; 2026-10-17T19:56:43
+|   cloud-initramfs-dyn-netconf_0.49~24.04.1_all; 2026-10-17T19:56:43
+|   command-not-found_23.04.0_all; 2026-10-17T19:56:21
+|   console-setup-linux_1.226ubuntu1.1_all; 2026-10-17T19:55:55
+|   console-setup_1.226ubuntu1.1_all; 2026-10-17T19:55:55
+|   containerd_2.2.1-0ubuntu1~24.04.4_amd64; 2026-11-25T22:49:13
+|   coreutils_9.4-3ubuntu6.3_amd64; 2026-10-17T19:55:48
+|   cpio_2.15+dfsg-1ubuntu2.1_amd64; 2026-10-17T19:56:21
+|   cron-daemon-common_3.0pl1-184ubuntu2_all; 2026-10-17T19:55:11
+|   cron_3.0pl1-184ubuntu2_amd64; 2026-10-17T19:55:14
+|   cryptsetup-bin_2:2.7.0-1ubuntu4.2_amd64; 2026-10-17T19:56:26
+|   cryptsetup-initramfs_2:2.7.0-1ubuntu4.2_all; 2026-10-17T19:56:26
+|   cryptsetup_2:2.7.0-1ubuntu4.2_amd64; 2026-10-17T19:56:26
+|   curl_8.5.0-2ubuntu10.16_amd64; 2026-10-17T19:56:25
+|   dash_0.5.12-6ubuntu5_amd64; 2026-10-17T19:55:02
+|   dbus-bin_1.14.10-4ubuntu4.1_amd64; 2026-10-17T19:55:50
+|   dbus-daemon_1.14.10-4ubuntu4.1_amd64; 2026-10-17T19:55:50
+|   dbus-session-bus-common_1.14.10-4ubuntu4.1_all; 2026-10-17T19:55:49
+|   dbus-system-bus-common_1.14.10-4ubuntu4.1_all; 2026-10-17T19:55:50
+|   dbus-user-session_1.14.10-4ubuntu4.1_amd64; 2026-10-17T19:55:50
+|   dbus_1.14.10-4ubuntu4.1_amd64; 2026-10-17T19:55:50
+|   debconf-i18n_1.5.86ubuntu1_all; 2026-10-17T19:55:14
+|   debconf_1.5.86ubuntu1_all; 2026-10-17T19:55:02
+|   debianutils_5.17build1_amd64; 2026-10-17T19:55:02
+|   dhcpcd-base_1:10.0.6-1ubuntu3.2_amd64; 2026-10-17T19:55:57
+|   diffutils_1:3.10-1ubuntu0.1_amd64; 2026-10-17T19:55:48
+|   dirmngr_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:27
+|   distro-info-data_0.72-0ubuntu0.24.04.1_all; 2026-10-17T19:55:57
+|   distro-info_1.7build1_amd64; 2026-10-17T19:55:14
+|   dmeventd_2:1.02.185-3ubuntu3.2_amd64; 2026-10-17T19:56:27
+|   dmidecode_3.5-3ubuntu0.2_amd64; 2026-10-17T19:56:21
+|   dmsetup_2:1.02.185-3ubuntu3.2_amd64; 2026-10-17T19:55:57
+|   dns-root-data_2024071801~ubuntu0.24.04.1_all; 2026-11-25T22:49:13
+|   dnsmasq-base_2.91-0ubuntu0.24.04.2_amd64; 2026-11-25T22:49:13
+|   docker-compose-v2_2.40.3+ds1-0ubuntu1~24.04.1_amd64; 2026-11-25T22:49:14
+|   docker.io_29.1.3-0ubuntu3~24.04.2_amd64; 2026-11-25T22:49:15
+|   dosfstools_4.2-1.1build1_amd64; 2026-10-17T19:56:21
+|   dpkg_1.22.6ubuntu6.6_amd64; 2026-10-17T19:55:52
+|   dracut-install_060+5-1ubuntu3.4_amd64; 2026-10-17T19:56:26
+|   e2fsprogs-l10n_1.47.0-2.4~exp1ubuntu4.1_all; 2026-10-17T19:55:55
+|   e2fsprogs_1.47.0-2.4~exp1ubuntu4.1_amd64; 2026-10-17T19:55:55
+|   eatmydata_131-1ubuntu1_all; 2026-10-17T19:56:27
+|   ed_1.20.1-1_amd64; 2026-10-17T19:56:21
+|   efibootmgr_18-1build2_amd64; 2026-10-17T19:58:20
+|   eject_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:58
+|   ethtool_1:6.7-1build1_amd64; 2026-10-17T19:56:13
+|   fdisk_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:56:27
+|   file_1:5.45-3build1_amd64; 2026-10-17T19:56:21
+|   finalrd_9build1_all; 2026-10-17T19:56:27
+|   findutils_4.9.0-5build1_amd64; 2026-10-17T19:55:03
+|   fontconfig-config_2.15.0-1.1ubuntu2_amd64; 2026-10-17T19:56:27
+|   fonts-dejavu-core_2.37-8_all; 2026-10-17T19:56:27
+|   fonts-dejavu-mono_2.37-8_all; 2026-10-17T19:56:27
+|   fonts-ubuntu-console_0.869+git20240321-0ubuntu1_all; 2026-10-17T19:56:27
+|   friendly-recovery_0.2.42_all; 2026-10-17T19:56:21
+|   ftp_20230507-2build3_all; 2026-10-17T19:56:21
+|   fuse3_3.14.0-5build1_amd64; 2026-10-17T19:56:17
+|   fwupd-signed_1.52+1.4-1_amd64; 2026-10-17T19:56:28
+|   fwupd_2.0.20-1ubuntu2~24.04.2_amd64; 2026-10-17T19:56:28
+|   gawk_1:5.2.1-2ubuntu0.1_amd64; 2026-10-17T19:56:18
+|   gcc-14-base_14.2.0-4ubuntu2~24.04.1_amd64; 2026-10-17T19:55:47
+|   gdisk_1.0.10-1build1_amd64; 2026-10-17T19:56:45
+|   gettext-base_0.21-14ubuntu2_amd64; 2026-10-17T19:56:21
+|   gir1.2-girepository-2.0_1.80.1-1_amd64; 2026-10-17T19:55:14
+|   gir1.2-glib-2.0_2.80.0-6ubuntu3.9_amd64; 2026-10-17T19:55:58
+|   gir1.2-packagekitglib-1.0_1.2.8-2ubuntu1.5_amd64; 2026-10-17T19:56:28
+|   git-man_1:2.43.0-1ubuntu7.3_all; 2026-10-17T19:56:29
+|   git_1:2.43.0-1ubuntu7.3_amd64; 2026-10-17T19:56:29
+|   gnupg-l10n_2.4.4-2ubuntu17.6_all; 2026-10-17T19:56:29
+|   gnupg-utils_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:27
+|   gnupg_2.4.4-2ubuntu17.6_all; 2026-10-17T19:56:28
+|   gpg-agent_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:27
+|   gpg-wks-client_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:29
+|   gpg_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:27
+|   gpgconf_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:27
+|   gpgsm_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:28
+|   gpgv_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:55:54
+|   grep_3.11-4build1_amd64; 2026-10-17T19:55:03
+|   groff-base_1.23.0-3build2_amd64; 2026-10-17T19:56:21
+|   grub-common_2.12-1ubuntu7.3_amd64; 2026-10-17T19:56:29
+|   grub-efi-amd64-bin_2.12-1ubuntu7.3_amd64; 2026-10-17T19:58:21
+|   grub-efi-amd64-signed_1.202.5+2.12-1ubuntu7.3_amd64; 2026-10-17T19:58:21
+|   grub-gfxpayload-lists_0.7build2_amd64; 2026-10-17T19:56:29
+|   grub-pc-bin_2.12-1ubuntu7.3_amd64; 2026-10-17T19:56:29
+|   grub-pc_2.12-1ubuntu7.3_amd64; 2026-10-17T19:56:29
+|   grub2-common_2.12-1ubuntu7.3_amd64; 2026-10-17T19:56:29
+|   gzip_1.12-1ubuntu3.2_amd64; 2026-10-17T19:55:53
+|   hdparm_9.65+ds-1build1_amd64; 2026-10-17T19:56:21
+|   hostname_3.23+nmu2ubuntu2_amd64; 2026-10-17T19:55:03
+|   htop_3.3.0-4build1_amd64; 2026-10-17T19:56:29
+|   hwdata_0.379-1_all; 2026-10-17T19:56:29
+|   ibverbs-providers_50.0-2ubuntu0.2_amd64; 2026-10-17T19:56:21
+|   ieee-data_20220827.1_all; 2026-10-17T19:56:25
+|   inetutils-telnet_2:2.5-3ubuntu4.2_amd64; 2026-10-17T19:56:21
+|   info_7.1-3build2_amd64; 2026-10-17T19:56:21
+|   init-system-helpers_1.66ubuntu1_all; 2026-10-17T19:55:03
+|   init_1.66ubuntu1_amd64; 2026-10-17T19:55:14
+|   initramfs-tools-bin_0.142ubuntu25.8_amd64; 2026-10-17T19:56:26
+|   initramfs-tools-core_0.142ubuntu25.8_all; 2026-10-17T19:56:26
+|   initramfs-tools_0.142ubuntu25.8_all; 2026-10-17T19:56:26
+|   install-info_7.1-3build2_amd64; 2026-10-17T19:56:20
+|   iproute2_6.1.0-1ubuntu6.4_amd64; 2026-10-17T19:55:58
+|   iptables_1.8.10-3ubuntu2_amd64; 2026-10-17T19:56:22
+|   iputils-ping_3:20240117-1ubuntu0.1_amd64; 2026-10-17T19:55:58
+|   iputils-tracepath_3:20240117-1ubuntu0.1_amd64; 2026-10-17T19:56:22
+|   iso-codes_4.16.0-1_all; 2026-10-17T19:55:15
+|   jq_1.7.1-3ubuntu0.24.04.2_amd64; 2026-10-17T19:56:29
+|   kbd_2.6.4-2ubuntu2_amd64; 2026-10-17T19:55:15
+|   keyboard-configuration_1.226ubuntu1.1_all; 2026-10-17T19:55:55
+|   keyboxd_2.4.4-2ubuntu17.6_amd64; 2026-10-17T19:56:28
+|   klibc-utils_2.0.13-4ubuntu0.2_amd64; 2026-10-17T19:56:26
+|   kmod_31+20240202-2ubuntu7.2_amd64; 2026-10-17T19:55:51
+|   kpartx_0.9.4-5ubuntu8.2_amd64; 2026-10-17T19:56:43
+|   krb5-locales_1.20.1-6ubuntu2.10_all; 2026-10-17T19:55:58
+|   landscape-common_24.02-0ubuntu5.7_amd64; 2026-10-17T19:56:30
+|   less_590-2ubuntu2.1_amd64; 2026-10-17T19:55:58
+|   libacl1_2.3.2-1build1.1_amd64; 2026-10-17T19:55:50
+|   libaio1t64_0.3.113-6build1.1_amd64; 2026-10-17T19:56:27
+|   libaom3_3.8.2-2ubuntu0.2_amd64; 2026-10-17T19:56:30
+|   libapparmor1_4.0.1really4.0.1-0ubuntu0.24.04.9_amd64; 2026-10-17T19:55:50
+|   libappstream5_1.0.2-1build6_amd64; 2026-10-17T19:56:24
+|   libapt-pkg6.0t64_2.8.3_amd64; 2026-10-17T19:55:52
+|   libarchive13t64_3.7.2-2ubuntu0.9_amd64; 2026-10-17T19:56:27
+|   libargon2-1_0~20190702+dfsg-4build1_amd64; 2026-10-17T19:55:08
+|   libassuan0_2.5.6-1build1_amd64; 2026-10-17T19:55:15
+|   libatasmart4_0.19-5build3_amd64; 2026-10-17T19:56:30
+|   libatm1t64_1:2.5.1-5.1build1_amd64; 2026-10-17T19:55:15
+|   libattr1_1:2.5.2-1ubuntu0.1_amd64; 2026-10-17T19:55:57
+|   libaudit-common_1:3.1.2-2.1ubuntu0.1_all; 2026-10-17T19:55:49
+|   libaudit1_1:3.1.2-2.1ubuntu0.1_amd64; 2026-10-17T19:55:49
+|   libblkid1_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:51
+|   libblockdev-crypto3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-fs3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-loop3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-mdraid3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-nvme3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-part3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-swap3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libblockdev-utils3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:30
+|   libblockdev3_3.1.1-1ubuntu0.1_amd64; 2026-10-17T19:56:31
+|   libbpf1_1:1.3.0-2build2_amd64; 2026-10-17T19:55:15
+|   libbpfcc_0.29.1+ds-1ubuntu7_amd64; 2026-10-17T19:56:25
+|   libbrotli1_1.1.0-2build2_amd64; 2026-10-17T19:56:24
+|   libbsd0_0.12.1-1build1.1_amd64; 2026-10-17T19:55:58
+|   libbytesize-common_2.10-1ubuntu2_all; 2026-10-17T19:56:31
+|   libbytesize1_2.10-1ubuntu2_amd64; 2026-10-17T19:56:31
+|   libbz2-1.0_1.0.8-5.1ubuntu0.1_amd64; 2026-10-17T19:55:48
+|   libc-bin_2.39-0ubuntu8.9_amd64; 2026-10-17T19:55:54
+|   libc-dev-bin_2.39-0ubuntu8.9_amd64; 2026-10-17T19:56:31
+|   libc-devtools_2.39-0ubuntu8.9_amd64; 2026-10-17T19:56:31
+|   libc6-dev_2.39-0ubuntu8.9_amd64; 2026-10-17T19:56:32
+|   libc6_2.39-0ubuntu8.9_amd64; 2026-10-17T19:55:48
+|   libcap-ng0_0.8.4-2build2_amd64; 2026-10-17T19:55:03
+|   libcap2-bin_1:2.66-5ubuntu2.4_amd64; 2026-10-17T19:55:58
+|   libcap2_1:2.66-5ubuntu2.4_amd64; 2026-10-17T19:55:49
+|   libcbor0.10_0.10.2-1.2ubuntu2_amd64; 2026-10-17T19:56:18
+|   libclang-cpp18_1:18.1.3-1ubuntu1_amd64; 2026-10-17T19:56:25
+|   libclang1-18_1:18.1.3-1ubuntu1_amd64; 2026-10-17T19:56:26
+|   libcom-err2_1.47.0-2.4~exp1ubuntu4.1_amd64; 2026-10-17T19:55:57
+|   libcrypt-dev_1:4.4.36-4build1_amd64; 2026-10-17T19:56:32
+|   libcrypt1_1:4.4.36-4build1_amd64; 2026-10-17T19:55:04
+|   libcryptsetup12_2:2.7.0-1ubuntu4.2_amd64; 2026-10-17T19:55:52
+|   libcurl3t64-gnutls_8.5.0-2ubuntu10.16_amd64; 2026-10-17T19:56:24
+|   libcurl4t64_8.5.0-2ubuntu10.16_amd64; 2026-10-17T19:56:25
+|   libdb5.3t64_5.3.28+dfsg2-7_amd64; 2026-10-17T19:55:15
+|   libdbus-1-3_1.14.10-4ubuntu4.1_amd64; 2026-10-17T19:55:50
+|   libdebconfclient0_0.271ubuntu3_amd64; 2026-10-17T19:55:04
+|   libdeflate0_1.19-1build1.1_amd64; 2026-10-17T19:56:31
+|   libdevmapper-event1.02.1_2:1.02.185-3ubuntu3.2_amd64; 2026-10-17T19:56:27
+|   libdevmapper1.02.1_2:1.02.185-3ubuntu3.2_amd64; 2026-10-17T19:55:52
+|   libdrm-amdgpu1_2.4.125-1ubuntu0.1~24.04.2_amd64; 2026-10-17T19:56:27
+|   libdrm-common_2.4.125-1ubuntu0.1~24.04.2_all; 2026-10-17T19:56:19
+|   libdrm2_2.4.125-1ubuntu0.1~24.04.2_amd64; 2026-10-17T19:56:20
+|   libduktape207_2.7.0+tests-0ubuntu3_amd64; 2026-10-17T19:56:32
+|   libdw1t64_0.190-1.1ubuntu0.1_amd64; 2026-10-17T19:56:26
+|   libeatmydata1_131-1ubuntu1_amd64; 2026-10-17T19:56:27
+|   libedit2_3.1-20230828-1build1_amd64; 2026-10-17T19:56:18
+|   libefiboot1t64_38-3.1build1_amd64; 2026-10-17T19:56:29
+|   libefivar1t64_38-3.1build1_amd64; 2026-10-17T19:56:29
+|   libelf1t64_0.190-1.1ubuntu0.1_amd64; 2026-10-17T19:55:58
+|   liberror-perl_0.17029-2_all; 2026-10-17T19:56:29
+|   libestr0_0.1.11-1build1_amd64; 2026-10-17T19:55:15
+|   libevdev2_1.13.1+dfsg-1build1_amd64; 2026-10-17T19:56:22
+|   libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.2_amd64; 2026-10-17T19:56:26
+|   libexpat1_2.6.1-2ubuntu0.6_amd64; 2026-10-17T19:55:50
+|   libext2fs2t64_1.47.0-2.4~exp1ubuntu4.1_amd64; 2026-10-17T19:55:55
+|   libfastjson4_1.2304.0-1build1_amd64; 2026-10-17T19:55:15
+|   libfdisk1_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:52
+|   libffi8_3.4.6-1build1_amd64; 2026-10-17T19:55:15
+|   libfido2-1_1.14.0-1build3_amd64; 2026-10-17T19:56:18
+|   libflashrom1_1.3.0-2.1ubuntu2_amd64; 2026-10-17T19:56:27
+|   libfontconfig1_2.15.0-1.1ubuntu2_amd64; 2026-10-17T19:56:31
+|   libfreetype6_2.13.2+dfsg-1ubuntu0.2_amd64; 2026-10-17T19:56:29
+|   libfribidi0_1.0.13-3build1_amd64; 2026-10-17T19:55:15
+|   libftdi1-2_1.5-6build5_amd64; 2026-10-17T19:56:27
+|   libfuse3-3_3.14.0-5build1_amd64; 2026-10-17T19:56:17
+|   libfwupd3_2.0.20-1ubuntu2~24.04.2_amd64; 2026-10-17T19:56:28
+|   libgcc-s1_14.2.0-4ubuntu2~24.04.1_amd64; 2026-10-17T19:55:47
+|   libgcrypt20_1.10.3-2ubuntu0.2_amd64; 2026-10-17T19:55:49
+|   libgd3_2.3.3-9ubuntu5_amd64; 2026-10-17T19:56:31
+|   libgdbm-compat4t64_1.23-5.1build1_amd64; 2026-10-17T19:56:19
+|   libgdbm6t64_1.23-5.1build1_amd64; 2026-10-17T19:56:19
+|   libgirepository-1.0-1_1.80.1-1_amd64; 2026-10-17T19:55:15
+|   libglib2.0-0t64_2.80.0-6ubuntu3.9_amd64; 2026-10-17T19:55:58
+|   libglib2.0-bin_2.80.0-6ubuntu3.9_amd64; 2026-10-17T19:56:32
+|   libglib2.0-data_2.80.0-6ubuntu3.9_all; 2026-10-17T19:55:58
+|   libgmp10_2:6.3.0+dfsg-2ubuntu6.1_amd64; 2026-10-17T19:55:54
+|   libgnutls30t64_3.8.3-1.1ubuntu3.6_amd64; 2026-10-17T19:55:55
+|   libgpg-error-l10n_1.47-3build2.1_all; 2026-10-17T19:55:48
+|   libgpg-error0_1.47-3build2.1_amd64; 2026-10-17T19:55:48
+|   libgpgme11t64_1.18.0-4.1ubuntu4_amd64; 2026-10-17T19:56:28
+|   libgpm2_1.20.7-11_amd64; 2026-10-17T19:55:39
+|   libgssapi-krb5-2_1.20.1-6ubuntu2.10_amd64; 2026-10-17T19:55:58
+|   libgstreamer1.0-0_1.24.2-1ubuntu0.1_amd64; 2026-10-17T19:56:32
+|   libgudev-1.0-0_1:238-5ubuntu1_amd64; 2026-10-17T19:56:32
+|   libheif-plugin-aomdec_1.17.6-1ubuntu4.9_amd64; 2026-10-17T19:56:31
+|   libheif-plugin-aomenc_1.17.6-1ubuntu4.9_amd64; 2026-10-17T19:56:32
+|   libheif1_1.17.6-1ubuntu4.9_amd64; 2026-10-17T19:56:31
+|   libhogweed6t64_3.9.1-2.2build1.1_amd64; 2026-10-17T19:55:54
+|   libibverbs1_50.0-2ubuntu0.2_amd64; 2026-10-17T19:56:21
+|   libicu74_74.2-1ubuntu3.1_amd64; 2026-10-17T19:55:58
+|   libidn2-0_2.3.7-2build1.1_amd64; 2026-10-17T19:55:55
+|   libinih1_55-1ubuntu2_amd64; 2026-10-17T19:56:32
+|   libintl-perl_1.33-1build3_all; 2026-10-17T19:56:32
+|   libintl-xs-perl_1.33-1build3_amd64; 2026-10-17T19:56:32
+|   libip4tc2_1.8.10-3ubuntu2_amd64; 2026-10-17T19:56:21
+|   libip6tc2_1.8.10-3ubuntu2_amd64; 2026-10-17T19:56:21
+|   libisns0t64_0.101-0.3ubuntu0.1_amd64; 2026-10-17T19:56:18
+|   libjansson4_2.14-2build2_amd64; 2026-10-17T19:56:22
+|   libjbig0_2.1-6.1ubuntu2_amd64; 2026-10-17T19:56:31
+|   libjcat1_0.2.3-1~ubuntu0.24.04.1_amd64; 2026-10-17T19:56:28
+|   libjpeg-turbo8_2.1.5-2ubuntu2_amd64; 2026-10-17T19:56:31
+|   libjpeg8_8c-2ubuntu11_amd64; 2026-10-17T19:56:31
+|   libjq1_1.7.1-3ubuntu0.24.04.2_amd64; 2026-10-17T19:56:29
+|   libjson-c5_0.17-1build1_amd64; 2026-10-17T19:55:08
+|   libjson-glib-1.0-0_1.8.0-2build2_amd64; 2026-10-17T19:56:28
+|   libjson-glib-1.0-common_1.8.0-2build2_all; 2026-10-17T19:56:28
+|   libk5crypto3_1.20.1-6ubuntu2.10_amd64; 2026-10-17T19:55:58
+|   libkeyutils1_1.6.3-3build1_amd64; 2026-10-17T19:55:16
+|   libklibc_2.0.13-4ubuntu0.2_amd64; 2026-10-17T19:56:26
+|   libkmod2_31+20240202-2ubuntu7.2_amd64; 2026-10-17T19:55:51
+|   libkrb5-3_1.20.1-6ubuntu2.10_amd64; 2026-10-17T19:55:58
+|   libkrb5support0_1.20.1-6ubuntu2.10_amd64; 2026-10-17T19:55:58
+|   libksba8_1.6.6-1build1_amd64; 2026-10-17T19:56:27
+|   libldap-common_2.6.10+dfsg-0ubuntu0.24.04.1_all; 2026-10-17T19:56:32
+|   libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64; 2026-10-17T19:56:24
+|   liblerc4_4.0.0+ds-4ubuntu2_amd64; 2026-10-17T19:56:31
+|   libllvm18_1:18.1.3-1ubuntu1_amd64; 2026-10-17T19:56:25
+|   liblmdb0_0.9.31-1build1_amd64; 2026-10-17T19:56:20
+|   liblocale-gettext-perl_1.07-6ubuntu5_amd64; 2026-10-17T19:55:16
+|   liblvm2cmd2.03_2.03.16-3ubuntu3.2_amd64; 2026-10-17T19:56:27
+|   liblz4-1_1.9.4-1build1.1_amd64; 2026-10-17T19:55:49
+|   liblzma5_5.6.1+really5.4.5-1ubuntu0.3_amd64; 2026-10-17T19:55:49
+|   liblzo2-2_2.10-2build4_amd64; 2026-10-17T19:56:26
+|   libmagic-mgc_1:5.45-3build1_amd64; 2026-10-17T19:56:21
+|   libmagic1t64_1:5.45-3build1_amd64; 2026-10-17T19:56:21
+|   libmaxminddb0_1.9.1-1build1_amd64; 2026-10-17T19:56:20
+|   libmbim-glib4_1.31.2-0ubuntu3.1_amd64; 2026-10-17T19:56:28
+|   libmbim-proxy_1.31.2-0ubuntu3.1_amd64; 2026-10-17T19:56:28
+|   libmbim-utils_1.31.2-0ubuntu3.1_amd64; 2026-10-17T19:56:32
+|   libmd0_1.1.0-2build1.1_amd64; 2026-10-17T19:55:57
+|   libmm-glib0_1.23.4-0ubuntu2_amd64; 2026-10-17T19:56:28
+|   libmnl0_1.0.5-2build1_amd64; 2026-10-17T19:55:16
+|   libmodule-find-perl_0.16-2_all; 2026-10-17T19:56:32
+|   libmodule-scandeps-perl_1.35-1ubuntu0.24.04.1_all; 2026-10-17T19:56:32
+|   libmount1_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:51
+|   libmpfr6_4.2.1-1build1.1_amd64; 2026-10-17T19:56:18
+|   libmspack0t64_0.11-1.1build1_amd64; 2026-10-17T19:56:20
+|   libncurses6_6.4+20240113-1ubuntu2.2_amd64; 2026-10-17T19:56:22
+|   libncursesw6_6.4+20240113-1ubuntu2.2_amd64; 2026-10-17T19:55:56
+|   libnetfilter-conntrack3_1.0.9-6build1_amd64; 2026-10-17T19:56:21
+|   libnetplan1_1.1.2-8ubuntu1~24.04.3_amd64; 2026-10-17T19:56:13
+|   libnettle8t64_3.9.1-2.2build1.1_amd64; 2026-10-17T19:55:54
+|   libnewt0.52_0.52.24-2ubuntu2_amd64; 2026-10-17T19:55:16
+|   libnfnetlink0_1.0.2-2build1_amd64; 2026-10-17T19:56:21
+|   libnftables1_1.0.9-1ubuntu0.1_amd64; 2026-10-17T19:56:22
+|   libnftnl11_1.2.6-2build1_amd64; 2026-10-17T19:56:22
+|   libnghttp2-14_1.59.0-1ubuntu0.4_amd64; 2026-10-17T19:56:20
+|   libnl-3-200_3.7.0-0.3build1.1_amd64; 2026-10-17T19:56:21
+|   libnl-genl-3-200_3.7.0-0.3build1.1_amd64; 2026-10-17T19:56:29
+|   libnl-route-3-200_3.7.0-0.3build1.1_amd64; 2026-10-17T19:56:21
+|   libnpth0t64_1.6-3.1build1_amd64; 2026-10-17T19:55:16
+|   libnspr4_2:4.35-1.1build1_amd64; 2026-10-17T19:56:30
+|   libnss-systemd_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:51
+|   libnss3_2:3.98-1ubuntu0.2_amd64; 2026-10-17T19:56:30
+|   libntfs-3g89t64_1:2022.10.3-1.2ubuntu3.2_amd64; 2026-10-17T19:56:17
+|   libnuma1_2.0.18-1ubuntu0.24.04.1_amd64; 2026-10-17T19:56:22
+|   libnvme1t64_1.8-3ubuntu1_amd64; 2026-10-17T19:56:31
+|   libonig5_6.9.9-1build1_amd64; 2026-10-17T19:56:29
+|   libopeniscsiusr_2.1.9-3ubuntu5.5_amd64; 2026-10-17T19:56:18
+|   libp11-kit0_0.25.3-4ubuntu2.2_amd64; 2026-10-17T19:55:55
+|   libpackagekit-glib2-18_1.2.8-2ubuntu1.5_amd64; 2026-10-17T19:56:28
+|   libpam-cap_1:2.66-5ubuntu2.4_amd64; 2026-10-17T19:55:58
+|   libpam-modules-bin_1.5.3-5ubuntu5.7_amd64; 2026-10-17T19:55:50
+|   libpam-modules_1.5.3-5ubuntu5.7_amd64; 2026-10-17T19:55:50
+|   libpam-runtime_1.5.3-5ubuntu5.7_all; 2026-10-17T19:55:50
+|   libpam-systemd_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:50
+|   libpam0g_1.5.3-5ubuntu5.7_amd64; 2026-10-17T19:55:49
+|   libparted2t64_3.6-4build1_amd64; 2026-10-17T19:56:22
+|   libpcap0.8t64_1.10.4-4.1ubuntu3.1_amd64; 2026-10-17T19:56:22
+|   libpci3_1:3.10.0-2build1_amd64; 2026-10-17T19:56:20
+|   libpcre2-8-0_10.42-4ubuntu2.1_amd64; 2026-10-17T19:55:49
+|   libperl5.38t64_5.38.2-3.2ubuntu0.6_amd64; 2026-10-17T19:56:19
+|   libpipeline1_1.5.7-2_amd64; 2026-10-17T19:56:22
+|   libplymouth5_24.004.60-1ubuntu7.2_amd64; 2026-10-17T19:56:22
+|   libpng16-16t64_1.6.43-5ubuntu0.7_amd64; 2026-10-17T19:56:22
+|   libpolkit-agent-1-0_124-2ubuntu1.24.04.4_amd64; 2026-10-17T19:56:32
+|   libpolkit-gobject-1-0_124-2ubuntu1.24.04.4_amd64; 2026-10-17T19:56:24
+|   libpopt0_1.19+dfsg-1build1_amd64; 2026-10-17T19:55:16
+|   libproc-processtable-perl_0.636-1build3_amd64; 2026-10-17T19:56:32
+|   libproc2-0_2:4.0.4-4ubuntu3.3_amd64; 2026-10-17T19:55:57
+|   libprotobuf-c1_1.4.1-1ubuntu4_amd64; 2026-10-17T19:56:28
+|   libpsl5t64_0.21.2-1.1build1_amd64; 2026-10-17T19:56:22
+|   libpython3-stdlib_3.12.3-0ubuntu2.1_amd64; 2026-10-17T19:55:57
+|   libpython3.12-minimal_3.12.3-1ubuntu0.17_amd64; 2026-10-17T19:55:57
+|   libpython3.12-stdlib_3.12.3-1ubuntu0.17_amd64; 2026-10-17T19:55:56
+|   libpython3.12t64_3.12.3-1ubuntu0.17_amd64; 2026-10-17T19:56:32
+|   libqmi-glib5_1.35.2-0ubuntu2_amd64; 2026-10-17T19:56:28
+|   libqmi-proxy_1.35.2-0ubuntu2_amd64; 2026-10-17T19:56:28
+|   libqmi-utils_1.35.2-0ubuntu2_amd64; 2026-10-17T19:56:33
+|   libqrtr-glib0_1.2.2-1ubuntu4_amd64; 2026-10-17T19:56:28
+|   libreadline8t64_8.2-4build1_amd64; 2026-10-17T19:55:17
+|   libreiserfscore0t64_1:3.6.27-7.1build1_amd64; 2026-10-17T19:56:26
+|   librtmp1_2.4+20151223.gitfa8646d.1-2build7_amd64; 2026-10-17T19:56:24
+|   libsasl2-2_2.1.28+dfsg1-5ubuntu3.1_amd64; 2026-10-17T19:56:24
+|   libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.1_amd64; 2026-10-17T19:56:24
+|   libsasl2-modules_2.1.28+dfsg1-5ubuntu3.1_amd64; 2026-10-17T19:56:33
+|   libseccomp2_2.5.5-1ubuntu3.1_amd64; 2026-10-17T19:55:51
+|   libselinux1_3.5-2ubuntu2.1_amd64; 2026-10-17T19:55:49
+|   libsemanage-common_3.5-1build5_all; 2026-10-17T19:55:04
+|   libsemanage2_3.5-1build5_amd64; 2026-10-17T19:55:04
+|   libsensors-config_1:3.6.0-9build1_all; 2026-10-17T19:56:22
+|   libsensors5_1:3.6.0-9build1_amd64; 2026-10-17T19:56:22
+|   libsepol2_3.5-2build1_amd64; 2026-10-17T19:55:04
+|   libsgutils2-1.46-2_1.46-3ubuntu4.1_amd64; 2026-10-17T19:56:33
+|   libsharpyuv0_1.3.2-0.4build3_amd64; 2026-10-17T19:56:31
+|   libsigsegv2_2.14-1ubuntu2_amd64; 2026-10-17T19:56:18
+|   libslang2_2.3.3-3build2_amd64; 2026-10-17T19:55:17
+|   libsmartcols1_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:57
+|   libsnmp-base_5.9.4+dfsg-1.1ubuntu3.3_all; 2026-11-25T22:50:44
+|   libsnmp40t64_5.9.4+dfsg-1.1ubuntu3.3_amd64; 2026-11-25T22:50:45
+|   libsodium23_1.0.18-1ubuntu0.24.04.1_amd64; 2026-10-17T19:56:33
+|   libsort-naturally-perl_1.03-4_all; 2026-10-17T19:56:33
+|   libsqlite3-0_3.45.1-1ubuntu2.8_amd64; 2026-10-17T19:55:56
+|   libss2_1.47.0-2.4~exp1ubuntu4.1_amd64; 2026-10-17T19:55:57
+|   libssh-4_0.10.6-2ubuntu0.5_amd64; 2026-10-17T19:56:24
+|   libssl3t64_3.0.13-0ubuntu3.16_amd64; 2026-10-17T19:55:49
+|   libstdc++6_14.2.0-4ubuntu2~24.04.1_amd64; 2026-10-17T19:55:47
+|   libstemmer0d_2.2.0-4build1_amd64; 2026-10-17T19:56:24
+|   libsystemd-shared_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:52
+|   libsystemd0_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:52
+|   libtasn1-6_4.19.0-3ubuntu0.24.04.2_amd64; 2026-10-17T19:55:55
+|   libtcl8.6_8.6.14+dfsg-1build1_amd64; 2026-10-17T19:56:33
+|   libterm-readkey-perl_2.38-2build4_amd64; 2026-10-17T19:56:33
+|   libtext-charwidth-perl_0.04-11build3_amd64; 2026-10-17T19:55:17
+|   libtext-iconv-perl_1.7-8build3_amd64; 2026-10-17T19:55:17
+|   libtext-wrapi18n-perl_0.06-10_all; 2026-10-17T19:55:17
+|   libtiff6_4.5.1+git230720-4ubuntu2.5_amd64; 2026-10-17T19:56:31
+|   libtinfo6_6.4+20240113-1ubuntu2.2_amd64; 2026-10-17T19:55:56
+|   libtirpc-common_1.3.4+ds-1.1build1_all; 2026-10-17T19:55:17
+|   libtirpc3t64_1.3.4+ds-1.1build1_amd64; 2026-10-17T19:55:17
+|   libtraceevent1-plugin_1:1.8.2-1ubuntu2.1_amd64; 2026-10-17T19:56:22
+|   libtraceevent1_1:1.8.2-1ubuntu2.1_amd64; 2026-10-17T19:56:22
+|   libtracefs1_1.8.0-1ubuntu1_amd64; 2026-10-17T19:56:22
+|   libtss2-esys-3.0.2-0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-mu-4.0.1-0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-sys1t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-tcti-cmd0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-tcti-device0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-tcti-mssim0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libtss2-tcti-swtpm0t64_4.0.1-7.1ubuntu5.1_amd64; 2026-10-17T19:56:28
+|   libuchardet0_0.0.8-1build1_amd64; 2026-10-17T19:56:21
+|   libudev1_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:52
+|   libudisks2-0_2.10.1-6ubuntu1.5_amd64; 2026-10-17T19:56:33
+|   libunistring5_1.1-2build1.1_amd64; 2026-10-17T19:55:54
+|   libunwind8_1.6.2-3build1.1_amd64; 2026-10-17T19:56:23
+|   liburcu8t64_0.14.0-3.1build1_amd64; 2026-10-17T19:56:33
+|   libusb-1.0-0_2:1.0.27-1_amd64; 2026-10-17T19:56:22
+|   libutempter0_1.2.1-3build1_amd64; 2026-10-17T19:56:26
+|   libuuid1_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:52
+|   libuv1t64_1.48.0-1.1build1_amd64; 2026-10-17T19:56:20
+|   libvolume-key1_0.3.12-7build2_amd64; 2026-10-17T19:56:31
+|   libwebp7_1.3.2-0.4build3_amd64; 2026-10-17T19:56:31
+|   libwrap0_7.6.q-33_amd64; 2026-10-17T19:56:18
+|   libx11-6_2:1.8.7-1ubuntu0.1_amd64; 2026-10-17T19:56:22
+|   libx11-data_2:1.8.7-1ubuntu0.1_all; 2026-10-17T19:56:22
+|   libxau6_1:1.0.9-1build6_amd64; 2026-10-17T19:56:22
+|   libxcb1_1.15-1ubuntu2_amd64; 2026-10-17T19:56:22
+|   libxdmcp6_1:1.1.3-0ubuntu6_amd64; 2026-10-17T19:56:22
+|   libxext6_2:1.3.4-1build2_amd64; 2026-10-17T19:56:22
+|   libxkbcommon0_1.6.0-1build1_amd64; 2026-10-17T19:56:22
+|   libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64; 2026-10-17T19:55:59
+|   libxmlb2_0.3.24-1~ubuntu0.24.04.1_amd64; 2026-10-17T19:56:24
+|   libxmlsec1t64-openssl_1.2.39-5build2_amd64; 2026-10-17T19:56:20
+|   libxmlsec1t64_1.2.39-5build2_amd64; 2026-10-17T19:56:20
+|   libxmuu1_2:1.1.3-3build2_amd64; 2026-10-17T19:56:22
+|   libxpm4_1:3.5.17-1ubuntu0.24.04.2_amd64; 2026-10-17T19:56:31
+|   libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64; 2026-10-17T19:56:20
+|   libxtables12_1.8.10-3ubuntu2_amd64; 2026-10-17T19:55:17
+|   libxxhash0_0.8.2-2build1_amd64; 2026-10-17T19:55:17
+|   libyaml-0-2_0.2.5-1build1_amd64; 2026-10-17T19:55:17
+|   libzstd1_1.5.5+dfsg2-2build1.1_amd64; 2026-10-17T19:55:51
+|   linux-base_4.5ubuntu9+24.04.2_all; 2026-10-17T19:56:26
+|   linux-headers-6.8.0-147-generic_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-headers-6.8.0-147_6.8.0-147.147_all; 2026-10-17T19:56:36
+|   linux-headers-generic_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-headers-virtual_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-image-6.8.0-147-generic_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-image-virtual_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-libc-dev_6.8.0-147.147_amd64; 2026-10-17T19:56:32
+|   linux-modules-6.8.0-147-generic_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-tools-6.8.0-147-generic_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-tools-6.8.0-147_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   linux-tools-common_6.8.0-147.147_all; 2026-10-17T19:56:38
+|   linux-virtual_6.8.0-147.147_amd64; 2026-10-17T19:56:38
+|   locales_2.39-0ubuntu8.9_all; 2026-10-17T19:55:59
+|   login_1:4.13+dfsg1-4ubuntu3.2_amd64; 2026-10-17T19:55:53
+|   logrotate_3.21.0-2build1_amd64; 2026-10-17T19:55:18
+|   logsave_1.47.0-2.4~exp1ubuntu4.1_amd64; 2026-10-17T19:55:55
+|   lsb-release_12.0-2_all; 2026-10-17T19:55:18
+|   lshw_02.19.git.2021.06.19.996aaad9c7-2ubuntu0.24.04.1_amd64; 2026-10-17T19:56:23
+|   lsof_4.95.0-1build3_amd64; 2026-10-17T19:56:23
+|   lvm2_2.03.16-3ubuntu3.2_amd64; 2026-10-17T19:56:39
+|   lxd-agent-loader_0.7ubuntu0.1_all; 2026-10-17T19:56:39
+|   lxd-installer_4ubuntu0.1_all; 2026-10-17T19:56:39
+|   man-db_2.12.0-4build2_amd64; 2026-10-17T19:56:23
+|   manpages-dev_6.7-2_all; 2026-10-17T19:56:39
+|   manpages_6.7-2_all; 2026-10-17T19:56:23
+|   mawk_1.3.4.20240123-1build1_amd64; 2026-10-17T19:55:05
+|   mdadm_4.3-1ubuntu2.1_amd64; 2026-10-17T19:56:39
+|   media-types_10.1.0_all; 2026-10-17T19:55:18
+|   modemmanager_1.23.4-0ubuntu2_amd64; 2026-10-17T19:56:39
+|   mokutil_0.6.0-2build3_amd64; 2026-10-17T19:58:21
+|   motd-news-config_13ubuntu10.5_all; 2026-10-17T19:56:39
+|   mount_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:52
+|   mtr-tiny_0.95-1.1ubuntu0.1_amd64; 2026-10-17T19:56:23
+|   multipath-tools_0.9.4-5ubuntu8.2_amd64; 2026-10-17T19:56:43
+|   nano_7.2-2ubuntu0.2_amd64; 2026-10-17T19:56:23
+|   ncurses-base_6.4+20240113-1ubuntu2.2_all; 2026-10-17T19:55:54
+|   ncurses-bin_6.4+20240113-1ubuntu2.2_amd64; 2026-10-17T19:55:53
+|   ncurses-term_6.4+20240113-1ubuntu2.2_all; 2026-10-17T19:56:40
+|   needrestart_3.6-7ubuntu4.5_all; 2026-10-17T19:56:40
+|   netbase_6.4_all; 2026-10-17T19:55:18
+|   netcat-openbsd_1.226-1ubuntu2_amd64; 2026-10-17T19:55:18
+|   netplan-generator_1.1.2-8ubuntu1~24.04.3_amd64; 2026-10-17T19:56:13
+|   netplan.io_1.1.2-8ubuntu1~24.04.3_amd64; 2026-10-17T19:56:13
+|   networkd-dispatcher_2.2.4-1_all; 2026-10-17T19:55:18
+|   nftables_1.0.9-1ubuntu0.1_amd64; 2026-10-17T19:56:23
+|   ntfs-3g_1:2022.10.3-1.2ubuntu3.2_amd64; 2026-10-17T19:56:17
+|   numactl_2.0.18-1ubuntu0.24.04.1_amd64; 2026-10-17T19:56:23
+|   open-iscsi_2.1.9-3ubuntu5.5_amd64; 2026-10-17T19:56:18
+|   open-vm-tools_2:13.0.10-0ubuntu0.24.04.2_amd64; 2026-10-17T19:56:20
+|   openssh-client_1:9.6p1-3ubuntu13.20_amd64; 2026-10-17T19:56:18
+|   openssh-server_1:9.6p1-3ubuntu13.20_amd64; 2026-10-17T19:56:18
+|   openssh-sftp-server_1:9.6p1-3ubuntu13.20_amd64; 2026-10-17T19:56:18
+|   openssl_3.0.13-0ubuntu3.16_amd64; 2026-10-17T19:55:57
+|   os-prober_1.81ubuntu4_amd64; 2026-10-17T19:56:40
+|   overlayroot_0.49~24.04.1_all; 2026-10-17T19:56:44
+|   packagekit-tools_1.2.8-2ubuntu1.5_amd64; 2026-10-17T19:56:40
+|   packagekit_1.2.8-2ubuntu1.5_amd64; 2026-10-17T19:56:40
+|   parted_3.6-4build1_amd64; 2026-10-17T19:56:23
+|   passwd_1:4.13+dfsg1-4ubuntu3.2_amd64; 2026-10-17T19:55:57
+|   pastebinit_1.6.2-1_all; 2026-10-17T19:56:40
+|   patch_2.7.6-7build3_amd64; 2026-10-17T19:56:19
+|   pci.ids_0.0~2024.03.31-1ubuntu0.1_all; 2026-10-17T19:56:20
+|   pciutils_1:3.10.0-2build1_amd64; 2026-10-17T19:56:20
+|   perl-base_5.38.2-3.2ubuntu0.6_amd64; 2026-10-17T19:55:53
+|   perl-modules-5.38_5.38.2-3.2ubuntu0.6_all; 2026-10-17T19:56:19
+|   perl_5.38.2-3.2ubuntu0.6_amd64; 2026-10-17T19:56:19
+|   pigz_2.8-1_amd64; 2026-11-25T22:49:11
+|   pinentry-curses_1.2.1-3ubuntu5_amd64; 2026-10-17T19:56:27
+|   plymouth-theme-ubuntu-text_24.004.60-1ubuntu7.2_amd64; 2026-10-17T19:56:23
+|   plymouth_24.004.60-1ubuntu7.2_amd64; 2026-10-17T19:56:23
+|   polkitd_124-2ubuntu1.24.04.4_amd64; 2026-10-17T19:56:39
+|   pollinate_4.33-3.1ubuntu1.3_all; 2026-10-17T19:56:40
+|   powermgmt-base_1.37ubuntu0.1_all; 2026-10-17T19:56:23
+|   procps_2:4.0.4-4ubuntu3.3_amd64; 2026-10-17T19:55:57
+|   psmisc_23.7-1build1_amd64; 2026-10-17T19:55:39
+|   publicsuffix_20231001.0357-0.1_all; 2026-10-17T19:56:23
+|   python-apt-common_2.7.7ubuntu5.3_all; 2026-10-17T19:55:59
+|   python-babel-localedata_2.10.3-3build1_all; 2026-10-17T19:56:40
+|   python3-apport_2.28.3-0ubuntu0.1_all; 2026-10-17T19:56:18
+|   python3-apt_2.7.7ubuntu5.3_amd64; 2026-10-17T19:55:59
+|   python3-attr_23.2.0-2_all; 2026-10-17T19:56:30
+|   python3-automat_22.10.0-2_all; 2026-10-17T19:56:30
+|   python3-babel_2.10.3-3build1_all; 2026-10-17T19:56:40
+|   python3-bcrypt_3.2.2-1build1_amd64; 2026-10-17T19:56:30
+|   python3-blinker_1.7.0-1_all; 2026-10-17T19:56:17
+|   python3-boto3_1.34.46+dfsg-1ubuntu1_all; 2026-10-17T19:56:41
+|   python3-botocore_1.34.46+repack-1ubuntu1_all; 2026-10-17T19:56:41
+|   python3-bpfcc_0.29.1+ds-1ubuntu7_all; 2026-10-17T19:56:25
+|   python3-certifi_2023.11.17-1_all; 2026-10-17T19:56:18
+|   python3-cffi-backend_1.16.0-2build1_amd64; 2026-10-17T19:55:18
+|   python3-chardet_5.2.0+dfsg-1_all; 2026-10-17T19:56:18
+|   python3-click_8.1.6-2_all; 2026-10-17T19:56:41
+|   python3-colorama_0.4.6-4_all; 2026-10-17T19:56:41
+|   python3-commandnotfound_23.04.0_all; 2026-10-17T19:56:21
+|   python3-configobj_5.0.8-3_all; 2026-10-17T19:56:30
+|   python3-constantly_23.10.4-1_all; 2026-10-17T19:56:30
+|   python3-cryptography_41.0.7-4ubuntu0.4_amd64; 2026-10-17T19:56:17
+|   python3-dateutil_2.8.2-3ubuntu1_all; 2026-10-17T19:56:40
+|   python3-dbus_1.3.2-5build3_amd64; 2026-10-17T19:55:18
+|   python3-debconf_1.5.86ubuntu1_all; 2026-10-17T19:56:19
+|   python3-debian_0.1.49ubuntu2_all; 2026-10-17T19:56:19
+|   python3-distro-info_1.7build1_all; 2026-10-17T19:56:19
+|   python3-distro_1.9.0-1_all; 2026-10-17T19:56:17
+|   python3-distupgrade_1:24.04.29_all; 2026-10-17T19:56:19
+|   python3-gdbm_3.12.3-0ubuntu1_amd64; 2026-10-17T19:56:21
+|   python3-gi_3.48.2-1_amd64; 2026-10-17T19:55:18
+|   python3-hamcrest_2.1.0-1_all; 2026-10-17T19:56:30
+|   python3-httplib2_0.20.4-3ubuntu0.1_all; 2026-10-17T19:56:17
+|   python3-hyperlink_21.0.0-5_all; 2026-10-17T19:56:30
+|   python3-idna_3.6-2ubuntu0.2_all; 2026-10-17T19:56:18
+|   python3-incremental_22.10.0-1_all; 2026-10-17T19:56:30
+|   python3-jinja2_3.1.2-1ubuntu1.3_all; 2026-10-17T19:56:42
+|   python3-jmespath_1.0.1-1_all; 2026-10-17T19:56:41
+|   python3-json-pointer_2.0-0ubuntu1_all; 2026-10-17T19:56:42
+|   python3-jsonpatch_1.32-3_all; 2026-10-17T19:56:42
+|   python3-jsonschema_4.10.3-2ubuntu1_all; 2026-10-17T19:56:42
+|   python3-jwt_2.7.0-1ubuntu0.3_all; 2026-10-17T19:56:17
+|   python3-launchpadlib_1.11.0-6_all; 2026-10-17T19:56:17
+|   python3-lazr.restfulclient_0.14.6-1_all; 2026-10-17T19:56:17
+|   python3-lazr.uri_1.0.6-3_all; 2026-10-17T19:56:17
+|   python3-magic_2:0.4.27-3_all; 2026-10-17T19:56:43
+|   python3-markdown-it_3.0.0-2_all; 2026-10-17T19:55:18
+|   python3-markupsafe_2.1.5-1build2_amd64; 2026-10-17T19:56:41
+|   python3-mdurl_0.1.2-1_all; 2026-10-17T19:55:18
+|   python3-minimal_3.12.3-0ubuntu2.1_amd64; 2026-10-17T19:55:55
+|   python3-netaddr_0.8.0-2ubuntu1_all; 2026-10-17T19:56:25
+|   python3-netifaces_0.11.0-2build3_amd64; 2026-10-17T19:55:18
+|   python3-netplan_1.1.2-8ubuntu1~24.04.3_amd64; 2026-10-17T19:56:13
+|   python3-newt_0.52.24-2ubuntu2_amd64; 2026-10-17T19:56:26
+|   python3-oauthlib_3.2.2-1_all; 2026-10-17T19:56:17
+|   python3-openssl_23.2.0-1ubuntu0.1_all; 2026-10-17T19:56:30
+|   python3-packaging_24.0-1_all; 2026-10-17T19:56:42
+|   python3-pexpect_4.9-2_all; 2026-10-17T19:56:42
+|   python3-pkg-resources_68.1.2-2ubuntu1.2_all; 2026-10-17T19:55:59
+|   python3-problem-report_2.28.3-0ubuntu0.1_all; 2026-10-17T19:56:17
+|   python3-ptyprocess_0.7.0-5_all; 2026-10-17T19:56:42
+|   python3-pyasn1-modules_0.2.8-1_all; 2026-10-17T19:56:30
+|   python3-pyasn1_0.4.8-4ubuntu0.3_all; 2026-10-17T19:56:30
+|   python3-pygments_2.17.2+dfsg-1_all; 2026-10-17T19:55:18
+|   python3-pyparsing_3.1.1-1_all; 2026-10-17T19:56:17
+|   python3-pyrsistent_0.20.0-1build2_amd64; 2026-10-17T19:56:42
+|   python3-requests_2.31.0+dfsg-1ubuntu1.2_all; 2026-10-17T19:56:18
+|   python3-rich_13.7.1-1_all; 2026-10-17T19:55:18
+|   python3-s3transfer_0.10.1-1ubuntu2_all; 2026-10-17T19:56:41
+|   python3-serial_3.5-2_all; 2026-10-17T19:56:42
+|   python3-service-identity_24.1.0-1_all; 2026-10-17T19:56:30
+|   python3-setuptools_68.1.2-2ubuntu1.2_all; 2026-10-17T19:56:30
+|   python3-six_1.16.0-4_all; 2026-10-17T19:56:17
+|   python3-software-properties_0.99.49.4_all; 2026-10-17T19:56:42
+|   python3-systemd_235-1build4_amd64; 2026-10-17T19:56:42
+|   python3-twisted_24.3.0-1ubuntu0.2_all; 2026-10-17T19:56:30
+|   python3-typing-extensions_4.10.0-1_all; 2026-10-17T19:55:18
+|   python3-tz_2024.1-2_all; 2026-10-17T19:56:40
+|   python3-update-manager_1:24.04.12_all; 2026-10-17T19:56:19
+|   python3-urllib3_2.0.7-1ubuntu0.8_all; 2026-10-17T19:56:18
+|   python3-wadllib_1.3.6-5_all; 2026-10-17T19:56:17
+|   python3-yaml_6.0.1-2build2_amd64; 2026-10-17T19:55:19
+|   python3-zope.interface_6.1-1build1_amd64; 2026-10-17T19:56:30
+|   python3.12-minimal_3.12.3-1ubuntu0.17_amd64; 2026-10-17T19:55:56
+|   python3.12_3.12.3-1ubuntu0.17_amd64; 2026-10-17T19:55:56
+|   python3_3.12.3-0ubuntu2.1_amd64; 2026-10-17T19:55:56
+|   readline-common_8.2-4build1_all; 2026-10-17T19:55:19
+|   rpcsvc-proto_1.4.2-0ubuntu7_amd64; 2026-10-17T19:56:32
+|   rsync_3.2.7-1ubuntu1.5_amd64; 2026-10-17T19:56:17
+|   rsyslog_8.2312.0-3ubuntu9.4_amd64; 2026-10-17T19:55:59
+|   run-one_1.17-0ubuntu2_all; 2026-10-17T19:56:42
+|   runc_1.3.4-0ubuntu1~24.04.1_amd64; 2026-11-25T22:49:11
+|   sbsigntool_0.9.4-3.1ubuntu7_amd64; 2026-10-17T19:56:42
+|   screen_4.9.1-1ubuntu1_amd64; 2026-10-17T19:56:42
+|   secureboot-db_1.9build1_amd64; 2026-10-17T19:56:42
+|   sed_4.9-2ubuntu0.24.04.1_amd64; 2026-10-17T19:55:53
+|   sensible-utils_0.0.22_all; 2026-10-17T19:55:05
+|   sg3-utils-udev_1.46-3ubuntu4.1_all; 2026-10-17T19:56:42
+|   sg3-utils_1.46-3ubuntu4.1_amd64; 2026-10-17T19:56:42
+|   sgml-base_1.31_all; 2026-10-17T19:56:19
+|   shared-mime-info_2.4-4_amd64; 2026-10-17T19:55:19
+|   shim-signed_1.58+15.8-0ubuntu1_amd64; 2026-10-17T19:58:21
+|   snapd_2.77.1+ubuntu24.04_amd64; 2026-10-17T19:56:43
+|   snmpd_5.9.4+dfsg-1.1ubuntu3.3_amd64; 2026-11-25T22:50:45
+|   software-properties-common_0.99.49.4_all; 2026-10-17T19:56:43
+|   sosreport_4.11.2-0ubuntu0~24.04.1_amd64; 2026-10-17T19:56:43
+|   squashfs-tools_1:4.6.1-1build1_amd64; 2026-10-17T19:56:42
+|   ssh-import-id_5.11-0ubuntu2.24.04.1_all; 2026-10-17T19:56:45
+|   strace_6.8-0ubuntu2_amd64; 2026-10-17T19:56:23
+|   sudo_1.9.15p5-3ubuntu5.24.04.4_amd64; 2026-10-17T19:55:59
+|   sysstat_12.6.1-2_amd64; 2026-10-17T19:56:23
+|   systemd-dev_255.4-1ubuntu8.18_all; 2026-10-17T19:55:51
+|   systemd-hwe-hwdb_255.1.7_all; 2026-10-17T19:55:59
+|   systemd-resolved_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:50
+|   systemd-sysv_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:50
+|   systemd-timesyncd_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:49
+|   systemd_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:51
+|   sysvinit-utils_3.08-6ubuntu3_amd64; 2026-10-17T19:55:05
+|   tar_1.35+dfsg-3ubuntu0.4_amd64; 2026-10-17T19:55:52
+|   tcl8.6_8.6.14+dfsg-1build1_amd64; 2026-10-17T19:56:43
+|   tcl_8.6.14build1_amd64; 2026-10-17T19:56:43
+|   tcpdump_4.99.4-3ubuntu4.24.04.1_amd64; 2026-10-17T19:56:23
+|   telnet_0.17+2.5-3ubuntu4.2_all; 2026-10-17T19:56:23
+|   thin-provisioning-tools_0.9.0-2ubuntu5.1_amd64; 2026-10-17T19:56:43
+|   time_1.9-0.2build1_amd64; 2026-10-17T19:56:23
+|   tmux_3.4-1ubuntu0.1_amd64; 2026-10-17T19:56:26
+|   tnftp_20230507-2build3_amd64; 2026-10-17T19:56:21
+|   tpm-udev_0.6ubuntu1_all; 2026-10-17T19:56:28
+|   trace-cmd_3.2-1ubuntu2_amd64; 2026-10-17T19:56:23
+|   tzdata_2026e-0ubuntu0.24.04.1_all; 2026-10-17T19:55:56
+|   ubuntu-fan_0.12.16+24.04.1_all; 2026-11-25T22:49:15
+|   ubuntu-kernel-accessories_1.539.2_amd64; 2026-10-17T19:56:43
+|   ubuntu-keyring_2023.11.28.1_all; 2026-10-17T19:55:19
+|   ubuntu-minimal_1.539.2_amd64; 2026-10-17T19:56:00
+|   ubuntu-pro-client-l10n_37.2ubuntu~24.04.1_amd64; 2026-10-17T19:55:59
+|   ubuntu-pro-client_37.2ubuntu~24.04.1_amd64; 2026-10-17T19:56:00
+|   ubuntu-release-upgrader-core_1:24.04.29_all; 2026-10-17T19:56:19
+|   ubuntu-server_1.539.2_amd64; 2026-10-17T19:56:44
+|   ubuntu-standard_1.539.2_amd64; 2026-10-17T19:56:23
+|   ucf_3.0043+nmu1_all; 2026-10-17T19:55:19
+|   udev_255.4-1ubuntu8.18_amd64; 2026-10-17T19:55:51
+|   udisks2_2.10.1-6ubuntu1.5_amd64; 2026-10-17T19:56:44
+|   ufw_0.36.2-6_all; 2026-10-17T19:56:24
+|   unattended-upgrades_2.9.1+nmu4ubuntu1_all; 2026-10-17T19:56:44
+|   update-manager-core_1:24.04.12_all; 2026-10-17T19:56:19
+|   update-notifier-common_3.192.68.2_all; 2026-10-17T19:56:19
+|   usb-modeswitch-data_20191128-6_all; 2026-10-17T19:56:45
+|   usb-modeswitch_2.6.1-3ubuntu3_amd64; 2026-10-17T19:56:45
+|   usb.ids_2024.03.18-1_all; 2026-10-17T19:56:24
+|   usbutils_1:017-3build1_amd64; 2026-10-17T19:56:23
+|   util-linux_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:53
+|   uuid-runtime_2.39.3-9ubuntu6.6_amd64; 2026-10-17T19:55:57
+|   vim-common_2:9.1.0016-1ubuntu7.20_all; 2026-10-17T19:56:00
+|   vim-runtime_2:9.1.0016-1ubuntu7.20_all; 2026-10-17T19:56:44
+|   vim-tiny_2:9.1.0016-1ubuntu7.20_amd64; 2026-10-17T19:56:00
+|   vim_2:9.1.0016-1ubuntu7.20_amd64; 2026-10-17T19:56:44
+|   wget_1.21.4-1ubuntu4.5_amd64; 2026-10-17T19:56:23
+|   whiptail_0.52.24-2ubuntu2_amd64; 2026-10-17T19:55:20
+|   xauth_1:1.1.2-1build1_amd64; 2026-10-17T19:56:24
+|   xdg-user-dirs_0.18-1build1_amd64; 2026-10-17T19:55:20
+|   xfsprogs_6.6.0-1ubuntu2.1_amd64; 2026-10-17T19:56:44
+|   xkb-data_2.41-2ubuntu1.1_all; 2026-10-17T19:55:55
+|   xml-core_0.19_all; 2026-10-17T19:56:39
+|   xxd_2:9.1.0016-1ubuntu7.20_amd64; 2026-10-17T19:56:00
+|   xz-utils_5.6.1+really5.4.5-1ubuntu0.3_amd64; 2026-10-17T19:56:23
+|   zerofree_1.1.1-1build5_amd64; 2026-10-17T19:56:45
+|   zlib1g_1:1.3.dfsg-3.1ubuntu2.2_amd64; 2026-10-17T19:55:52
+|_  zstd_1.5.5+dfsg2-2build1.1_amd64; 2026-10-17T19:56:19
+| snmp-processes: 
+|   1: 
+|     Name: systemd
+|     Path: /sbin/init
+|   2: 
+|     Name: kthreadd
+|   3: 
+|     Name: pool_workqueue_release
+|   4: 
+|     Name: kworker/R-rcu_g
+|   5: 
+|     Name: kworker/R-rcu_p
+|   6: 
+|     Name: kworker/R-slub_
+|   7: 
+|     Name: kworker/R-netns
+|   9: 
+|     Name: kworker/0:0H-events_highpri
+|   10: 
+|     Name: kworker/0:1-cgroup_free
+|   12: 
+|     Name: kworker/R-mm_pe
+|   13: 
+|     Name: rcu_tasks_kthread
+|   14: 
+|     Name: rcu_tasks_rude_kthread
+|   15: 
+|     Name: rcu_tasks_trace_kthread
+|   16: 
+|     Name: ksoftirqd/0
+|   17: 
+|     Name: rcu_preempt
+|   18: 
+|     Name: migration/0
+|   19: 
+|     Name: idle_inject/0
+|   20: 
+|     Name: cpuhp/0
+|   21: 
+|     Name: cpuhp/1
+|   22: 
+|     Name: idle_inject/1
+|   23: 
+|     Name: migration/1
+|   24: 
+|     Name: ksoftirqd/1
+|   26: 
+|     Name: kworker/1:0H-kblockd
+|   27: 
+|     Name: kdevtmpfs
+|   28: 
+|     Name: kworker/R-inet_
+|   29: 
+|     Name: kauditd
+|   30: 
+|     Name: khungtaskd
+|   31: 
+|     Name: oom_reaper
+|   33: 
+|     Name: kworker/R-write
+|   34: 
+|     Name: kcompactd0
+|   36: 
+|     Name: ksmd
+|   38: 
+|     Name: khugepaged
+|   39: 
+|     Name: kworker/R-kinte
+|   40: 
+|     Name: kworker/R-kbloc
+|   41: 
+|     Name: kworker/R-blkcg
+|   42: 
+|     Name: irq/9-acpi
+|   43: 
+|     Name: kworker/R-tpm_d
+|   44: 
+|     Name: kworker/R-ata_s
+|   45: 
+|     Name: kworker/R-md
+|   46: 
+|     Name: kworker/R-md_bi
+|   47: 
+|     Name: kworker/R-edac-
+|   48: 
+|     Name: kworker/R-devfr
+|   49: 
+|     Name: watchdogd
+|   50: 
+|     Name: kworker/R-quota
+|   51: 
+|     Name: kworker/0:1H-kblockd
+|   52: 
+|     Name: kswapd0
+|   53: 
+|     Name: ecryptfs-kthread
+|   54: 
+|     Name: kworker/R-kthro
+|   55: 
+|     Name: irq/24-pciehp
+|   56: 
+|     Name: irq/25-pciehp
+|   57: 
+|     Name: irq/26-pciehp
+|   58: 
+|     Name: irq/27-pciehp
+|   59: 
+|     Name: irq/28-pciehp
+|   60: 
+|     Name: irq/29-pciehp
+|   61: 
+|     Name: irq/30-pciehp
+|   62: 
+|     Name: irq/31-pciehp
+|   63: 
+|     Name: irq/32-pciehp
+|   64: 
+|     Name: irq/33-pciehp
+|   65: 
+|     Name: irq/34-pciehp
+|   66: 
+|     Name: irq/35-pciehp
+|   67: 
+|     Name: irq/36-pciehp
+|   68: 
+|     Name: irq/37-pciehp
+|   69: 
+|     Name: irq/38-pciehp
+|   70: 
+|     Name: irq/39-pciehp
+|   71: 
+|     Name: kworker/R-acpi_
+|   72: 
+|     Name: scsi_eh_0
+|   73: 
+|     Name: kworker/R-scsi_
+|   74: 
+|     Name: scsi_eh_1
+|   75: 
+|     Name: kworker/R-scsi_
+|   79: 
+|     Name: kworker/R-mld
+|   80: 
+|     Name: kworker/R-ipv6_
+|   87: 
+|     Name: kworker/R-kstrp
+|   89: 
+|     Name: kworker/u5:0
+|   94: 
+|     Name: kworker/R-crypt
+|   95: 
+|     Name: kworker/0:2-events
+|   104: 
+|     Name: kworker/R-charg
+|   165: 
+|     Name: kworker/1:2-cgroup_free
+|   166: 
+|     Name: kworker/0:3-cgroup_release
+|   167: 
+|     Name: scsi_eh_2
+|   168: 
+|     Name: kworker/R-scsi_
+|   169: 
+|     Name: scsi_eh_3
+|   170: 
+|     Name: kworker/R-scsi_
+|   171: 
+|     Name: scsi_eh_4
+|   172: 
+|     Name: kworker/R-scsi_
+|   173: 
+|     Name: scsi_eh_5
+|   174: 
+|     Name: kworker/R-scsi_
+|   175: 
+|     Name: scsi_eh_6
+|   176: 
+|     Name: kworker/R-scsi_
+|   177: 
+|     Name: scsi_eh_7
+|   178: 
+|     Name: kworker/R-scsi_
+|   179: 
+|     Name: scsi_eh_8
+|   180: 
+|     Name: kworker/R-scsi_
+|   181: 
+|     Name: scsi_eh_9
+|   182: 
+|     Name: kworker/R-scsi_
+|   183: 
+|     Name: scsi_eh_10
+|   184: 
+|     Name: kworker/R-scsi_
+|   185: 
+|     Name: scsi_eh_11
+|   186: 
+|     Name: kworker/R-scsi_
+|   187: 
+|     Name: scsi_eh_12
+|   188: 
+|     Name: kworker/R-scsi_
+|   189: 
+|     Name: scsi_eh_13
+|   190: 
+|     Name: kworker/R-scsi_
+|   191: 
+|     Name: scsi_eh_14
+|   192: 
+|     Name: kworker/R-scsi_
+|   193: 
+|     Name: scsi_eh_15
+|   194: 
+|     Name: kworker/R-scsi_
+|   195: 
+|     Name: scsi_eh_16
+|   196: 
+|     Name: kworker/R-scsi_
+|   197: 
+|     Name: scsi_eh_17
+|   198: 
+|     Name: kworker/R-scsi_
+|   199: 
+|     Name: scsi_eh_18
+|   200: 
+|     Name: kworker/R-scsi_
+|   201: 
+|     Name: scsi_eh_19
+|   202: 
+|     Name: kworker/R-scsi_
+|   203: 
+|     Name: scsi_eh_20
+|   204: 
+|     Name: kworker/R-scsi_
+|   205: 
+|     Name: scsi_eh_21
+|   206: 
+|     Name: kworker/R-scsi_
+|   207: 
+|     Name: scsi_eh_22
+|   208: 
+|     Name: kworker/R-scsi_
+|   209: 
+|     Name: scsi_eh_23
+|   210: 
+|     Name: kworker/R-scsi_
+|   211: 
+|     Name: scsi_eh_24
+|   212: 
+|     Name: kworker/R-scsi_
+|   213: 
+|     Name: scsi_eh_25
+|   214: 
+|     Name: kworker/R-scsi_
+|   215: 
+|     Name: scsi_eh_26
+|   216: 
+|     Name: kworker/R-scsi_
+|   217: 
+|     Name: scsi_eh_27
+|   218: 
+|     Name: kworker/R-scsi_
+|   219: 
+|     Name: scsi_eh_28
+|   220: 
+|     Name: kworker/R-scsi_
+|   221: 
+|     Name: scsi_eh_29
+|   222: 
+|     Name: kworker/R-scsi_
+|   223: 
+|     Name: scsi_eh_30
+|   224: 
+|     Name: kworker/R-scsi_
+|   225: 
+|     Name: scsi_eh_31
+|   226: 
+|     Name: kworker/R-scsi_
+|   246: 
+|     Name: kworker/u4:25-ext4-rsv-conversion
+|   247: 
+|     Name: kworker/u4:26-events_unbound
+|   248: 
+|     Name: kworker/u4:27-flush-8:0
+|   249: 
+|     Name: kworker/u4:28-events_unbound
+|   250: 
+|     Name: kworker/u4:29-events_freezable_power_
+|   278: 
+|     Name: kworker/1:2H-kblockd
+|   334: 
+|     Name: kworker/R-raid5
+|   371: 
+|     Name: jbd2/sda1-8
+|   372: 
+|     Name: kworker/R-ext4-
+|   605: 
+|     Name: psimon
+|   610: 
+|     Name: systemd-journal
+|     Path: /usr/lib/systemd/systemd-journald
+|   632: 
+|     Name: kworker/R-kmpat
+|   633: 
+|     Name: kworker/R-kmpat
+|   635: 
+|     Name: kworker/1:3-cgroup_free
+|   647: 
+|     Name: multipathd
+|     Path: /sbin/multipathd
+|     Params: -d -s
+|   650: 
+|     Name: systemd-udevd
+|     Path: /usr/lib/systemd/systemd-udevd
+|   682: 
+|     Name: psimon
+|   775: 
+|     Name: jbd2/sda16-8
+|   776: 
+|     Name: kworker/R-ext4-
+|   804: 
+|     Name: systemd-resolve
+|     Path: /usr/lib/systemd/systemd-resolved
+|   806: 
+|     Name: systemd-timesyn
+|     Path: /usr/lib/systemd/systemd-timesyncd
+|   967: 
+|     Name: VGAuthService
+|     Path: /usr/bin/VGAuthService
+|   968: 
+|     Name: vmtoolsd
+|     Path: /usr/bin/vmtoolsd
+|   1038: 
+|     Name: irq/16-vmwgfx
+|   1039: 
+|     Name: kworker/R-ttm
+|   1284: 
+|     Name: systemd-network
+|     Path: /usr/lib/systemd/systemd-networkd
+|   1291: 
+|     Name: kworker/1:4-events
+|   1334: 
+|     Name: cron
+|     Path: /usr/sbin/cron
+|     Params: -f -P
+|   1335: 
+|     Name: dbus-daemon
+|     Path: @dbus-daemon
+|     Params: --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+|   1339: 
+|     Name: polkitd
+|     Path: /usr/lib/polkit-1/polkitd
+|     Params: --no-debug
+|   1344: 
+|     Name: snmpd
+|     Path: /usr/sbin/snmpd
+|     Params: -LOw -u Debian-snmp -g Debian-snmp -I -smux mteTrigger mteTriggerConf -f
+|   1347: 
+|     Name: systemd-logind
+|     Path: /usr/lib/systemd/systemd-logind
+|   1350: 
+|     Name: udisksd
+|     Path: /usr/libexec/udisks2/udisksd
+|   1359: 
+|     Name: sshd
+|     Path: sshd: /usr/sbin/sshd -D [listener] 2 of 10-100 startups
+|   1377: 
+|     Name: containerd
+|     Path: /usr/bin/containerd
+|   1390: 
+|     Name: agetty
+|     Path: /sbin/agetty
+|     Params: -o -p -- \u --noclear - linux
+|   1406: 
+|     Name: unattended-upgr
+|     Path: /usr/bin/python3
+|     Params: /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+|   1470: 
+|     Name: ModemManager
+|     Path: /usr/sbin/ModemManager
+|   1535: 
+|     Name: rsyslogd
+|     Path: /usr/sbin/rsyslogd
+|     Params: -n -iNONE
+|   1877: 
+|     Name: dockerd
+|     Path: /usr/bin/dockerd
+|     Params: -H fd:// --containerd=/run/containerd/containerd.sock
+|   2107: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id ee305a0ff6f0d95498ae69b9c5aa4e43c148a0c0fbfa1578188a8712d73df72c -address /run/containerd/containerd.sock
+|   2126: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id 9d96d07d6e23a7685ed47b80ef5cf21ccd012e66ca2538681eb5c5fcabd6cfe0 -address /run/containerd/containerd.sock
+|   2146: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id c569fcbc75787f6ca31175c2e2b728344b561844763002a9273bdbbea0d1c19c -address /run/containerd/containerd.sock
+|   2147: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id 5772d1398496e2145e0517f0df3d9076049e0b3c6fa70575b52455dbebc018a0 -address /run/containerd/containerd.sock
+|   2232: 
+|     Name: mosquitto
+|     Path: /usr/sbin/mosquitto
+|     Params: -c /mosquitto/config/mosquitto.conf
+|   2244: 
+|     Name: nginx
+|     Path: nginx: master process nginx -g daemon off;
+|   2258: 
+|     Name: redis-server
+|     Path: redis-server *:6379
+|   2267: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2335: 
+|     Name: nginx
+|     Path: nginx: worker process
+|   2336: 
+|     Name: nginx
+|     Path: nginx: worker process
+|   2343: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2344: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2345: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   6023: 
+|     Name: kworker/u4:0
+|   6033: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id c7fbe300db1c6597626150c23b51cbb807d709b0fae95930ee69c7771c1528d8 -address /run/containerd/containerd.sock
+|   6056: 
+|     Name: vsftpd
+|     Path: vsftpd
+|     Params: /etc/vsftpd.conf
+|   6164: 
+|     Name: kworker/0:0-events
+|   6802: 
+|     Name: vsftpd
+|     Path: vsftpd
+|_    Params: /etc/vsftpd.conf
+MAC Address: 00:50:56:3A:56:20 (VMware)
+Service Info: Host: ubuntu-target; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 25 11:00:44 2026 -- 1 IP address (1 host up) scanned in 28.82 seconds

@@ -1,0 +1,17 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:55:41 2026 as: /usr/lib/nmap/nmap -n -sV --version-intensity 9 -Pn -p 21,22,80,443,1883,6379,8888 --reason -oA scans/tn2/t2-sV9 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00056s latency).
+
+PORT     STATE    SERVICE                  REASON         VERSION
+21/tcp   open     ftp                      syn-ack ttl 64 vsftpd 3.0.3
+22/tcp   open     ssh                      syn-ack ttl 64 OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+80/tcp   open     http                     syn-ack ttl 64 Apache httpd 2.4.49 ((Unix))
+443/tcp  open     ssl/http                 syn-ack ttl 64 nginx 1.27.5
+1883/tcp open     mosquitto version 2.0.23 syn-ack ttl 64
+6379/tcp filtered redis                    no-response
+8888/tcp filtered sun-answerbook           no-response
+MAC Address: 00:50:56:3A:56:20 (VMware)
+Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 25 10:56:02 2026 -- 1 IP address (1 host up) scanned in 20.75 seconds

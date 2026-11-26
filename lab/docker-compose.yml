@@ -1,0 +1,52 @@
+# Lab Nmap — 5 dịch vụ có cấu hình yếu biết trước (W1, W3, W4, W5, W6).
+# Mọi service dùng network_mode: host (KHÔNG khai báo ports:) để gói tin đi qua
+# chuỗi INPUT của Ubuntu → ufw lọc được như với dịch vụ chạy trực tiếp.
+services:
+  ftp:                                   # W1 FTP ẩn danh
+    build: ./ftp
+    container_name: ftp
+    network_mode: host
+    restart: unless-stopped
+
+  http:                                  # W3 Apache 2.4.49 (bản có lỗi) + Indexes
+    image: httpd:2.4.49
+    container_name: http
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./http/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - ./http/htdocs:/usr/local/apache2/htdocs:ro
+
+  https:                                 # W4 TLS 1.0/1.1
+    image: nginx:1.27
+    container_name: https
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./https/default.conf:/etc/nginx/conf.d/default.conf:ro   # thay file gốc → không chiếm cổng 80
+      - ./https/certs:/etc/nginx/certs:ro
+
+  mqtt:                                  # W5 MQTT ẩn danh
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  mqtt-seed:                             # 1 message giữ lại cho mqtt-subscribe (T10)
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-seed
+    network_mode: host
+    restart: "no"
+    depends_on: [mqtt]
+    entrypoint: ["sh", "-c"]
+    command:
+      - for i in $$(seq 15); do mosquitto_pub -h 127.0.0.1 -t lab/sensor/temp -m 23.5 -r -q 1 && exit 0; sleep 1; done; exit 1
+
+  redis:                                 # W6 Redis không mật khẩu (chỉ lọt qua luật ufw sai)
+    image: redis:7.2
+    container_name: redis
+    network_mode: host
+    restart: unless-stopped
+    command: ["redis-server", "--protected-mode", "no"]   # để cấu hình yếu hiện rõ trong phụ lục A

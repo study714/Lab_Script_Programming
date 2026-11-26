@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Wed Nov 25 11:08:47 2026 as: /usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T0 -p 21,22 -oA scans/tn4/t4-p2-T0 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T0 -p 21,22 -oA scans/tn4/t4-p2-T0 192.168.56.20" start="1795622927" startstr="Wed Nov 25 11:08:47 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="2" services="21-22"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1795623527" endtime="1795623827"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" method="table" conf="3"/></port>
+</ports>
+<times srtt="458" rttvar="3799" to="300000000"/>
+</host>
+<runstats><finished time="1795623827" timestr="Wed Nov 25 11:23:47 2026" summary="Nmap done at Wed Nov 25 11:23:47 2026; 1 IP address (1 host up) scanned in 900.29 seconds" elapsed="900.29" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

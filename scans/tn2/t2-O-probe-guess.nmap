@@ -1,0 +1,34 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:58:14 2026 as: /usr/lib/nmap/nmap -n -sS -sU -O --osscan-guess -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 --reason -oA scans/tn2/t2-O-probe-guess 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00064s latency).
+
+PORT     STATE    SERVICE        REASON
+21/tcp   open     ftp            syn-ack ttl 64
+22/tcp   open     ssh            syn-ack ttl 64
+80/tcp   open     http           syn-ack ttl 64
+443/tcp  open     https          syn-ack ttl 64
+1883/tcp open     mqtt           syn-ack ttl 64
+6379/tcp filtered redis          no-response
+8888/tcp closed   sun-answerbook reset ttl 64
+9999/udp closed   distinct       port-unreach ttl 64
+MAC Address: 00:50:56:3A:56:20 (VMware)
+Aggressive OS guesses: Linux 5.0 - 5.14 (98%), MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3) (98%), OpenWrt 21.02 (Linux 5.4) (95%), Linux 4.15 - 5.19 (95%), Linux 2.6.32 - 3.13 (94%), Linux 5.1 - 5.15 (94%), Linux 5.14 - 6.8 (94%), Linux 6.0 (94%), OpenWrt 22.03 (Linux 5.10) (94%), Linux 6.18 (94%)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.991%E=4%D=11/25%OT=21%CT=8888%CU=9999%PV=Y%DS=1%DC=D%G=Y%M=0050
+OS:56%TM=6B0705A4%P=x86_64-pc-linux-gnu)SEQ(SP=102%GCD=1%ISR=10C%TI=Z%CI=Z%
+OS:II=I%TS=A)SEQ(SP=102%GCD=1%ISR=10E%TI=Z%CI=Z%TS=A)SEQ(SP=103%GCD=1%ISR=1
+OS:08%TI=Z%CI=Z%TS=A)SEQ(SP=105%GCD=1%ISR=10C%TI=Z%CI=Z%TS=A)SEQ(SP=105%GCD
+OS:=1%ISR=10E%TI=Z%CI=Z%TS=A)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11
+OS:NW7%O4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE8
+OS:8%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW7%CC=Y%Q=)
+OS:T1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=
+OS:0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD
+OS:=B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=N)U
+OS:1(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE
+OS:(R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 25 10:58:28 2026 -- 1 IP address (1 host up) scanned in 13.48 seconds

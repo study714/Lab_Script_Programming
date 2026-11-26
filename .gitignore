@@ -1,0 +1,29 @@
+# Gói bắt mạng (lớn, có thể chứa dữ liệu nhạy cảm)
+*.pcap
+*.pcapng
+# Khóa/chứng chỉ TLS tự ký (sinh lại trên Ubuntu)
+*.key
+*.pem
+*.crt
+# Mật khẩu MQTT của bản vá
+lab/mqtt/passwd*
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+# Tài liệu tham khảo và ảnh không thuộc dự án
+*.pdf
+*.jpg
+# Không gian làm việc của công cụ thực thi kế hoạch
+.superpowers/
+# Mật khẩu Redis của bản vá
+lab/.env
+# Tài liệu báo cáo và tài liệu nội bộ — không đưa lên repo, chỉ giữ phần lab
+*.docx
+de-cuong-nmap.html
+danh-gia-de-cuong-nmap.html
+phan-bien-danh-gia-de-cuong.html
+ke-hoach-trien-khai-nmap.html
+report/src/
+report/hinh/
+CLAUDE.md

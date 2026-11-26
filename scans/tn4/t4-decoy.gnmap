@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:19:26 2026 as: /usr/lib/nmap/nmap -n -Pn -sS -D 192.168.56.50,192.168.56.60,ME --reason -p 21,6379,8888 -oA scans/tn4/t4-decoy 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp///, 6379/filtered/tcp//redis///, 8888/filtered/tcp//sun-answerbook///
+# Nmap done at Wed Nov 25 11:19:27 2026 -- 1 IP address (1 host up) scanned in 1.40 seconds

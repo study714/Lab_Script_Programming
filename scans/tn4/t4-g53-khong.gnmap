@@ -1,0 +1,4 @@
+# Nmap 7.991 scan initiated Wed Nov 25 11:11:39 2026 as: /usr/lib/nmap/nmap -n -Pn --reason -sS -p 6379 -oA scans/tn4/t4-g53-khong 192.168.56.20
+Host: 192.168.56.20 ()	Status: Up
+Host: 192.168.56.20 ()	Ports: 6379/filtered/tcp//redis///
+# Nmap done at Wed Nov 25 11:11:40 2026 -- 1 IP address (1 host up) scanned in 0.38 seconds

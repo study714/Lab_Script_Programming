@@ -1,0 +1,4 @@
+redis_version:7.2.17
+redis_mode:standalone
+os:Linux 6.8.0-147-generic x86_64
+tcp_port:6379

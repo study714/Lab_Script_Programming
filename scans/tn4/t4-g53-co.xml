@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Wed Nov 25 11:11:40 2026 as: /usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -g 53 -p 6379 -oA scans/tn4/t4-g53-co 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -g 53 -p 6379 -oA scans/tn4/t4-g53-co 192.168.56.20" start="1795623100" startstr="Wed Nov 25 11:11:40 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="1" services="6379"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1795623100" endtime="1795623100"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.20" addrtype="ipv4"/>
+<address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="6379"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="redis" method="table" conf="3"/></port>
+</ports>
+<times srtt="383" rttvar="3864" to="100000"/>
+</host>
+<runstats><finished time="1795623100" timestr="Wed Nov 25 11:11:40 2026" summary="Nmap done at Wed Nov 25 11:11:40 2026; 1 IP address (1 host up) scanned in 0.19 seconds" elapsed="0.19" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

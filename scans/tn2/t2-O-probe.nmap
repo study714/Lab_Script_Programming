@@ -1,0 +1,33 @@
+# Nmap 7.991 scan initiated Wed Nov 25 10:56:55 2026 as: /usr/lib/nmap/nmap -n -sS -sU -O -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 --reason -oA scans/tn2/t2-O-probe 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up, received arp-response (0.00066s latency).
+
+PORT     STATE    SERVICE        REASON
+21/tcp   open     ftp            syn-ack ttl 64
+22/tcp   open     ssh            syn-ack ttl 64
+80/tcp   open     http           syn-ack ttl 64
+443/tcp  open     https          syn-ack ttl 64
+1883/tcp open     mqtt           syn-ack ttl 64
+6379/tcp filtered redis          no-response
+8888/tcp closed   sun-answerbook reset ttl 64
+9999/udp closed   distinct       port-unreach ttl 64
+MAC Address: 00:50:56:3A:56:20 (VMware)
+No exact OS matches for host (If you know what OS is running on it, see https://nmap.org/submit/ ).
+TCP/IP fingerprint:
+OS:SCAN(V=7.991%E=4%D=11/25%OT=21%CT=8888%CU=9999%PV=Y%DS=1%DC=D%G=Y%M=0050
+OS:56%TM=6B070554%P=x86_64-pc-linux-gnu)SEQ(SP=100%GCD=1%ISR=10F%TI=Z%CI=Z%
+OS:TS=A)SEQ(SP=103%GCD=1%ISR=10A%TI=Z%CI=Z%II=I%TS=A)SEQ(SP=106%GCD=1%ISR=1
+OS:0B%TI=Z%CI=Z%TS=A)SEQ(SP=107%GCD=1%ISR=10C%TI=Z%CI=Z%TS=A)SEQ(SP=FA%GCD=
+OS:1%ISR=10D%TI=Z%CI=Z%TS=A)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11N
+OS:W7%O4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE88
+OS:%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW7%CC=Y%Q=)T
+OS:1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0
+OS:%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=
+OS:B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=N)U1
+OS:(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(
+OS:R=Y%DFI=N%T=40%CD=S)
+
+Network Distance: 1 hop
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Nov 25 10:57:08 2026 -- 1 IP address (1 host up) scanned in 13.51 seconds

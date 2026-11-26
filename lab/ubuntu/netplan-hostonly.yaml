@@ -1,0 +1,14 @@
+# Netplan v2 cho Ubuntu mục tiêu (cũng là network-config của cloud-init).
+# Card Host-only (vmnet1): IP tĩnh .20, KHÔNG gateway → lab cô lập.
+# Card NAT (vmnet8): DHCP, chỉ để kéo gói/image Docker.
+# Ghép card theo MAC tĩnh đặt trong ubuntu-target.vmx.
+version: 2
+ethernets:
+  hostonly:
+    match:
+      macaddress: "00:50:56:3a:56:20"
+    addresses: [192.168.56.20/24]
+  nat:
+    match:
+      macaddress: "00:50:56:3a:57:20"
+    dhcp4: true

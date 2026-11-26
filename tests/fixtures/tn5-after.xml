@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap fixture" version="7.991" xmloutputversion="1.05">
+<host><status state="up" reason="arp-response"/><address addr="192.168.56.20" addrtype="ipv4"/>
+<ports>
+<port protocol="tcp" portid="21"><state state="open" reason="syn-ack"/><service name="ftp" product="vsftpd" version="3.0.3"/></port>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack"/><service name="http" product="Apache httpd" version="2.4.62"/>
+<script id="vulners" output="&#xa;  cpe:/a:apache:http_server:2.4.62: &#xa;    	CVE-2026-59797	9.8	https://vulners.com/cve/CVE-2026-59797&#xa;"/></port>
+</ports></host>
+<runstats><finished time="1" elapsed="26.84" exit="success"/></runstats>
+</nmaprun>
