@@ -1,6 +1,6 @@
-# Nmap 7.991 scan initiated Wed Nov 25 10:53:48 2026 as: /usr/lib/nmap/nmap -n -sU -Pn -p 53,123,161,9999 --reason -oA scans/tn1/t1-sU-on 192.168.56.20
+# Nmap 7.991 scan initiated Thu Dec 17 01:24:19 2026 as: /usr/lib/nmap/nmap -n -sU -Pn -p 53,123,161,9999 --reason -oA scans/tn1/t1-sU-on 192.168.56.20
 Nmap scan report for 192.168.56.20
-Host is up, received arp-response (0.00058s latency).
+Host is up, received arp-response (0.00061s latency).
 
 PORT     STATE         SERVICE  REASON
 53/udp   open|filtered domain   no-response
@@ -9,4 +9,4 @@ PORT     STATE         SERVICE  REASON
 9999/udp open|filtered distinct no-response
 MAC Address: 00:50:56:3A:56:20 (VMware)
 
-# Nmap done at Wed Nov 25 10:53:49 2026 -- 1 IP address (1 host up) scanned in 1.55 seconds
+# Nmap done at Thu Dec 17 01:24:21 2026 -- 1 IP address (1 host up) scanned in 1.41 seconds

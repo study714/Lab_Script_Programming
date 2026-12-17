@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
 <?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
-<!-- Nmap 7.991 scan initiated Wed Nov 25 10:56:02 2026 as: /usr/lib/nmap/nmap -n -sU -sV -Pn -p 161 -&#45;reason -oA scans/tn2/t2-sUV 192.168.56.20 -->
-<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sU -sV -Pn -p 161 -&#45;reason -oA scans/tn2/t2-sUV 192.168.56.20" start="1795622162" startstr="Wed Nov 25 10:56:02 2026" version="7.991" xmloutputversion="1.05">
+<!-- Nmap 7.991 scan initiated Thu Dec 17 01:42:40 2026 as: /usr/lib/nmap/nmap -n -sU -sV -Pn -p 161 -&#45;reason -oN scans/tn2/t2-sUV.nmap -oX scans/tn2/t2-sUV.xml 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sU -sV -Pn -p 161 -&#45;reason -oN scans/tn2/t2-sUV.nmap -oX scans/tn2/t2-sUV.xml 192.168.56.20" start="1797446560" startstr="Thu Dec 17 01:42:40 2026" version="7.991" xmloutputversion="1.05">
 <scaninfo type="udp" protocol="udp" numservices="1" services="161"/>
 <verbose level="0"/>
 <debugging level="0"/>
@@ -12,15 +12,15 @@
 <hostnames>
 </hostnames>
 </hosthint>
-<host starttime="1795622162" endtime="1795622162"><status state="up" reason="arp-response" reason_ttl="0"/>
+<host starttime="1797446560" endtime="1797446560"><status state="up" reason="arp-response" reason_ttl="0"/>
 <address addr="192.168.56.20" addrtype="ipv4"/>
 <address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
 <hostnames>
 </hostnames>
 <ports><port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="SNMPv1 server; net-snmp SNMPv3 server" extrainfo="public" hostname="ubuntu-target" method="probed" conf="10"/></port>
 </ports>
-<times srtt="586" rttvar="3871" to="100000"/>
+<times srtt="480" rttvar="3941" to="100000"/>
 </host>
-<runstats><finished time="1795622162" timestr="Wed Nov 25 10:56:02 2026" summary="Nmap done at Wed Nov 25 10:56:02 2026; 1 IP address (1 host up) scanned in 0.66 seconds" elapsed="0.66" exit="success"/><hosts up="1" down="0" total="1"/>
+<runstats><finished time="1797446560" timestr="Thu Dec 17 01:42:40 2026" summary="Nmap done at Thu Dec 17 01:42:40 2026; 1 IP address (1 host up) scanned in 0.40 seconds" elapsed="0.40" exit="success"/><hosts up="1" down="0" total="1"/>
 </runstats>
 </nmaprun>

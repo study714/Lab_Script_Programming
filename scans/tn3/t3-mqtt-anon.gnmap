@@ -1,4 +1,0 @@
-# Nmap 7.991 scan initiated Wed Nov 25 11:08:03 2026 as: /usr/lib/nmap/nmap -n -Pn -p 1883 --script ./nse/mqtt-anon.nse --reason -oA scans/tn3/t3-mqtt-anon 192.168.56.20
-Host: 192.168.56.20 ()	Status: Up
-Host: 192.168.56.20 ()	Ports: 1883/open/tcp//mqtt///
-# Nmap done at Wed Nov 25 11:08:03 2026 -- 1 IP address (1 host up) scanned in 0.24 seconds

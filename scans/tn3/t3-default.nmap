@@ -1,11 +1,9 @@
-# Nmap 7.991 scan initiated Wed Nov 25 11:00:15 2026 as: /usr/lib/nmap/nmap -n -sS -sU -sV -Pn -p T:21,22,80,443,1883,6379,8888,U:161 --reason --script default -oA scans/tn3/t3-default 192.168.56.20
+# Nmap 7.991 scan initiated Thu Dec 17 01:57:29 2026 as: /usr/lib/nmap/nmap -n -sS -sU -sV -Pn -p T:21,22,80,443,1883,6379,8888,U:161 --reason --script default -oN scans/tn3/t3-default.nmap -oX scans/tn3/t3-default.xml 192.168.56.20
 Nmap scan report for 192.168.56.20
-Host is up, received arp-response (0.00079s latency).
+Host is up, received arp-response (0.00041s latency).
 
 PORT     STATE    SERVICE                  REASON              VERSION
 21/tcp   open     ftp                      syn-ack ttl 64      vsftpd 3.0.3
-| ftp-anon: Anonymous FTP login allowed (FTP code 230)
-|_drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
 | ftp-syst: 
 |   STAT: 
 | FTP server status:
@@ -19,135 +17,113 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |      At session startup, client count was 3
 |      vsFTPd 3.0.3 - secure, fast, stable
 |_End of status
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub
 22/tcp   open     ssh                      syn-ack ttl 64      OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
 | ssh-hostkey: 
 |   256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
 |_  256 91:8d:3a:53:5c:b2:2a:e4:ee:c2:b7:bd:ae:0a:fc:b6 (ED25519)
 80/tcp   open     http                     syn-ack ttl 64      Apache httpd 2.4.49 ((Unix))
+|_http-title: Lab Nmap
+|_http-server-header: Apache/2.4.49 (Unix)
 | http-methods: 
 |_  Potentially risky methods: TRACE
-|_http-server-header: Apache/2.4.49 (Unix)
-|_http-title: Lab Nmap
 443/tcp  open     ssl/http                 syn-ack ttl 64      nginx 1.27.5
-|_http-server-header: nginx/1.27.5
-| ssl-cert: Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
-| Not valid before: 2026-11-25T15:49:39
-|_Not valid after:  2027-11-25T15:49:39
-|_http-title: Welcome to nginx!
 | tls-alpn: 
 |   http/1.1
 |   http/1.0
 |_  http/0.9
+|_http-title: Welcome to nginx!
+| ssl-cert: Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
+| Not valid before: 2026-11-25T15:49:39
+|_Not valid after:  2027-11-25T15:49:39
 |_ssl-date: TLS randomness does not represent time
+|_http-server-header: nginx/1.27.5
 1883/tcp open     mosquitto version 2.0.23 syn-ack ttl 64
 | mqtt-subscribe: 
 |   Topics and their most recent payloads: 
-|     $SYS/broker/publish/bytes/sent: 706
-|     $SYS/broker/load/publish/sent/15min: 8.44
-|     $SYS/broker/load/connections/15min: 0.46
-|     $SYS/broker/load/sockets/5min: 0.97
-|     $SYS/broker/load/publish/received/1min: 0.06
-|     $SYS/broker/load/publish/sent/1min: 5.32
-|     $SYS/broker/load/messages/sent/15min: 9.14
-|     $SYS/broker/load/bytes/sent/15min: 330.21
-|     $SYS/broker/load/connections/5min: 0.84
-|     $SYS/broker/clients/inactive: 3
-|     $SYS/broker/load/messages/received/1min: 1.28
-|     $SYS/broker/store/messages/bytes: 197
-|     $SYS/broker/load/bytes/sent/5min: 595.76
-|     $SYS/broker/messages/sent: 202
-|     $SYS/broker/load/publish/dropped/15min: 0.00
-|     $SYS/broker/clients/disconnected: 3
-|     $SYS/broker/subscriptions/count: 6
-|     $SYS/broker/version: mosquitto version 2.0.23
-|     $SYS/broker/uptime: 517 seconds
-|     lab/sensor/temp: 23.5
-|     $SYS/broker/store/messages/count: 52
+|     $SYS/broker/load/messages/received/1min: 3.80
+|     $SYS/broker/load/sockets/1min: 2.20
+|     $SYS/broker/load/bytes/sent/1min: 2054.54
+|     $SYS/broker/bytes/received: 464
 |     $SYS/broker/shared_subscriptions/count: 0
-|     $SYS/broker/retained messages/count: 52
-|     $SYS/broker/load/bytes/received/15min: 14.08
-|     $SYS/broker/clients/active: 0
-|     $SYS/broker/load/messages/sent/5min: 16.56
-|     $SYS/broker/publish/messages/sent: 189
-|     $SYS/broker/load/messages/received/5min: 1.43
-|     $SYS/broker/publish/messages/dropped: 0
-|     $SYS/broker/publish/bytes/received: 1
-|     $SYS/broker/messages/stored: 52
-|     $SYS/broker/load/sockets/15min: 0.58
-|     $SYS/broker/clients/expired: 0
-|     $SYS/broker/clients/total: 3
-|     $SYS/broker/load/publish/dropped/5min: 0.00
-|     $SYS/broker/clients/connected: 0
-|     $SYS/broker/messages/received: 16
-|     $SYS/broker/bytes/received: 280
-|     $SYS/broker/clients/maximum: 3
-|     $SYS/broker/load/sockets/1min: 0.92
-|     $SYS/broker/load/publish/sent/5min: 15.28
-|     $SYS/broker/bytes/sent: 7550
-|     $SYS/broker/load/bytes/received/5min: 25.26
-|     $SYS/broker/load/messages/sent/1min: 6.57
-|     $SYS/broker/load/bytes/received/1min: 22.64
 |     $SYS/broker/load/messages/received/15min: 0.80
-|     $SYS/broker/load/bytes/sent/1min: 205.65
-|     $SYS/broker/load/connections/1min: 1.08
+|     $SYS/broker/load/bytes/sent/5min: 539.63
 |     $SYS/broker/load/publish/dropped/1min: 0.00
-|     $SYS/broker/publish/messages/received: 1
-|     $SYS/broker/load/publish/received/15min: 0.07
-|_    $SYS/broker/load/publish/received/5min: 0.20
+|     $SYS/broker/load/publish/dropped/15min: 0.00
+|     $SYS/broker/load/bytes/received/1min: 79.39
+|     $SYS/broker/load/connections/1min: 2.35
+|     $SYS/broker/bytes/sent: 14622
+|     $SYS/broker/load/sockets/5min: 0.67
+|     $SYS/broker/publish/messages/received: 3
+|     $SYS/broker/clients/connected: 1
+|     $SYS/broker/retained messages/count: 52
+|     $SYS/broker/load/messages/sent/1min: 55.88
+|     $SYS/broker/version: mosquitto version 2.0.23
+|     lab/sensor/temp: 23.5
+|     $SYS/broker/load/sockets/15min: 0.45
+|     $SYS/broker/load/bytes/sent/15min: 371.37
+|     $SYS/broker/messages/received: 26
+|     $SYS/broker/store/messages/bytes: 204
+|     $SYS/broker/clients/inactive: 4
+|     $SYS/broker/load/connections/15min: 0.44
+|     $SYS/broker/subscriptions/count: 10
+|     $SYS/broker/load/bytes/received/15min: 14.87
+|     $SYS/broker/load/messages/sent/15min: 10.24
+|     $SYS/broker/store/messages/count: 52
+|     $SYS/broker/uptime: 7788 seconds
+|     $SYS/broker/messages/sent: 384
+|     $SYS/broker/clients/active: 1
+|     $SYS/broker/publish/messages/sent: 363
+|     $SYS/broker/load/publish/received/15min: 0.09
+|     $SYS/broker/load/publish/received/5min: 0.21
+|     $SYS/broker/publish/messages/dropped: 0
+|     $SYS/broker/publish/bytes/sent: 1403
+|     $SYS/broker/publish/bytes/received: 3
+|     $SYS/broker/load/connections/5min: 0.67
+|     $SYS/broker/load/messages/sent/5min: 14.83
+|     $SYS/broker/load/publish/received/1min: 0.53
+|     $SYS/broker/load/publish/sent/15min: 9.49
+|     $SYS/broker/messages/stored: 52
+|     $SYS/broker/load/publish/sent/5min: 13.71
+|     $SYS/broker/load/publish/sent/1min: 52.08
+|     $SYS/broker/clients/disconnected: 4
+|     $SYS/broker/clients/expired: 0
+|     $SYS/broker/load/publish/dropped/5min: 0.00
+|     $SYS/broker/load/bytes/received/5min: 22.55
+|     $SYS/broker/clients/maximum: 5
+|     $SYS/broker/clients/total: 5
+|_    $SYS/broker/load/messages/received/5min: 1.14
 6379/tcp filtered redis                    no-response
 8888/tcp filtered sun-answerbook           no-response
 161/udp  open     snmp                     udp-response ttl 64 SNMPv1 server; net-snmp SNMPv3 server (public)
-| snmp-info: 
-|   enterprise: net-snmp
-|   engineIDFormat: unknown
-|   engineIDData: 2b79537bd603076b00000000
-|   snmpEngineBoots: 3
-|_  snmpEngineTime: 8m40s
 | snmp-netstat: 
 |   TCP  0.0.0.0:21           0.0.0.0:0
 |   TCP  0.0.0.0:22           0.0.0.0:0
 |   TCP  0.0.0.0:443          0.0.0.0:0
 |   TCP  0.0.0.0:1883         0.0.0.0:0
 |   TCP  0.0.0.0:6379         0.0.0.0:0
-|   TCP  127.0.0.1:45273      0.0.0.0:0
+|   TCP  127.0.0.1:46551      0.0.0.0:0
 |   TCP  127.0.0.53:53        0.0.0.0:0
 |   TCP  127.0.0.54:53        0.0.0.0:0
-|   TCP  192.168.56.20:21     192.168.56.10:47512
-|   TCP  192.168.56.20:21     192.168.56.10:47522
-|   TCP  192.168.56.20:21     192.168.56.10:47524
-|   TCP  192.168.56.20:22     192.168.56.10:44738
-|   TCP  192.168.56.20:22     192.168.56.10:44746
-|   TCP  192.168.56.20:22     192.168.56.10:44756
-|   TCP  192.168.56.20:443    192.168.56.10:40593
-|   TCP  192.168.56.20:443    192.168.56.10:52552
-|   TCP  192.168.56.20:443    192.168.56.10:52596
-|   TCP  192.168.56.20:443    192.168.56.10:52626
-|   TCP  192.168.56.20:443    192.168.56.10:52632
-|   TCP  192.168.56.20:443    192.168.56.10:52638
-|   TCP  192.168.56.20:443    192.168.56.10:52642
-|   TCP  192.168.56.20:1883   192.168.56.10:34158
-|   TCP  192.168.56.20:21102  192.168.56.10:47584
+|   TCP  192.168.56.20:21     192.168.56.10:39452
+|   TCP  192.168.56.20:21     192.168.56.10:39464
+|   TCP  192.168.56.20:21     192.168.56.10:39478
+|   TCP  192.168.56.20:21     192.168.56.10:58772
+|   TCP  192.168.56.20:22     192.168.56.1:40008
+|   TCP  192.168.56.20:443    192.168.56.10:34669
+|   TCP  192.168.56.20:443    192.168.56.10:57880
+|   TCP  192.168.56.20:443    192.168.56.10:57894
+|   TCP  192.168.56.20:443    192.168.56.10:57906
+|   TCP  192.168.56.20:443    192.168.56.10:57912
+|   TCP  192.168.56.20:443    192.168.56.10:57922
+|   TCP  192.168.56.20:443    192.168.56.10:57934
+|   TCP  192.168.56.20:443    192.168.56.10:57936
+|   TCP  192.168.56.20:1883   192.168.56.10:42848
+|   TCP  192.168.56.20:21110  192.168.56.10:35276
 |   UDP  0.0.0.0:161          *:*
 |   UDP  127.0.0.53:53        *:*
-|   UDP  127.0.0.54:53        *:*
-|_  UDP  192.168.122.134:68   *:*
-| snmp-sysdescr: Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
-|_  System uptime: 8m41.52s (52152 timeticks)
-| snmp-interfaces: 
-|   lo
-|     IP address: 127.0.0.1  Netmask: 255.0.0.0
-|     Type: softwareLoopback  Speed: 10 Mbps
-|     Traffic stats: 6.35 Kb sent, 6.35 Kb received
-|   ens160
-|     IP address: 192.168.56.20  Netmask: 255.255.255.0
-|     MAC address: 00:50:56:3a:56:20 (VMware)
-|     Type: ethernetCsmacd  Speed: 4 Gbps
-|     Traffic stats: 488.30 Kb sent, 841.90 Kb received
-|   ens192
-|     IP address: 192.168.122.134  Netmask: 255.255.255.0
-|     MAC address: 00:50:56:3a:57:20 (VMware)
-|     Type: ethernetCsmacd  Speed: 4 Gbps
-|_    Traffic stats: 2.66 Kb sent, 2.94 Kb received
+|_  UDP  127.0.0.54:53        *:*
 | snmp-win32-software: 
 |   adduser_3.137ubuntu1_all; 2026-10-17T19:55:11
 |   apparmor_4.0.1really4.0.1-0ubuntu0.24.04.9_amd64; 2026-10-17T19:56:20
@@ -842,9 +818,7 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |   7: 
 |     Name: kworker/R-netns
 |   9: 
-|     Name: kworker/0:0H-events_highpri
-|   10: 
-|     Name: kworker/0:1-cgroup_free
+|     Name: kworker/0:0H-kblockd
 |   12: 
 |     Name: kworker/R-mm_pe
 |   13: 
@@ -872,7 +846,7 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |   24: 
 |     Name: ksoftirqd/1
 |   26: 
-|     Name: kworker/1:0H-kblockd
+|     Name: kworker/1:0H-events_highpri
 |   27: 
 |     Name: kdevtmpfs
 |   28: 
@@ -883,12 +857,14 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |     Name: khungtaskd
 |   31: 
 |     Name: oom_reaper
-|   33: 
-|     Name: kworker/R-write
 |   34: 
+|     Name: kworker/R-write
+|   35: 
 |     Name: kcompactd0
 |   36: 
 |     Name: ksmd
+|   37: 
+|     Name: kworker/1:1-cgroup_release
 |   38: 
 |     Name: khugepaged
 |   39: 
@@ -916,7 +892,7 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |   50: 
 |     Name: kworker/R-quota
 |   51: 
-|     Name: kworker/0:1H-kblockd
+|     Name: kworker/1:1H-kblockd
 |   52: 
 |     Name: kswapd0
 |   53: 
@@ -975,310 +951,362 @@ PORT     STATE    SERVICE                  REASON              VERSION
 |     Name: kworker/u5:0
 |   94: 
 |     Name: kworker/R-crypt
-|   95: 
-|     Name: kworker/0:2-events
 |   104: 
 |     Name: kworker/R-charg
-|   165: 
-|     Name: kworker/1:2-cgroup_free
+|   147: 
+|     Name: kworker/0:1H
 |   166: 
-|     Name: kworker/0:3-cgroup_release
-|   167: 
 |     Name: scsi_eh_2
+|   167: 
+|     Name: kworker/R-scsi_
 |   168: 
-|     Name: kworker/R-scsi_
-|   169: 
 |     Name: scsi_eh_3
+|   169: 
+|     Name: kworker/R-scsi_
 |   170: 
-|     Name: kworker/R-scsi_
-|   171: 
 |     Name: scsi_eh_4
+|   171: 
+|     Name: kworker/R-scsi_
 |   172: 
-|     Name: kworker/R-scsi_
-|   173: 
 |     Name: scsi_eh_5
+|   173: 
+|     Name: kworker/R-scsi_
 |   174: 
-|     Name: kworker/R-scsi_
-|   175: 
 |     Name: scsi_eh_6
+|   175: 
+|     Name: kworker/R-scsi_
 |   176: 
-|     Name: kworker/R-scsi_
-|   177: 
 |     Name: scsi_eh_7
+|   177: 
+|     Name: kworker/R-scsi_
 |   178: 
-|     Name: kworker/R-scsi_
-|   179: 
 |     Name: scsi_eh_8
+|   179: 
+|     Name: kworker/R-scsi_
 |   180: 
-|     Name: kworker/R-scsi_
-|   181: 
 |     Name: scsi_eh_9
+|   181: 
+|     Name: kworker/R-scsi_
 |   182: 
-|     Name: kworker/R-scsi_
-|   183: 
 |     Name: scsi_eh_10
+|   183: 
+|     Name: kworker/R-scsi_
 |   184: 
-|     Name: kworker/R-scsi_
-|   185: 
 |     Name: scsi_eh_11
+|   185: 
+|     Name: kworker/R-scsi_
 |   186: 
-|     Name: kworker/R-scsi_
-|   187: 
 |     Name: scsi_eh_12
+|   187: 
+|     Name: kworker/R-scsi_
 |   188: 
-|     Name: kworker/R-scsi_
-|   189: 
 |     Name: scsi_eh_13
+|   189: 
+|     Name: kworker/R-scsi_
 |   190: 
-|     Name: kworker/R-scsi_
-|   191: 
 |     Name: scsi_eh_14
+|   191: 
+|     Name: kworker/R-scsi_
 |   192: 
-|     Name: kworker/R-scsi_
-|   193: 
 |     Name: scsi_eh_15
+|   193: 
+|     Name: kworker/R-scsi_
 |   194: 
-|     Name: kworker/R-scsi_
-|   195: 
 |     Name: scsi_eh_16
+|   195: 
+|     Name: kworker/R-scsi_
 |   196: 
-|     Name: kworker/R-scsi_
-|   197: 
 |     Name: scsi_eh_17
+|   197: 
+|     Name: kworker/R-scsi_
 |   198: 
-|     Name: kworker/R-scsi_
-|   199: 
 |     Name: scsi_eh_18
+|   199: 
+|     Name: kworker/R-scsi_
 |   200: 
-|     Name: kworker/R-scsi_
-|   201: 
 |     Name: scsi_eh_19
+|   201: 
+|     Name: kworker/R-scsi_
 |   202: 
-|     Name: kworker/R-scsi_
-|   203: 
 |     Name: scsi_eh_20
+|   203: 
+|     Name: kworker/R-scsi_
 |   204: 
-|     Name: kworker/R-scsi_
-|   205: 
 |     Name: scsi_eh_21
+|   205: 
+|     Name: kworker/R-scsi_
 |   206: 
-|     Name: kworker/R-scsi_
-|   207: 
 |     Name: scsi_eh_22
+|   207: 
+|     Name: kworker/R-scsi_
 |   208: 
-|     Name: kworker/R-scsi_
-|   209: 
 |     Name: scsi_eh_23
+|   209: 
+|     Name: kworker/R-scsi_
 |   210: 
-|     Name: kworker/R-scsi_
-|   211: 
 |     Name: scsi_eh_24
+|   211: 
+|     Name: kworker/R-scsi_
 |   212: 
-|     Name: kworker/R-scsi_
-|   213: 
 |     Name: scsi_eh_25
+|   213: 
+|     Name: kworker/R-scsi_
 |   214: 
-|     Name: kworker/R-scsi_
-|   215: 
 |     Name: scsi_eh_26
+|   215: 
+|     Name: kworker/R-scsi_
 |   216: 
-|     Name: kworker/R-scsi_
-|   217: 
 |     Name: scsi_eh_27
+|   217: 
+|     Name: kworker/R-scsi_
 |   218: 
-|     Name: kworker/R-scsi_
-|   219: 
 |     Name: scsi_eh_28
+|   219: 
+|     Name: kworker/R-scsi_
 |   220: 
-|     Name: kworker/R-scsi_
-|   221: 
 |     Name: scsi_eh_29
+|   221: 
+|     Name: kworker/R-scsi_
 |   222: 
-|     Name: kworker/R-scsi_
-|   223: 
 |     Name: scsi_eh_30
+|   223: 
+|     Name: kworker/R-scsi_
 |   224: 
-|     Name: kworker/R-scsi_
-|   225: 
 |     Name: scsi_eh_31
-|   226: 
+|   225: 
 |     Name: kworker/R-scsi_
-|   246: 
-|     Name: kworker/u4:25-ext4-rsv-conversion
-|   247: 
-|     Name: kworker/u4:26-events_unbound
-|   248: 
-|     Name: kworker/u4:27-flush-8:0
-|   249: 
-|     Name: kworker/u4:28-events_unbound
-|   250: 
-|     Name: kworker/u4:29-events_freezable_power_
-|   278: 
-|     Name: kworker/1:2H-kblockd
-|   334: 
+|   332: 
 |     Name: kworker/R-raid5
-|   371: 
+|   369: 
 |     Name: jbd2/sda1-8
-|   372: 
+|   370: 
 |     Name: kworker/R-ext4-
-|   605: 
+|   603: 
 |     Name: psimon
-|   610: 
+|   608: 
 |     Name: systemd-journal
 |     Path: /usr/lib/systemd/systemd-journald
-|   632: 
-|     Name: kworker/R-kmpat
-|   633: 
-|     Name: kworker/R-kmpat
 |   635: 
-|     Name: kworker/1:3-cgroup_free
-|   647: 
+|     Name: kworker/R-kmpat
+|   636: 
+|     Name: kworker/R-kmpat
+|   648: 
 |     Name: multipathd
 |     Path: /sbin/multipathd
 |     Params: -d -s
-|   650: 
+|   651: 
 |     Name: systemd-udevd
 |     Path: /usr/lib/systemd/systemd-udevd
-|   682: 
+|   685: 
 |     Name: psimon
 |   775: 
 |     Name: jbd2/sda16-8
 |   776: 
 |     Name: kworker/R-ext4-
-|   804: 
+|   818: 
 |     Name: systemd-resolve
 |     Path: /usr/lib/systemd/systemd-resolved
-|   806: 
+|   823: 
 |     Name: systemd-timesyn
 |     Path: /usr/lib/systemd/systemd-timesyncd
-|   967: 
+|   946: 
+|     Name: irq/16-vmwgfx
+|   947: 
+|     Name: kworker/R-ttm
+|   983: 
 |     Name: VGAuthService
 |     Path: /usr/bin/VGAuthService
-|   968: 
+|   984: 
 |     Name: vmtoolsd
 |     Path: /usr/bin/vmtoolsd
-|   1038: 
-|     Name: irq/16-vmwgfx
-|   1039: 
-|     Name: kworker/R-ttm
-|   1284: 
+|   1289: 
 |     Name: systemd-network
 |     Path: /usr/lib/systemd/systemd-networkd
-|   1291: 
-|     Name: kworker/1:4-events
-|   1334: 
+|   1340: 
 |     Name: cron
 |     Path: /usr/sbin/cron
 |     Params: -f -P
-|   1335: 
+|   1341: 
 |     Name: dbus-daemon
 |     Path: @dbus-daemon
 |     Params: --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
-|   1339: 
+|   1347: 
 |     Name: polkitd
 |     Path: /usr/lib/polkit-1/polkitd
 |     Params: --no-debug
-|   1344: 
+|   1352: 
 |     Name: snmpd
 |     Path: /usr/sbin/snmpd
 |     Params: -LOw -u Debian-snmp -g Debian-snmp -I -smux mteTrigger mteTriggerConf -f
-|   1347: 
+|   1356: 
 |     Name: systemd-logind
 |     Path: /usr/lib/systemd/systemd-logind
-|   1350: 
+|   1359: 
 |     Name: udisksd
 |     Path: /usr/libexec/udisks2/udisksd
-|   1359: 
-|     Name: sshd
-|     Path: sshd: /usr/sbin/sshd -D [listener] 2 of 10-100 startups
-|   1377: 
+|   1394: 
+|     Name: login
+|     Path: /bin/login
+|     Params: -p --
+|   1408: 
 |     Name: containerd
 |     Path: /usr/bin/containerd
-|   1390: 
-|     Name: agetty
-|     Path: /sbin/agetty
-|     Params: -o -p -- \u --noclear - linux
-|   1406: 
+|   1427: 
 |     Name: unattended-upgr
 |     Path: /usr/bin/python3
 |     Params: /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
-|   1470: 
+|   1450: 
 |     Name: ModemManager
 |     Path: /usr/sbin/ModemManager
-|   1535: 
+|   1469: 
 |     Name: rsyslogd
 |     Path: /usr/sbin/rsyslogd
 |     Params: -n -iNONE
-|   1877: 
+|   1634: 
 |     Name: dockerd
 |     Path: /usr/bin/dockerd
 |     Params: -H fd:// --containerd=/run/containerd/containerd.sock
-|   2107: 
+|   1865: 
 |     Name: containerd-shim
 |     Path: /usr/bin/containerd-shim-runc-v2
 |     Params: -namespace moby -id ee305a0ff6f0d95498ae69b9c5aa4e43c148a0c0fbfa1578188a8712d73df72c -address /run/containerd/containerd.sock
-|   2126: 
-|     Name: containerd-shim
-|     Path: /usr/bin/containerd-shim-runc-v2
-|     Params: -namespace moby -id 9d96d07d6e23a7685ed47b80ef5cf21ccd012e66ca2538681eb5c5fcabd6cfe0 -address /run/containerd/containerd.sock
-|   2146: 
-|     Name: containerd-shim
-|     Path: /usr/bin/containerd-shim-runc-v2
-|     Params: -namespace moby -id c569fcbc75787f6ca31175c2e2b728344b561844763002a9273bdbbea0d1c19c -address /run/containerd/containerd.sock
-|   2147: 
-|     Name: containerd-shim
-|     Path: /usr/bin/containerd-shim-runc-v2
-|     Params: -namespace moby -id 5772d1398496e2145e0517f0df3d9076049e0b3c6fa70575b52455dbebc018a0 -address /run/containerd/containerd.sock
-|   2232: 
-|     Name: mosquitto
-|     Path: /usr/sbin/mosquitto
-|     Params: -c /mosquitto/config/mosquitto.conf
-|   2244: 
-|     Name: nginx
-|     Path: nginx: master process nginx -g daemon off;
-|   2258: 
-|     Name: redis-server
-|     Path: redis-server *:6379
-|   2267: 
-|     Name: httpd
-|     Path: httpd
-|     Params: -DFOREGROUND
-|   2335: 
-|     Name: nginx
-|     Path: nginx: worker process
-|   2336: 
-|     Name: nginx
-|     Path: nginx: worker process
-|   2343: 
-|     Name: httpd
-|     Path: httpd
-|     Params: -DFOREGROUND
-|   2344: 
-|     Name: httpd
-|     Path: httpd
-|     Params: -DFOREGROUND
-|   2345: 
-|     Name: httpd
-|     Path: httpd
-|     Params: -DFOREGROUND
-|   6023: 
-|     Name: kworker/u4:0
-|   6033: 
+|   1867: 
 |     Name: containerd-shim
 |     Path: /usr/bin/containerd-shim-runc-v2
 |     Params: -namespace moby -id c7fbe300db1c6597626150c23b51cbb807d709b0fae95930ee69c7771c1528d8 -address /run/containerd/containerd.sock
-|   6056: 
+|   1888: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id 5772d1398496e2145e0517f0df3d9076049e0b3c6fa70575b52455dbebc018a0 -address /run/containerd/containerd.sock
+|   1899: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id 9d96d07d6e23a7685ed47b80ef5cf21ccd012e66ca2538681eb5c5fcabd6cfe0 -address /run/containerd/containerd.sock
+|   1902: 
+|     Name: containerd-shim
+|     Path: /usr/bin/containerd-shim-runc-v2
+|     Params: -namespace moby -id c569fcbc75787f6ca31175c2e2b728344b561844763002a9273bdbbea0d1c19c -address /run/containerd/containerd.sock
+|   1994: 
+|     Name: nginx
+|     Path: nginx: master process nginx -g daemon off;
+|   2003: 
+|     Name: mosquitto
+|     Path: /usr/sbin/mosquitto
+|     Params: -c /mosquitto/config/mosquitto.conf
+|   2004: 
+|     Name: redis-server
+|     Path: redis-server *:6379
+|   2006: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2007: 
 |     Name: vsftpd
 |     Path: vsftpd
 |     Params: /etc/vsftpd.conf
-|   6164: 
+|   2096: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2097: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2102: 
+|     Name: httpd
+|     Path: httpd
+|     Params: -DFOREGROUND
+|   2176: 
+|     Name: nginx
+|     Path: nginx: worker process
+|   2177: 
+|     Name: nginx
+|     Path: nginx: worker process
+|   2190: 
+|     Name: sshd
+|     Path: sshd: /usr/sbin/sshd -D [listener] 1 of 10-100 startups
+|   2429: 
+|     Name: systemd
+|     Path: /usr/lib/systemd/systemd
+|     Params: --user
+|   2430: 
+|     Name: (sd-pam)
+|     Path: (sd-pam)
+|   2441: 
+|     Name: bash
+|     Path: -bash
+|   2450: 
+|     Name: sshd
+|     Path: sshd: labuser [priv]
+|   2509: 
+|     Name: sshd
+|     Path: sshd: labuser@pts/0
+|   2510: 
+|     Name: bash
+|     Path: -bash
+|   3708: 
+|     Name: kworker/u4:0-flush-8:0
+|   4289: 
+|     Name: kworker/0:3-events
+|   4293: 
+|     Name: kworker/u4:2-events_power_efficient
+|   4363: 
+|     Name: kworker/1:0-cgroup_free
+|   6450: 
+|     Name: kworker/0:1-cgroup_free
+|   6452: 
+|     Name: kworker/u4:4-events_power_efficient
+|   6525: 
+|     Name: kworker/u4:1-flush-8:0
+|   6587: 
 |     Name: kworker/0:0-events
-|   6802: 
+|   6591: 
+|     Name: kworker/1:2-events
+|   7222: 
+|     Name: apt.systemd.dai
+|     Path: /bin/sh
+|     Params: /usr/lib/apt/apt.systemd.daily update
+|   7227: 
+|     Name: apt.systemd.dai
+|     Path: /bin/sh
+|     Params: /usr/lib/apt/apt.systemd.daily lock_is_held update
+|   7281: 
+|     Name: kworker/1:3
+|   7338: 
+|     Name: unattended-upgr
+|     Path: /usr/bin/python3
+|     Params: /usr/bin/unattended-upgrade --download-only
+|   7407: 
 |     Name: vsftpd
 |     Path: vsftpd
-|_    Params: /etc/vsftpd.conf
+|     Params: /etc/vsftpd.conf
+|   7408: 
+|     Name: vsftpd
+|     Path: vsftpd
+|     Params: /etc/vsftpd.conf
+|   7409: 
+|     Name: sshd
+|_    Path: sshd: [accepted]
+| snmp-interfaces: 
+|   lo
+|     IP address: 127.0.0.1  Netmask: 255.0.0.0
+|     Type: softwareLoopback  Speed: 10 Mbps
+|     Traffic stats: 3.42 Mb sent, 3.42 Mb received
+|   ens160
+|     IP address: 192.168.56.20  Netmask: 255.255.255.0
+|     MAC address: 00:50:56:3a:56:20 (VMware)
+|     Type: ethernetCsmacd  Speed: 4 Gbps
+|_    Traffic stats: 1.31 Mb sent, 1.56 Mb received
+| snmp-info: 
+|   enterprise: net-snmp
+|   engineIDFormat: unknown
+|   engineIDData: 2b79537bd603076b00000000
+|   snmpEngineBoots: 8
+|_  snmpEngineTime: 2h09m50s
+| snmp-sysdescr: Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
+|_  System uptime: 2h09m49.38s (778938 timeticks)
 MAC Address: 00:50:56:3A:56:20 (VMware)
 Service Info: Host: ubuntu-target; OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-# Nmap done at Wed Nov 25 11:00:44 2026 -- 1 IP address (1 host up) scanned in 28.82 seconds
+# Nmap done at Thu Dec 17 01:57:58 2026 -- 1 IP address (1 host up) scanned in 29.00 seconds

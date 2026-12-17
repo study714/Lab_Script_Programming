@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
 <?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
-<!-- Nmap 7.991 scan initiated Wed Nov 25 10:59:59 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21 -&#45;script ftp-anon -&#45;script-trace -oA scans/tn3/t3-trace 192.168.56.20 -->
-<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sS -Pn -p 21 -&#45;script ftp-anon -&#45;script-trace -oA scans/tn3/t3-trace 192.168.56.20" start="1795622399" startstr="Wed Nov 25 10:59:59 2026" version="7.991" xmloutputversion="1.05">
+<!-- Nmap 7.991 scan initiated Thu Dec 17 02:01:54 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21 -&#45;script ftp-anon -&#45;script-trace -oN scans/tn3/t3-trace.nmap -oX scans/tn3/t3-trace.xml 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sS -Pn -p 21 -&#45;script ftp-anon -&#45;script-trace -oN scans/tn3/t3-trace.nmap -oX scans/tn3/t3-trace.xml 192.168.56.20" start="1797447714" startstr="Thu Dec 17 02:01:54 2026" version="7.991" xmloutputversion="1.05">
 <scaninfo type="syn" protocol="tcp" numservices="1" services="21"/>
 <verbose level="0"/>
 <debugging level="0"/>
@@ -12,15 +12,15 @@
 <hostnames>
 </hostnames>
 </hosthint>
-<host starttime="1795622399" endtime="1795622399"><status state="up" reason="arp-response" reason_ttl="0"/>
+<host starttime="1797447714" endtime="1797447714"><status state="up" reason="arp-response" reason_ttl="0"/>
 <address addr="192.168.56.20" addrtype="ipv4"/>
 <address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
 <hostnames>
 </hostnames>
 <ports><port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" method="table" conf="3"/><script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)&#xa;drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub"/></port>
 </ports>
-<times srtt="684" rttvar="3802" to="100000"/>
+<times srtt="304" rttvar="3789" to="100000"/>
 </host>
-<runstats><finished time="1795622399" timestr="Wed Nov 25 10:59:59 2026" summary="Nmap done at Wed Nov 25 10:59:59 2026; 1 IP address (1 host up) scanned in 0.25 seconds" elapsed="0.25" exit="success"/><hosts up="1" down="0" total="1"/>
+<runstats><finished time="1797447714" timestr="Thu Dec 17 02:01:54 2026" summary="Nmap done at Thu Dec 17 02:01:54 2026; 1 IP address (1 host up) scanned in 0.20 seconds" elapsed="0.20" exit="success"/><hosts up="1" down="0" total="1"/>
 </runstats>
 </nmaprun>

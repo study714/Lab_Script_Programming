@@ -1,6 +1,7 @@
 scan,elapsed
-t3-default,28.82
-t3-dichvu,31.41
-t3-safe,127.45
-t3-trace,0.25
-t3-vuln,90.96
+t3-default,29.0
+t3-dichvu,27.53
+t3-mqtt-anon,0.18
+t3-safe,120.41
+t3-trace,0.2
+t3-vuln,87.58

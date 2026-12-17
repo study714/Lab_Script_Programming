@@ -1,4 +1,0 @@
-# Nmap 7.991 scan initiated Wed Nov 25 10:59:59 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21 --script ftp-anon --script-trace -oA scans/tn3/t3-trace 192.168.56.20
-Host: 192.168.56.20 ()	Status: Up
-Host: 192.168.56.20 ()	Ports: 21/open/tcp//ftp///
-# Nmap done at Wed Nov 25 10:59:59 2026 -- 1 IP address (1 host up) scanned in 0.25 seconds

@@ -13,5 +13,5 @@ cd "$(dirname "$0")/../.."
 
 nmap -n -sS -sU -sV -Pn --reason -p "$PT" \
      --script "$SCRIPTS" --script-args "mqtt-subscribe.topic=#" \
-     -oA "scans/tn5/$S" "$T" > /dev/null
+     -oN "scans/tn5/$S.nmap" -oX "scans/tn5/$S.xml" "$T" > /dev/null
 grep -E '^[0-9]+/(tcp|udp)|Nmap done' "scans/tn5/$S.nmap"

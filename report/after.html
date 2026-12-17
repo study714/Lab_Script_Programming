@@ -283,7 +283,7 @@
   
 }
 </style>
-<title>Nmap Scan Report - Scanned at Wed Nov 25 11:42:09 2026</title>
+<title>Nmap Scan Report - Scanned at Thu Dec 17 02:06:43 2026</title>
 <script type="text/javascript">
      
       
@@ -329,7 +329,7 @@
 </head>
 <body>
 <a name="top"></a><div id="container">
-<h1>Nmap Scan Report - Scanned at Wed Nov 25 11:42:09 2026</h1>
+<h1>Nmap Scan Report - Scanned at Thu Dec 17 02:06:43 2026</h1>
 <ul id="menu">
 <li><a href="#scansummary">Scan Summary</a></li>
 <li> | <a href="#host_192_168_56_20" class="up">192.168.56.20</a>
@@ -338,10 +338,10 @@
 <a name="scansummary"></a><hr class="print_only">
 <h2>Scan Summary</h2>
 <p>
-      Nmap 7.991 was initiated at Wed Nov 25 11:42:09 2026 with these arguments:<br><i>/usr/lib/nmap/nmap -n -sS -sU -sV -Pn --reason -p T:21,22,80,443,1883,6379,8888,U:161 --script ftp-anon,ssh-auth-methods,ssh2-enum-algos,http-server-header,http-enum,vulners,ssl-enum-ciphers,mqtt-subscribe,snmp-info,snmp-sysdescr,redis-info,./nse/mqtt-anon.nse --script-args mqtt-subscribe.topic=# -oA scans/tn5/after 192.168.56.20</i><br></p>
+      Nmap 7.991 was initiated at Thu Dec 17 02:06:43 2026 with these arguments:<br><i>/usr/lib/nmap/nmap -n -sS -sU -sV -Pn --reason -p T:21,22,80,443,1883,6379,8888,U:161 --script ftp-anon,ssh-auth-methods,ssh2-enum-algos,http-server-header,http-enum,vulners,ssl-enum-ciphers,mqtt-subscribe,snmp-info,snmp-sysdescr,redis-info,./nse/mqtt-anon.nse --script-args mqtt-subscribe.topic=# -oN scans/tn5/after.nmap -oX scans/tn5/after.xml 192.168.56.20</i><br></p>
 <p>
     Verbosity: 0; Debug level 0</p>
-<p>Nmap done at Wed Nov 25 11:42:36 2026; 1 IP address (1 host up) scanned in 26.84 seconds</p>
+<p>Nmap done at Thu Dec 17 02:07:08 2026; 1 IP address (1 host up) scanned in 25.46 seconds</p>
 <hr class="print_only">
 <a name="host_192_168_56_20"></a><h2 class="up">192.168.56.20<span class="print_only">(online)</span>
 </h2>
@@ -404,24 +404,38 @@
 </tr>
 <tr class="script">
 <td></td>
+<td>ssh-auth-methods </td>
+<td colspan="6"><pre>
+  Supported authentication methods: 
+    publickey </pre></td>
+</tr>
+<tr class="script">
+<td></td>
 <td>vulners </td>
 <td colspan="6"><pre>
   cpe:/a:openbsd:openssh:9.6p1: 
     	PACKETSTORM:179290	10.0	https://vulners.com/packetstorm/PACKETSTORM:179290	*EXPLOIT*
     	1EEC8894-D2F7-547C-827C-915BE866875C	10.0	https://vulners.com/githubexploit/1EEC8894-D2F7-547C-827C-915BE866875C	*EXPLOIT*
     	09B905C6-CD97-54E6-AD97-B0DD1AC4771B	10.0	https://vulners.com/githubexploit/09B905C6-CD97-54E6-AD97-B0DD1AC4771B	*EXPLOIT*
+    	9D6C1179-343F-5F43-9E3E-825A965D4E41	9.8	https://vulners.com/githubexploit/9D6C1179-343F-5F43-9E3E-825A965D4E41	*EXPLOIT*
     	33D623F7-98E0-5F75-80FA-81AA666D1340	9.8	https://vulners.com/githubexploit/33D623F7-98E0-5F75-80FA-81AA666D1340	*EXPLOIT*
+    	PACKETSTORM:244535	9.4	https://vulners.com/packetstorm/PACKETSTORM:244535	*EXPLOIT*
     	CVE-2026-60002	9.4	https://vulners.com/cve/CVE-2026-60002
+    	9B79FBA3-FD5F-511A-A259-4168263DF661	9.4	https://vulners.com/githubexploit/9B79FBA3-FD5F-511A-A259-4168263DF661	*EXPLOIT*
+    	8C1282C7-6C9E-554F-B11A-55F789291061	9.4	https://vulners.com/sploithound/8C1282C7-6C9E-554F-B11A-55F789291061	*EXPLOIT*
     	F8981437-1287-5B69-93F1-657DFB1DCE59	9.3	https://vulners.com/githubexploit/F8981437-1287-5B69-93F1-657DFB1DCE59	*EXPLOIT*
     	CB2926E1-2355-5C82-A42A-D4F72F114F9B	9.3	https://vulners.com/githubexploit/CB2926E1-2355-5C82-A42A-D4F72F114F9B	*EXPLOIT*
     	B6C4923E-8565-5D3E-8E68-8D182C3DAD5C	9.3	https://vulners.com/githubexploit/B6C4923E-8565-5D3E-8E68-8D182C3DAD5C	*EXPLOIT*
     	8DEE261C-33D4-5057-BA46-E4293B705BAE	9.3	https://vulners.com/githubexploit/8DEE261C-33D4-5057-BA46-E4293B705BAE	*EXPLOIT*
     	6FD8F914-B663-533D-8866-23313FD37804	9.3	https://vulners.com/githubexploit/6FD8F914-B663-533D-8866-23313FD37804	*EXPLOIT*
+    	SNYK:CONAN-OPENSSH-10078687	9.2	https://vulners.com/snyk/SNYK:CONAN-OPENSSH-10078687
     	PACKETSTORM:190587	8.1	https://vulners.com/packetstorm/PACKETSTORM:190587	*EXPLOIT*
+    	MSF:EXPLOIT-LINUX-SSH-OPENSSH_MUSL_CRYPT_BYPASS-	8.1	https://vulners.com/metasploit/MSF:EXPLOIT-LINUX-SSH-OPENSSH_MUSL_CRYPT_BYPASS-	*EXPLOIT*
     	KS:SCANNER-SSH-OPENSSH_CVE_2026_123158_DETECT	8.1	https://vulners.com/kittysploit/KS:SCANNER-SSH-OPENSSH_CVE_2026_123158_DETECT	*EXPLOIT*
     	KS:EXPLOITS-LINUX-SSH-OPENSSH_CVE_2026_123158_SSHHOLE	8.1	https://vulners.com/kittysploit/KS:EXPLOITS-LINUX-SSH-OPENSSH_CVE_2026_123158_SSHHOLE	*EXPLOIT*
     	FB2E9ED1-43D7-585C-A197-0D6628B20134	8.1	https://vulners.com/githubexploit/FB2E9ED1-43D7-585C-A197-0D6628B20134	*EXPLOIT*
     	FA3992CE-9C4C-5350-8134-177126E0BD3F	8.1	https://vulners.com/githubexploit/FA3992CE-9C4C-5350-8134-177126E0BD3F	*EXPLOIT*
+    	F8FFD1C8-DD2C-55E6-B8FB-2EB17A8DACA5	8.1	https://vulners.com/sploithound/F8FFD1C8-DD2C-55E6-B8FB-2EB17A8DACA5	*EXPLOIT*
     	F26738BD-EB3D-5373-8EB9-E8B44912B0FA	8.1	https://vulners.com/githubexploit/F26738BD-EB3D-5373-8EB9-E8B44912B0FA	*EXPLOIT*
     	EFD615F0-8F17-5471-AA83-0F491FD497AF	8.1	https://vulners.com/githubexploit/EFD615F0-8F17-5471-AA83-0F491FD497AF	*EXPLOIT*
     	EE69D1B3-D1C7-55D3-9E37-7795D7B663C4	8.1	https://vulners.com/githubexploit/EE69D1B3-D1C7-55D3-9E37-7795D7B663C4	*EXPLOIT*
@@ -432,6 +446,7 @@
     	E543E274-C20A-582A-8F8E-F8E3F381C345	8.1	https://vulners.com/githubexploit/E543E274-C20A-582A-8F8E-F8E3F381C345	*EXPLOIT*
     	E34FCCEC-226E-5A46-9B1C-BCD6EF7D3257	8.1	https://vulners.com/githubexploit/E34FCCEC-226E-5A46-9B1C-BCD6EF7D3257	*EXPLOIT*
     	E24EEC0A-40F7-5BBC-9E4D-7B13522FF915	8.1	https://vulners.com/githubexploit/E24EEC0A-40F7-5BBC-9E4D-7B13522FF915	*EXPLOIT*
+    	DEA9938D-A807-575B-9037-62DB2F014366	8.1	https://vulners.com/githubexploit/DEA9938D-A807-575B-9037-62DB2F014366	*EXPLOIT*
     	DDA6EF40-B8C9-5A97-BAFB-E163F39AA332	8.1	https://vulners.com/githubexploit/DDA6EF40-B8C9-5A97-BAFB-E163F39AA332	*EXPLOIT*
     	DC1BB99A-8B57-5EE5-9AC4-3D9D59BFC346	8.1	https://vulners.com/githubexploit/DC1BB99A-8B57-5EE5-9AC4-3D9D59BFC346	*EXPLOIT*
     	DA18D761-BB81-54B6-85CB-CFD73CE33621	8.1	https://vulners.com/githubexploit/DA18D761-BB81-54B6-85CB-CFD73CE33621	*EXPLOIT*
@@ -443,6 +458,7 @@
     	CVE-2026-123158	8.1	https://vulners.com/cve/CVE-2026-123158
     	CVE-2024-6387	8.1	https://vulners.com/cve/CVE-2024-6387
     	CFEBF7AF-651A-5302-80B8-F8146D5B33A6	8.1	https://vulners.com/githubexploit/CFEBF7AF-651A-5302-80B8-F8146D5B33A6	*EXPLOIT*
+    	CE95A8E3-1ACC-5757-91C9-9B24D624F3BC	8.1	https://vulners.com/sploithound/CE95A8E3-1ACC-5757-91C9-9B24D624F3BC	*EXPLOIT*
     	CA24D32D-16A8-5A49-88BF-48D7CE062E8E	8.1	https://vulners.com/githubexploit/CA24D32D-16A8-5A49-88BF-48D7CE062E8E	*EXPLOIT*
     	C7BEBF2B-9C42-5FA8-80E1-3D371B3C964F	8.1	https://vulners.com/githubexploit/C7BEBF2B-9C42-5FA8-80E1-3D371B3C964F	*EXPLOIT*
     	C6FB6D50-F71D-5870-B671-D6A09A95627F	8.1	https://vulners.com/githubexploit/C6FB6D50-F71D-5870-B671-D6A09A95627F	*EXPLOIT*
@@ -453,19 +469,24 @@
     	BE833F9C-69B7-5632-B291-A9B34A4EEA93	8.1	https://vulners.com/githubexploit/BE833F9C-69B7-5632-B291-A9B34A4EEA93	*EXPLOIT*
     	BDA609DA-6936-50DC-A325-19FE2CC68562	8.1	https://vulners.com/githubexploit/BDA609DA-6936-50DC-A325-19FE2CC68562	*EXPLOIT*
     	BD6BCE9C-628A-5692-B6ED-917BA9E7D4E8	8.1	https://vulners.com/githubexploit/BD6BCE9C-628A-5692-B6ED-917BA9E7D4E8	*EXPLOIT*
+    	BCF0A553-92B5-58C6-B289-3D7A57139E9D	8.1	https://vulners.com/sploithound/BCF0A553-92B5-58C6-B289-3D7A57139E9D	*EXPLOIT*
     	BA3887BD-F579-53B1-A4A4-FF49E953E1C0	8.1	https://vulners.com/githubexploit/BA3887BD-F579-53B1-A4A4-FF49E953E1C0	*EXPLOIT*
+    	B3389CF1-F622-57BE-A586-70BF411281A9	8.1	https://vulners.com/githubexploit/B3389CF1-F622-57BE-A586-70BF411281A9	*EXPLOIT*
     	B1F444E0-F217-5FC0-B266-EBD48589940F	8.1	https://vulners.com/githubexploit/B1F444E0-F217-5FC0-B266-EBD48589940F	*EXPLOIT*
     	B168F601-4F15-5F19-B4D0-177B7B23B3E1	8.1	https://vulners.com/githubexploit/B168F601-4F15-5F19-B4D0-177B7B23B3E1	*EXPLOIT*
     	ACB7FA4A-ECAB-5AA1-86F6-55600C3EA28A	8.1	https://vulners.com/githubexploit/ACB7FA4A-ECAB-5AA1-86F6-55600C3EA28A	*EXPLOIT*
     	A9CF00EB-B384-5844-A9F0-E84AC7F3589C	8.1	https://vulners.com/githubexploit/A9CF00EB-B384-5844-A9F0-E84AC7F3589C	*EXPLOIT*
+    	A8C26D3C-EB82-528C-AA0A-8B828D6975D8	8.1	https://vulners.com/githubexploit/A8C26D3C-EB82-528C-AA0A-8B828D6975D8	*EXPLOIT*
     	A4F677B0-22A3-51E0-92A2-72493F722250	8.1	https://vulners.com/githubexploit/A4F677B0-22A3-51E0-92A2-72493F722250	*EXPLOIT*
     	A140AB08-7862-5F21-A6ED-B8C042E5E81D	8.1	https://vulners.com/githubexploit/A140AB08-7862-5F21-A6ED-B8C042E5E81D	*EXPLOIT*
     	92254168-3B26-54C9-B9BE-B4B7563586B5	8.1	https://vulners.com/githubexploit/92254168-3B26-54C9-B9BE-B4B7563586B5	*EXPLOIT*
     	91752937-D1C1-5913-A96F-72F8B8AB4280	8.1	https://vulners.com/githubexploit/91752937-D1C1-5913-A96F-72F8B8AB4280	*EXPLOIT*
     	912DE536-4FC7-52C7-A9FA-1A3E9C56FDBA	8.1	https://vulners.com/githubexploit/912DE536-4FC7-52C7-A9FA-1A3E9C56FDBA	*EXPLOIT*
     	90104C60-A887-5437-8521-545277685F55	8.1	https://vulners.com/githubexploit/90104C60-A887-5437-8521-545277685F55	*EXPLOIT*
+    	8F523736-AC22-5230-A9E4-AA894E15B9EF	8.1	https://vulners.com/sploithound/8F523736-AC22-5230-A9E4-AA894E15B9EF	*EXPLOIT*
     	89F96BAB-1624-51B5-B09E-E771D918D1E6	8.1	https://vulners.com/githubexploit/89F96BAB-1624-51B5-B09E-E771D918D1E6	*EXPLOIT*
     	872C3267-280A-5E33-967A-5A54B7C4417B	8.1	https://vulners.com/githubexploit/872C3267-280A-5E33-967A-5A54B7C4417B	*EXPLOIT*
+    	866F6389-A244-5C05-B78E-F5F41ACDF24F	8.1	https://vulners.com/sploithound/866F6389-A244-5C05-B78E-F5F41ACDF24F	*EXPLOIT*
     	862A771E-3AF9-5036-B0CF-1256123760BD	8.1	https://vulners.com/githubexploit/862A771E-3AF9-5036-B0CF-1256123760BD	*EXPLOIT*
     	81F0C05A-8650-5DE8-97E9-0D89F1807E5D	8.1	https://vulners.com/githubexploit/81F0C05A-8650-5DE8-97E9-0D89F1807E5D	*EXPLOIT*
     	7E218A18-4BBA-5B7D-A537-D5DC12AC1D6C	8.1	https://vulners.com/githubexploit/7E218A18-4BBA-5B7D-A537-D5DC12AC1D6C	*EXPLOIT*
@@ -474,15 +495,19 @@
     	79D178C2-F8FE-5D7E-B082-111995D781DE	8.1	https://vulners.com/githubexploit/79D178C2-F8FE-5D7E-B082-111995D781DE	*EXPLOIT*
     	795762E3-BAB4-54C6-B677-83B0ACC2B163	8.1	https://vulners.com/githubexploit/795762E3-BAB4-54C6-B677-83B0ACC2B163	*EXPLOIT*
     	774022BB-71DA-57C4-9B8F-E21D667DE4BC	8.1	https://vulners.com/githubexploit/774022BB-71DA-57C4-9B8F-E21D667DE4BC	*EXPLOIT*
+    	76825432-A307-5EA8-814A-2F0503A065CB	8.1	https://vulners.com/githubexploit/76825432-A307-5EA8-814A-2F0503A065CB	*EXPLOIT*
     	75006971-D0D1-57E8-A90C-C359FC3E451D	8.1	https://vulners.com/githubexploit/75006971-D0D1-57E8-A90C-C359FC3E451D	*EXPLOIT*
+    	74ED054F-ACB8-5519-A1F4-7DA63E52D716	8.1	https://vulners.com/sploithound/74ED054F-ACB8-5519-A1F4-7DA63E52D716	*EXPLOIT*
     	743E5025-3BB8-5EC4-AC44-2AA679730661	8.1	https://vulners.com/githubexploit/743E5025-3BB8-5EC4-AC44-2AA679730661	*EXPLOIT*
     	73A19EF9-346D-5B2B-9792-05D9FE3414E2	8.1	https://vulners.com/githubexploit/73A19EF9-346D-5B2B-9792-05D9FE3414E2	*EXPLOIT*
     	6EB14C4C-2C3B-59F6-B306-71AD26EA264E	8.1	https://vulners.com/githubexploit/6EB14C4C-2C3B-59F6-B306-71AD26EA264E	*EXPLOIT*
     	6E81EAE5-2156-5ACB-9046-D792C7FAF698	8.1	https://vulners.com/githubexploit/6E81EAE5-2156-5ACB-9046-D792C7FAF698	*EXPLOIT*
     	6B78D204-22B0-5D11-8A0C-6313958B473F	8.1	https://vulners.com/githubexploit/6B78D204-22B0-5D11-8A0C-6313958B473F	*EXPLOIT*
+    	670EA183-3BAE-5819-A237-BB07C8BCE43A	8.1	https://vulners.com/sploithound/670EA183-3BAE-5819-A237-BB07C8BCE43A	*EXPLOIT*
     	65650BAD-813A-565D-953D-2E7932B26094	8.1	https://vulners.com/githubexploit/65650BAD-813A-565D-953D-2E7932B26094	*EXPLOIT*
     	6500F430-B7C7-55F6-81B3-2C608C870BE4	8.1	https://vulners.com/githubexploit/6500F430-B7C7-55F6-81B3-2C608C870BE4	*EXPLOIT*
     	649197A2-0224-5B5C-9C4E-B5791D42A9FB	8.1	https://vulners.com/githubexploit/649197A2-0224-5B5C-9C4E-B5791D42A9FB	*EXPLOIT*
+    	6306F278-56BD-5E52-89CC-A759602886BC	8.1	https://vulners.com/githubexploit/6306F278-56BD-5E52-89CC-A759602886BC	*EXPLOIT*
     	61DDEEE4-2146-5E84-9804-B780AA73E33C	8.1	https://vulners.com/githubexploit/61DDEEE4-2146-5E84-9804-B780AA73E33C	*EXPLOIT*
     	60E9BA48-CCDF-51EA-A785-598058F2A716	8.1	https://vulners.com/githubexploit/60E9BA48-CCDF-51EA-A785-598058F2A716	*EXPLOIT*
     	608FA50C-AEA1-5A83-8297-A15FC7D32A7C	8.1	https://vulners.com/githubexploit/608FA50C-AEA1-5A83-8297-A15FC7D32A7C	*EXPLOIT*
@@ -501,6 +526,8 @@
     	452ADB71-199C-561E-B949-FCDE6288B925	8.1	https://vulners.com/githubexploit/452ADB71-199C-561E-B949-FCDE6288B925	*EXPLOIT*
     	451A6E9F-423A-5AC6-9B90-82575D79B84C	8.1	https://vulners.com/githubexploit/451A6E9F-423A-5AC6-9B90-82575D79B84C	*EXPLOIT*
     	448F82C7-ABEB-5D95-9DCF-976089A71807	8.1	https://vulners.com/githubexploit/448F82C7-ABEB-5D95-9DCF-976089A71807	*EXPLOIT*
+    	414DDD64-9396-5E39-87E7-BB68111AF347	8.1	https://vulners.com/githubexploit/414DDD64-9396-5E39-87E7-BB68111AF347	*EXPLOIT*
+    	40E581D2-D099-5476-BAC8-5846DE102FAC	8.1	https://vulners.com/githubexploit/40E581D2-D099-5476-BAC8-5846DE102FAC	*EXPLOIT*
     	3D71AD6B-BED8-5525-9E73-753C33894A9F	8.1	https://vulners.com/githubexploit/3D71AD6B-BED8-5525-9E73-753C33894A9F	*EXPLOIT*
     	35D0368C-8440-59FE-8F9E-ED0F1C57D8A4	8.1	https://vulners.com/githubexploit/35D0368C-8440-59FE-8F9E-ED0F1C57D8A4	*EXPLOIT*
     	358B4923-5468-5A12-BE6A-D7E2483BECD9	8.1	https://vulners.com/githubexploit/358B4923-5468-5A12-BE6A-D7E2483BECD9	*EXPLOIT*
@@ -509,6 +536,7 @@
     	2AB4EF50-4ADC-5240-8795-A68B64A7A43B	8.1	https://vulners.com/githubexploit/2AB4EF50-4ADC-5240-8795-A68B64A7A43B	*EXPLOIT*
     	293CDBD4-6C46-5291-BF42-0F12BF7E8DCA	8.1	https://vulners.com/githubexploit/293CDBD4-6C46-5291-BF42-0F12BF7E8DCA	*EXPLOIT*
     	2837778E-053C-5F5D-903F-50242A7709CE	8.1	https://vulners.com/githubexploit/2837778E-053C-5F5D-903F-50242A7709CE	*EXPLOIT*
+    	271CAB54-7F5A-5F2D-8147-30E7B6F29C49	8.1	https://vulners.com/sploithound/271CAB54-7F5A-5F2D-8147-30E7B6F29C49	*EXPLOIT*
     	20292CE5-57D9-5262-BDD5-9432B615EC6E	8.1	https://vulners.com/githubexploit/20292CE5-57D9-5262-BDD5-9432B615EC6E	*EXPLOIT*
     	1FFDA397-F480-5C74-90F3-060E1FE11B2E	8.1	https://vulners.com/githubexploit/1FFDA397-F480-5C74-90F3-060E1FE11B2E	*EXPLOIT*
     	1FA2B3DD-FC8F-5602-A1C9-2CF3F9536563	8.1	https://vulners.com/githubexploit/1FA2B3DD-FC8F-5602-A1C9-2CF3F9536563	*EXPLOIT*
@@ -520,6 +548,7 @@
     	18512DC7-E38C-5F91-8809-5D15657F0C6E	8.1	https://vulners.com/githubexploit/18512DC7-E38C-5F91-8809-5D15657F0C6E	*EXPLOIT*
     	179F72B6-5619-52B5-A040-72F1ECE6CDD8	8.1	https://vulners.com/githubexploit/179F72B6-5619-52B5-A040-72F1ECE6CDD8	*EXPLOIT*
     	15C36683-070A-5CC1-B21F-5F0BF974D9D3	8.1	https://vulners.com/githubexploit/15C36683-070A-5CC1-B21F-5F0BF974D9D3	*EXPLOIT*
+    	13D75AAD-71B7-5002-B568-916A55EFC964	8.1	https://vulners.com/sploithound/13D75AAD-71B7-5002-B568-916A55EFC964	*EXPLOIT*
     	1337DAY-ID-39674	8.1	https://vulners.com/zdt/1337DAY-ID-39674	*EXPLOIT*
     	11F020AC-F907-5606-8805-0516E06160EE	8.1	https://vulners.com/githubexploit/11F020AC-F907-5606-8805-0516E06160EE	*EXPLOIT*
     	0FC4BE81-312B-51F4-9D9B-66D8B5C093CD	8.1	https://vulners.com/githubexploit/0FC4BE81-312B-51F4-9D9B-66D8B5C093CD	*EXPLOIT*
@@ -527,6 +556,7 @@
     	0B165049-2374-5E2A-A27C-008BEA3D13F7	8.1	https://vulners.com/githubexploit/0B165049-2374-5E2A-A27C-008BEA3D13F7	*EXPLOIT*
     	08144020-2B5F-5EB9-9286-1ABD5477278E	8.1	https://vulners.com/githubexploit/08144020-2B5F-5EB9-9286-1ABD5477278E	*EXPLOIT*
     	04F75466-4EA8-5DF6-94A4-B42F1D72FD9D	8.1	https://vulners.com/githubexploit/04F75466-4EA8-5DF6-94A4-B42F1D72FD9D	*EXPLOIT*
+    	037A8AB9-EB74-5605-9B15-6A2631078AE9	8.1	https://vulners.com/githubexploit/037A8AB9-EB74-5605-9B15-6A2631078AE9	*EXPLOIT*
     	CVE-2026-106583	7.8	https://vulners.com/cve/CVE-2026-106583
     	CVE-2026-60000	7.5	https://vulners.com/cve/CVE-2026-60000
     	CVE-2026-59999	7.5	https://vulners.com/cve/CVE-2026-59999
@@ -607,13 +637,6 @@
       none
       zlib@openssh.com </pre></td>
 </tr>
-<tr class="script">
-<td></td>
-<td>ssh-auth-methods </td>
-<td colspan="6"><pre>
-  Supported authentication methods: 
-    publickey </pre></td>
-</tr>
 <tr class="open">
 <td>80</td>
 <td>tcp</td>
@@ -626,9 +649,18 @@
 </tr>
 <tr class="script">
 <td></td>
+<td>http-server-header </td>
+<td colspan="6"><pre>Apache/2.4.62 (Unix) </pre></td>
+</tr>
+<tr class="script">
+<td></td>
 <td>vulners </td>
 <td colspan="6"><pre>
   cpe:/a:apache:http_server:2.4.62: 
+    	PACKETSTORM:247748	9.8	https://vulners.com/packetstorm/PACKETSTORM:247748	*EXPLOIT*
+    	PACKETSTORM:247652	9.8	https://vulners.com/packetstorm/PACKETSTORM:247652	*EXPLOIT*
+    	PACKETSTORM:247408	9.8	https://vulners.com/packetstorm/PACKETSTORM:247408	*EXPLOIT*
+    	PACKETSTORM:246906	9.8	https://vulners.com/packetstorm/PACKETSTORM:246906	*EXPLOIT*
     	MEND:CVE-2026-59797	9.8	https://vulners.com/mend/MEND:CVE-2026-59797
     	MEND:CVE-2026-57941	9.8	https://vulners.com/mend/MEND:CVE-2026-57941
     	MEND:CVE-2026-56154	9.8	https://vulners.com/mend/MEND:CVE-2026-56154
@@ -641,8 +673,14 @@
     	CVE-2026-44631	9.8	https://vulners.com/cve/CVE-2026-44631
     	CVE-2026-29167	9.8	https://vulners.com/cve/CVE-2026-29167
     	CVE-2026-28780	9.8	https://vulners.com/cve/CVE-2026-28780
+    	73125569-16DD-5771-AF4F-A394A32C7A4C	9.8	https://vulners.com/sploithound/73125569-16DD-5771-AF4F-A394A32C7A4C	*EXPLOIT*
+    	27AC58CA-F849-5504-BFBB-48E1253F7D8F	9.8	https://vulners.com/githubexploit/27AC58CA-F849-5504-BFBB-48E1253F7D8F	*EXPLOIT*
+    	1DAYEXPLOIT:CVE-2026-137827	9.8	https://vulners.com/1dayexploit/1DAYEXPLOIT:CVE-2026-137827	*EXPLOIT*
     	MEND:CVE-2025-23048	9.3	https://vulners.com/mend/MEND:CVE-2025-23048
     	MEND:CVE-2026-73636	9.2	https://vulners.com/mend/MEND:CVE-2026-73636
+    	MEND:CVE-2026-137827	9.2	https://vulners.com/mend/MEND:CVE-2026-137827
+    	MEND:CVE-2026-130807	9.2	https://vulners.com/mend/MEND:CVE-2026-130807
+    	MEND:CVE-2026-121991	9.2	https://vulners.com/mend/MEND:CVE-2026-121991
     	PACKETSTORM:213257	9.1	https://vulners.com/packetstorm/PACKETSTORM:213257	*EXPLOIT*
     	MEND:CVE-2026-42535	9.1	https://vulners.com/mend/MEND:CVE-2026-42535
     	MEND:CVE-2025-49812	9.1	https://vulners.com/mend/MEND:CVE-2025-49812
@@ -671,6 +709,8 @@
     	MEND:CVE-2026-34355	8.7	https://vulners.com/mend/MEND:CVE-2026-34355
     	MEND:CVE-2026-34059	8.7	https://vulners.com/mend/MEND:CVE-2026-34059
     	MEND:CVE-2026-29169	8.7	https://vulners.com/mend/MEND:CVE-2026-29169
+    	MEND:CVE-2026-141404	8.7	https://vulners.com/mend/MEND:CVE-2026-141404
+    	MEND:CVE-2026-138782	8.7	https://vulners.com/mend/MEND:CVE-2026-138782
     	MEND:CVE-2026-106023	8.7	https://vulners.com/mend/MEND:CVE-2026-106023
     	MEND:CVE-2025-59775	8.7	https://vulners.com/mend/MEND:CVE-2025-59775
     	MEND:CVE-2025-58098	8.7	https://vulners.com/mend/MEND:CVE-2025-58098
@@ -681,7 +721,14 @@
     	MEND:CVE-2024-43204	8.7	https://vulners.com/mend/MEND:CVE-2024-43204
     	MEND:CVE-2024-42516	8.7	https://vulners.com/mend/MEND:CVE-2024-42516
     	CVE-2026-89281	8.4	https://vulners.com/cve/CVE-2026-89281
+    	MEND:CVE-2026-128881	8.3	https://vulners.com/mend/MEND:CVE-2026-128881
+    	MEND:CVE-2026-106165	8.3	https://vulners.com/mend/MEND:CVE-2026-106165
     	CVE-2025-58098	8.3	https://vulners.com/cve/CVE-2025-58098
+    	MEND:CVE-2026-58577	8.2	https://vulners.com/mend/MEND:CVE-2026-58577
+    	MEND:CVE-2026-138785	8.2	https://vulners.com/mend/MEND:CVE-2026-138785
+    	MEND:CVE-2026-137884	8.2	https://vulners.com/mend/MEND:CVE-2026-137884
+    	MEND:CVE-2026-136280	8.2	https://vulners.com/mend/MEND:CVE-2026-136280
+    	MSF:AUXILIARY-SCANNER-HTTP-APACHE_MOD_HTTP2_CVE_2026_119618-	8.1	https://vulners.com/metasploit/MSF:AUXILIARY-SCANNER-HTTP-APACHE_MOD_HTTP2_CVE_2026_119618-	*EXPLOIT*
     	CVE-2026-73636	8.1	https://vulners.com/cve/CVE-2026-73636
     	CVE-2026-119618	8.1	https://vulners.com/cve/CVE-2026-119618
     	5DED1A23-2805-5B2B-B650-BA9D9814F5ED	8.1	https://vulners.com/githubexploit/5DED1A23-2805-5B2B-B650-BA9D9814F5ED	*EXPLOIT*
@@ -721,6 +768,7 @@
     	CNVD-2025-16608	7.5	https://vulners.com/cnvd/CNVD-2025-16608
     	CNVD-2025-16603	7.5	https://vulners.com/cnvd/CNVD-2025-16603
     	C2EB4AA1-0C70-5104-AF4C-BC274F5A5B7A	7.5	https://vulners.com/githubexploit/C2EB4AA1-0C70-5104-AF4C-BC274F5A5B7A	*EXPLOIT*
+    	BE6C2010-8382-5684-89A9-1FC6031EC6EC	7.5	https://vulners.com/sploithound/BE6C2010-8382-5684-89A9-1FC6031EC6EC	*EXPLOIT*
     	A5675239-3520-5F86-A975-8C0FBB77C2A9	7.5	https://vulners.com/githubexploit/A5675239-3520-5F86-A975-8C0FBB77C2A9	*EXPLOIT*
     	92C0957A-F7CF-5B24-B6B3-B6B5F0C22EC9	7.5	https://vulners.com/githubexploit/92C0957A-F7CF-5B24-B6B3-B6B5F0C22EC9	*EXPLOIT*
     	8A1A8D98-62D2-5A2D-8D42-694C66E0D1C4	7.5	https://vulners.com/githubexploit/8A1A8D98-62D2-5A2D-8D42-694C66E0D1C4	*EXPLOIT*
@@ -729,6 +777,7 @@
     	742112F7-4755-5E94-8DD2-899160B59E5E	7.5	https://vulners.com/githubexploit/742112F7-4755-5E94-8DD2-899160B59E5E	*EXPLOIT*
     	5B7082BE-022C-5DCA-BCDA-0F8EDD0E5085	7.5	https://vulners.com/githubexploit/5B7082BE-022C-5DCA-BCDA-0F8EDD0E5085	*EXPLOIT*
     	4B051C78-13E6-52F9-A39E-4C7E49ACB51A	7.5	https://vulners.com/githubexploit/4B051C78-13E6-52F9-A39E-4C7E49ACB51A	*EXPLOIT*
+    	2BABD0CB-DE14-5BA8-B45B-88BC5ABF8614	7.5	https://vulners.com/githubexploit/2BABD0CB-DE14-5BA8-B45B-88BC5ABF8614	*EXPLOIT*
     	238D27D0-2B6D-59DE-B1AC-12B79D1C507C	7.5	https://vulners.com/githubexploit/238D27D0-2B6D-59DE-B1AC-12B79D1C507C	*EXPLOIT*
     	0E08753E-C6D7-5E76-A61F-6CA6F7F87AA8	7.5	https://vulners.com/githubexploit/0E08753E-C6D7-5E76-A61F-6CA6F7F87AA8	*EXPLOIT*
     	CVE-2025-49812	7.4	https://vulners.com/cve/CVE-2025-49812
@@ -757,8 +806,11 @@
     	CVE-2025-65082	6.5	https://vulners.com/cve/CVE-2025-65082
     	CNVD-2025-30833	6.5	https://vulners.com/cnvd/CNVD-2025-30833
     	MEND:CVE-2026-33006	6.3	https://vulners.com/mend/MEND:CVE-2026-33006
+    	MEND:CVE-2026-130902	6.3	https://vulners.com/mend/MEND:CVE-2026-130902
     	MEND:CVE-2026-29170	6.1	https://vulners.com/mend/MEND:CVE-2026-29170
     	CVE-2026-29170	6.1	https://vulners.com/cve/CVE-2026-29170
+    	MEND:CVE-2026-140065	6.0	https://vulners.com/mend/MEND:CVE-2026-140065
+    	MEND:CVE-2026-135118	6.0	https://vulners.com/mend/MEND:CVE-2026-135118
     	CVE-2026-44119	5.5	https://vulners.com/cve/CVE-2026-44119
     	MEND:CVE-2025-66200	5.4	https://vulners.com/mend/MEND:CVE-2025-66200
     	CVE-2025-66200	5.4	https://vulners.com/cve/CVE-2025-66200
@@ -779,22 +831,25 @@
     	EF452BBF-C73D-5440-950F-45BF5BF154BD	0.0	https://vulners.com/githubexploit/EF452BBF-C73D-5440-950F-45BF5BF154BD	*EXPLOIT*
     	E916291A-9600-55AA-A02C-F5B6868AEE45	0.0	https://vulners.com/githubexploit/E916291A-9600-55AA-A02C-F5B6868AEE45	*EXPLOIT*
     	E79A6741-30BC-5E5C-AAA5-B3FB5F378916	0.0	https://vulners.com/githubexploit/E79A6741-30BC-5E5C-AAA5-B3FB5F378916	*EXPLOIT*
+    	D367A591-34A4-5000-BFB5-4817B0002B48	0.0	https://vulners.com/githubexploit/D367A591-34A4-5000-BFB5-4817B0002B48	*EXPLOIT*
     	CCD67050-25F8-5CF4-9427-A10B0780D131	0.0	https://vulners.com/githubexploit/CCD67050-25F8-5CF4-9427-A10B0780D131	*EXPLOIT*
+    	C8CF47EF-B71A-5A79-B0B9-9B718FAC030F	0.0	https://vulners.com/githubexploit/C8CF47EF-B71A-5A79-B0B9-9B718FAC030F	*EXPLOIT*
     	C3ADAAB9-BAD7-5AF9-A17B-B4592F47C2F4	0.0	https://vulners.com/githubexploit/C3ADAAB9-BAD7-5AF9-A17B-B4592F47C2F4	*EXPLOIT*
+    	A62230C4-9229-5BB8-A790-50B4479E8C77	0.0	https://vulners.com/sploithound/A62230C4-9229-5BB8-A790-50B4479E8C77	*EXPLOIT*
+    	A1EAF159-243E-5953-8CFB-4C2026B9C431	0.0	https://vulners.com/githubexploit/A1EAF159-243E-5953-8CFB-4C2026B9C431	*EXPLOIT*
     	9BBE0311-663E-59D6-9070-273BE6CADABE	0.0	https://vulners.com/githubexploit/9BBE0311-663E-59D6-9070-273BE6CADABE	*EXPLOIT*
+    	841F0AE0-5C72-5022-B0EC-7BD806FDDA5D	0.0	https://vulners.com/githubexploit/841F0AE0-5C72-5022-B0EC-7BD806FDDA5D	*EXPLOIT*
     	7A49EA55-EA79-51CB-BA97-DBF3C05CF885	0.0	https://vulners.com/githubexploit/7A49EA55-EA79-51CB-BA97-DBF3C05CF885	*EXPLOIT*
     	75628651-35E8-58D7-B3E0-F41FEBE82433	0.0	https://vulners.com/githubexploit/75628651-35E8-58D7-B3E0-F41FEBE82433	*EXPLOIT*
     	74A7BA4E-D496-587B-A72A-FA0BE663F994	0.0	https://vulners.com/githubexploit/74A7BA4E-D496-587B-A72A-FA0BE663F994	*EXPLOIT*
+    	72C9FBC4-A7BA-5204-BE10-1AE2F5A5ABB0	0.0	https://vulners.com/sploithound/72C9FBC4-A7BA-5204-BE10-1AE2F5A5ABB0	*EXPLOIT*
+    	5F2213BE-DB42-5DC3-87A5-4FB70D776B83	0.0	https://vulners.com/sploithound/5F2213BE-DB42-5DC3-87A5-4FB70D776B83	*EXPLOIT*
     	5E84C426-E374-5A47-AEDC-37EE818778BB	0.0	https://vulners.com/githubexploit/5E84C426-E374-5A47-AEDC-37EE818778BB	*EXPLOIT*
     	4E732919-19F8-57FA-900F-B41B2A62CC18	0.0	https://vulners.com/githubexploit/4E732919-19F8-57FA-900F-B41B2A62CC18	*EXPLOIT*
     	483C81F1-40D0-50DF-9A46-DD1A51EBC272	0.0	https://vulners.com/githubexploit/483C81F1-40D0-50DF-9A46-DD1A51EBC272	*EXPLOIT*
+    	14D52EC2-572B-5C91-882F-8940AAC8A82E	0.0	https://vulners.com/githubexploit/14D52EC2-572B-5C91-882F-8940AAC8A82E	*EXPLOIT*
     	1309D7B1-FB86-50BB-9D65-9C4636E7DD11	0.0	https://vulners.com/githubexploit/1309D7B1-FB86-50BB-9D65-9C4636E7DD11	*EXPLOIT*
     	053811C3-D263-581A-988E-2D2E8ACFAD4F	0.0	https://vulners.com/githubexploit/053811C3-D263-581A-988E-2D2E8ACFAD4F	*EXPLOIT* </pre></td>
-</tr>
-<tr class="script">
-<td></td>
-<td>http-server-header </td>
-<td colspan="6"><pre>Apache/2.4.62 (Unix) </pre></td>
 </tr>
 <tr class="open">
 <td>443</td>
@@ -862,6 +917,8 @@
   cpe:/a:igor_sysoev:nginx:1.27.5: 
     	24D27D4F-4EAC-51E6-A3BF-5F20FB7531C1	10.0	https://vulners.com/githubexploit/24D27D4F-4EAC-51E6-A3BF-5F20FB7531C1	*EXPLOIT*
     	NGINX:CVE-2026-97205	9.8	https://vulners.com/nginx/NGINX:CVE-2026-97205
+    	55995212-1018-5B46-B927-C705BEA74E06	9.8	https://vulners.com/githubexploit/55995212-1018-5B46-B927-C705BEA74E06	*EXPLOIT*
+    	PACKETSTORM:244059	9.2	https://vulners.com/packetstorm/PACKETSTORM:244059	*EXPLOIT*
     	NGINX:CVE-2026-9256	9.2	https://vulners.com/nginx/NGINX:CVE-2026-9256
     	NGINX:CVE-2026-42945	9.2	https://vulners.com/nginx/NGINX:CVE-2026-42945
     	NGINX:CVE-2026-42533	9.2	https://vulners.com/nginx/NGINX:CVE-2026-42533
@@ -872,6 +929,7 @@
     	NGINX:CVE-2026-123007	9.2	https://vulners.com/nginx/NGINX:CVE-2026-123007
     	NGINX:CVE-2026-121810	9.2	https://vulners.com/nginx/NGINX:CVE-2026-121810
     	NGINX:CVE-2026-113425	9.2	https://vulners.com/nginx/NGINX:CVE-2026-113425
+    	FC9FE28D-CE7E-5C95-96A4-24D5D2F9D1BF	9.2	https://vulners.com/githubexploit/FC9FE28D-CE7E-5C95-96A4-24D5D2F9D1BF	*EXPLOIT*
     	FC616450-579B-5DFD-B045-0AFB06914FD4	9.2	https://vulners.com/githubexploit/FC616450-579B-5DFD-B045-0AFB06914FD4	*EXPLOIT*
     	F8BA6D01-09BC-5DB0-A42B-4E563D68898E	9.2	https://vulners.com/githubexploit/F8BA6D01-09BC-5DB0-A42B-4E563D68898E	*EXPLOIT*
     	F789C6E1-D174-54AB-8808-1684001ED536	9.2	https://vulners.com/githubexploit/F789C6E1-D174-54AB-8808-1684001ED536	*EXPLOIT*
@@ -886,6 +944,7 @@
     	D5303D8B-E27F-584A-8672-68F16628DB95	9.2	https://vulners.com/githubexploit/D5303D8B-E27F-584A-8672-68F16628DB95	*EXPLOIT*
     	D4A7CB05-FB3F-573C-8585-3759F3E0A676	9.2	https://vulners.com/githubexploit/D4A7CB05-FB3F-573C-8585-3759F3E0A676	*EXPLOIT*
     	D3DCF4B0-89DE-5EFB-B681-0725BD21449A	9.2	https://vulners.com/githubexploit/D3DCF4B0-89DE-5EFB-B681-0725BD21449A	*EXPLOIT*
+    	D10FD72E-995E-59C4-A3CB-0C66B9B451F4	9.2	https://vulners.com/githubexploit/D10FD72E-995E-59C4-A3CB-0C66B9B451F4	*EXPLOIT*
     	D0AC2379-F83D-5152-934B-DDE2FB24312D	9.2	https://vulners.com/githubexploit/D0AC2379-F83D-5152-934B-DDE2FB24312D	*EXPLOIT*
     	D00A6D20-75A9-5897-9BBD-34CB5A203123	9.2	https://vulners.com/githubexploit/D00A6D20-75A9-5897-9BBD-34CB5A203123	*EXPLOIT*
     	CED8F6B1-8F4A-5CA0-9406-3E0DD1C64695	9.2	https://vulners.com/githubexploit/CED8F6B1-8F4A-5CA0-9406-3E0DD1C64695	*EXPLOIT*
@@ -908,8 +967,10 @@
     	A750C77E-2A84-512E-851A-D31DBACF4509	9.2	https://vulners.com/githubexploit/A750C77E-2A84-512E-851A-D31DBACF4509	*EXPLOIT*
     	A6ABFB6C-1C6C-5010-B6BD-1110C1242606	9.2	https://vulners.com/githubexploit/A6ABFB6C-1C6C-5010-B6BD-1110C1242606	*EXPLOIT*
     	A68A628E-AB61-551B-9ECD-769EA5A45A85	9.2	https://vulners.com/githubexploit/A68A628E-AB61-551B-9ECD-769EA5A45A85	*EXPLOIT*
+    	A581F041-C8D7-5760-A077-35DDB8EC9D4A	9.2	https://vulners.com/githubexploit/A581F041-C8D7-5760-A077-35DDB8EC9D4A	*EXPLOIT*
     	A4A239F0-6964-58ED-BD10-D3AB011B9B7E	9.2	https://vulners.com/githubexploit/A4A239F0-6964-58ED-BD10-D3AB011B9B7E	*EXPLOIT*
     	98A530E3-D6DF-5A1C-A625-F5D67AF2C8F7	9.2	https://vulners.com/githubexploit/98A530E3-D6DF-5A1C-A625-F5D67AF2C8F7	*EXPLOIT*
+    	97DDB49F-112B-5F99-8FB1-AC4C07343ECE	9.2	https://vulners.com/githubexploit/97DDB49F-112B-5F99-8FB1-AC4C07343ECE	*EXPLOIT*
     	95121BFF-6379-512F-AB7D-BF75A8DF251B	9.2	https://vulners.com/githubexploit/95121BFF-6379-512F-AB7D-BF75A8DF251B	*EXPLOIT*
     	930ECC1D-39A3-589E-9353-49A7B9AC6CDB	9.2	https://vulners.com/githubexploit/930ECC1D-39A3-589E-9353-49A7B9AC6CDB	*EXPLOIT*
     	90F0A8EE-51A7-5AC2-8C97-EEBEED5A9E9B	9.2	https://vulners.com/githubexploit/90F0A8EE-51A7-5AC2-8C97-EEBEED5A9E9B	*EXPLOIT*
@@ -939,6 +1000,7 @@
     	50D3D2AC-741E-58F6-B238-A776C3F49BFD	9.2	https://vulners.com/githubexploit/50D3D2AC-741E-58F6-B238-A776C3F49BFD	*EXPLOIT*
     	484E31EB-CAAE-5718-9941-EC1ADD9B203C	9.2	https://vulners.com/githubexploit/484E31EB-CAAE-5718-9941-EC1ADD9B203C	*EXPLOIT*
     	48470061-EC55-50C0-8274-090AE01AF1AD	9.2	https://vulners.com/githubexploit/48470061-EC55-50C0-8274-090AE01AF1AD	*EXPLOIT*
+    	43029762-61A3-530C-99F0-F24101CB3C8D	9.2	https://vulners.com/githubexploit/43029762-61A3-530C-99F0-F24101CB3C8D	*EXPLOIT*
     	3E2BDB1D-F7EB-52B7-80C7-0A34B66AC224	9.2	https://vulners.com/githubexploit/3E2BDB1D-F7EB-52B7-80C7-0A34B66AC224	*EXPLOIT*
     	3BAFBF73-2648-5540-811A-F95C893D4778	9.2	https://vulners.com/githubexploit/3BAFBF73-2648-5540-811A-F95C893D4778	*EXPLOIT*
     	3992341F-1475-510A-880C-7A5380BD3270	9.2	https://vulners.com/githubexploit/3992341F-1475-510A-880C-7A5380BD3270	*EXPLOIT*
@@ -962,6 +1024,7 @@
     	060C8156-3FA0-592B-949E-4E38AD48E266	9.2	https://vulners.com/githubexploit/060C8156-3FA0-592B-949E-4E38AD48E266	*EXPLOIT*
     	0527FD07-2C78-5F0C-B7EF-B2D0D675AE8E	9.2	https://vulners.com/githubexploit/0527FD07-2C78-5F0C-B7EF-B2D0D675AE8E	*EXPLOIT*
     	03328B0E-8919-5D0E-879C-542DCDCC0771	9.2	https://vulners.com/githubexploit/03328B0E-8919-5D0E-879C-542DCDCC0771	*EXPLOIT*
+    	031A7E8C-FC11-5D6F-B8BD-F94AA71DF0CE	9.2	https://vulners.com/sploithound/031A7E8C-FC11-5D6F-B8BD-F94AA71DF0CE	*EXPLOIT*
     	02F17C73-9E14-5B00-90C8-EEA4B95E677C	9.2	https://vulners.com/githubexploit/02F17C73-9E14-5B00-90C8-EEA4B95E677C	*EXPLOIT*
     	NGINX:CVE-2026-60005	8.8	https://vulners.com/nginx/NGINX:CVE-2026-60005
     	NGINX:CVE-2026-27654	8.8	https://vulners.com/nginx/NGINX:CVE-2026-27654
@@ -980,11 +1043,17 @@
     	NGINX:CVE-2026-1642	8.2	https://vulners.com/nginx/NGINX:CVE-2026-1642
     	NGINX:CVE-2026-95101	6.9	https://vulners.com/nginx/NGINX:CVE-2026-95101
     	NGINX:CVE-2026-40460	6.9	https://vulners.com/nginx/NGINX:CVE-2026-40460
+    	NGINX:CVE-2026-141135	6.9	https://vulners.com/nginx/NGINX:CVE-2026-141135
+    	NGINX:CVE-2026-141133	6.9	https://vulners.com/nginx/NGINX:CVE-2026-141133
+    	NGINX:CVE-2026-141132	6.9	https://vulners.com/nginx/NGINX:CVE-2026-141132
+    	NGINX:CVE-2026-141128	6.9	https://vulners.com/nginx/NGINX:CVE-2026-141128
+    	NGINX:CVE-2026-137663	6.9	https://vulners.com/nginx/NGINX:CVE-2026-137663
     	NGINX:CVE-2026-132779	6.9	https://vulners.com/nginx/NGINX:CVE-2026-132779
     	NGINX:CVE-2026-125283	6.9	https://vulners.com/nginx/NGINX:CVE-2026-125283
     	NGINX:CVE-2026-123640	6.9	https://vulners.com/nginx/NGINX:CVE-2026-123640
     	E7C2E6C8-FAF2-5C78-BF75-5BC57B8FE283	6.9	https://vulners.com/githubexploit/E7C2E6C8-FAF2-5C78-BF75-5BC57B8FE283	*EXPLOIT*
     	D4ABF7E5-B38E-5073-9F95-673B3A2708CC	6.9	https://vulners.com/githubexploit/D4ABF7E5-B38E-5073-9F95-673B3A2708CC	*EXPLOIT*
+    	SNYK:UNMANAGED-NGINX-12633012	6.3	https://vulners.com/snyk/SNYK:UNMANAGED-NGINX-12633012
     	NGINX:CVE-2026-48142	6.3	https://vulners.com/nginx/NGINX:CVE-2026-48142
     	NGINX:CVE-2026-42934	6.3	https://vulners.com/nginx/NGINX:CVE-2026-42934
     	NGINX:CVE-2026-40701	6.3	https://vulners.com/nginx/NGINX:CVE-2026-40701
@@ -993,6 +1062,7 @@
     	NGINX:CVE-2025-53859	6.3	https://vulners.com/nginx/NGINX:CVE-2025-53859
     	429B2C2A-EDE0-508A-93A2-96A210C180A3	6.3	https://vulners.com/githubexploit/429B2C2A-EDE0-508A-93A2-96A210C180A3	*EXPLOIT*
     	NGINX:CVE-2026-28755	5.4	https://vulners.com/nginx/NGINX:CVE-2026-28755
+    	NGINX:CVE-2026-141138	4.8	https://vulners.com/nginx/NGINX:CVE-2026-141138
     	EF3A5EE8-2E0D-5B9A-A70A-150CD04C6238	0.0	https://vulners.com/githubexploit/EF3A5EE8-2E0D-5B9A-A70A-150CD04C6238	*EXPLOIT*
     	A6A78043-150A-5810-9062-F6A3EFACED38	0.0	https://vulners.com/githubexploit/A6A78043-150A-5810-9062-F6A3EFACED38	*EXPLOIT*
     	9EA3AD26-E831-5E8B-93F6-991CEF490A75	0.0	https://vulners.com/githubexploit/9EA3AD26-E831-5E8B-93F6-991CEF490A75	*EXPLOIT*
@@ -1017,16 +1087,16 @@
 </tr>
 <tr class="script">
 <td></td>
-<td>mqtt-subscribe </td>
-<td colspan="6"><pre>Connection rejected: Not Authorized </pre></td>
-</tr>
-<tr class="script">
-<td></td>
 <td>mqtt-anon </td>
 <td colspan="6"><pre>
   anonymous_allowed: false
   return_code: 5
   meaning: Connection Refused, not authorized </pre></td>
+</tr>
+<tr class="script">
+<td></td>
+<td>mqtt-subscribe </td>
+<td colspan="6"><pre>Connection rejected: Not Authorized </pre></td>
 </tr>
 <tr class="filtered">
 <td>6379</td>
@@ -1065,8 +1135,8 @@
   enterprise: net-snmp
   engineIDFormat: unknown
   engineIDData: 2b79537bd603076b00000000
-  snmpEngineBoots: 4
-  snmpEngineTime: 6m19s </pre></td>
+  snmpEngineBoots: 9
+  snmpEngineTime: 1m05s </pre></td>
 </tr>
 </table>
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
 <?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
-<!-- Nmap 7.991 scan initiated Wed Nov 25 11:11:24 2026 as: /usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T3 -p 21,22,80,443,1883,6379,8888 -oA scans/tn4/t4-p7-T3 192.168.56.20 -->
-<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T3 -p 21,22,80,443,1883,6379,8888 -oA scans/tn4/t4-p7-T3 192.168.56.20" start="1795623084" startstr="Wed Nov 25 11:11:24 2026" version="7.991" xmloutputversion="1.05">
+<!-- Nmap 7.991 scan initiated Thu Dec 17 02:04:46 2026 as: /usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T3 -p 21,22,80,443,1883,6379,8888 -oN scans/tn4/t4-p7-T3.nmap -oX scans/tn4/t4-p7-T3.xml 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -Pn -&#45;reason -sS -T3 -p 21,22,80,443,1883,6379,8888 -oN scans/tn4/t4-p7-T3.nmap -oX scans/tn4/t4-p7-T3.xml 192.168.56.20" start="1797447886" startstr="Thu Dec 17 02:04:46 2026" version="7.991" xmloutputversion="1.05">
 <scaninfo type="syn" protocol="tcp" numservices="7" services="21-22,80,443,1883,6379,8888"/>
 <verbose level="0"/>
 <debugging level="0"/>
@@ -12,7 +12,7 @@
 <hostnames>
 </hostnames>
 </hosthint>
-<host starttime="1795623084" endtime="1795623085"><status state="up" reason="arp-response" reason_ttl="0"/>
+<host starttime="1797447886" endtime="1797447888"><status state="up" reason="arp-response" reason_ttl="0"/>
 <address addr="192.168.56.20" addrtype="ipv4"/>
 <address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
 <hostnames>
@@ -25,8 +25,8 @@
 <port protocol="tcp" portid="6379"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="redis" method="table" conf="3"/></port>
 <port protocol="tcp" portid="8888"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="sun-answerbook" method="table" conf="3"/></port>
 </ports>
-<times srtt="557" rttvar="1407" to="100000"/>
+<times srtt="409" rttvar="1207" to="100000"/>
 </host>
-<runstats><finished time="1795623085" timestr="Wed Nov 25 11:11:25 2026" summary="Nmap done at Wed Nov 25 11:11:25 2026; 1 IP address (1 host up) scanned in 1.39 seconds" elapsed="1.39" exit="success"/><hosts up="1" down="0" total="1"/>
+<runstats><finished time="1797447888" timestr="Thu Dec 17 02:04:48 2026" summary="Nmap done at Thu Dec 17 02:04:48 2026; 1 IP address (1 host up) scanned in 1.35 seconds" elapsed="1.35" exit="success"/><hosts up="1" down="0" total="1"/>
 </runstats>
 </nmaprun>

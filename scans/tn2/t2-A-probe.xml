@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
 <?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
-<!-- Nmap 7.991 scan initiated Wed Nov 25 10:57:25 2026 as: /usr/lib/nmap/nmap -n -A -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 -sS -sU -&#45;reason -oA scans/tn2/t2-A-probe 192.168.56.20 -->
-<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -A -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 -sS -sU -&#45;reason -oA scans/tn2/t2-A-probe 192.168.56.20" start="1795622245" startstr="Wed Nov 25 10:57:25 2026" version="7.991" xmloutputversion="1.05">
+<!-- Nmap 7.991 scan initiated Thu Dec 17 01:43:03 2026 as: /usr/lib/nmap/nmap -n -A -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 -sS -sU -&#45;reason -oN scans/tn2/t2-A-probe.nmap -oX scans/tn2/t2-A-probe.xml 192.168.56.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -A -Pn -p T:21,22,80,443,1883,6379,8888,U:9999 -sS -sU -&#45;reason -oN scans/tn2/t2-A-probe.nmap -oX scans/tn2/t2-A-probe.xml 192.168.56.20" start="1797446583" startstr="Thu Dec 17 01:43:03 2026" version="7.991" xmloutputversion="1.05">
 <scaninfo type="syn" protocol="tcp" numservices="7" services="21-22,80,443,1883,6379,8888"/>
 <scaninfo type="udp" protocol="udp" numservices="1" services="9999"/>
 <verbose level="0"/>
@@ -13,24 +13,24 @@
 <hostnames>
 </hostnames>
 </hosthint>
-<host starttime="1795622246" endtime="1795622281"><status state="up" reason="arp-response" reason_ttl="0"/>
+<host starttime="1797446583" endtime="1797446615"><status state="up" reason="arp-response" reason_ttl="0"/>
 <address addr="192.168.56.20" addrtype="ipv4"/>
 <address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
 <hostnames>
 </hostnames>
-<ports><port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" product="vsftpd" version="3.0.3" ostype="Unix" method="probed" conf="10"><cpe>cpe:/a:vsftpd:vsftpd:3.0.3</cpe></service><script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)&#xa;drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub"/><script id="ftp-syst" output="&#xa;  STAT: &#xa;FTP server status:&#xa;     Connected to 192.168.56.10&#xa;     Logged in as ftp&#xa;     TYPE: ASCII&#xa;     No session bandwidth limit&#xa;     Session timeout in seconds is 300&#xa;     Control connection is plain text&#xa;     Data connections will be plain text&#xa;     At session startup, client count was 1&#xa;     vsFTPd 3.0.3 - secure, fast, stable&#xa;End of status"><elem key="STAT">&#xa;FTP server status:&#xa;     Connected to 192.168.56.10&#xa;     Logged in as ftp&#xa;     TYPE: ASCII&#xa;     No session bandwidth limit&#xa;     Session timeout in seconds is 300&#xa;     Control connection is plain text&#xa;     Data connections will be plain text&#xa;     At session startup, client count was 1&#xa;     vsFTPd 3.0.3 - secure, fast, stable&#xa;End of status</elem>
-</script></port>
+<ports><port protocol="tcp" portid="21"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ftp" product="vsftpd" version="3.0.3" ostype="Unix" method="probed" conf="10"><cpe>cpe:/a:vsftpd:vsftpd:3.0.3</cpe></service><script id="ftp-syst" output="&#xa;  STAT: &#xa;FTP server status:&#xa;     Connected to 192.168.56.10&#xa;     Logged in as ftp&#xa;     TYPE: ASCII&#xa;     No session bandwidth limit&#xa;     Session timeout in seconds is 300&#xa;     Control connection is plain text&#xa;     Data connections will be plain text&#xa;     At session startup, client count was 2&#xa;     vsFTPd 3.0.3 - secure, fast, stable&#xa;End of status"><elem key="STAT">&#xa;FTP server status:&#xa;     Connected to 192.168.56.10&#xa;     Logged in as ftp&#xa;     TYPE: ASCII&#xa;     No session bandwidth limit&#xa;     Session timeout in seconds is 300&#xa;     Control connection is plain text&#xa;     Data connections will be plain text&#xa;     At session startup, client count was 2&#xa;     vsFTPd 3.0.3 - secure, fast, stable&#xa;End of status</elem>
+</script><script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)&#xa;drwxr-xr-x    2 0        0            4096 Nov 25 15:50 pub"/></port>
 <port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.20" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:9.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh-hostkey" output="&#xa;  256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)&#xa;  256 91:8d:3a:53:5c:b2:2a:e4:ee:c2:b7:bd:ae:0a:fc:b6 (ED25519)"><table>
 <elem key="type">ecdsa-sha2-nistp256</elem>
-<elem key="key">AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPpg4z7ZLZYrqINJpW1x/k3xyCtAFV+8lEct2Ac8+6uS0N+0F4Yuy6Y3V5hhpjUyHIo14IJ2FbKd1XWCPPRr0bk=</elem>
-<elem key="bits">256</elem>
 <elem key="fingerprint">a351e34c0ee75bec9951d7d38148d980</elem>
+<elem key="bits">256</elem>
+<elem key="key">AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPpg4z7ZLZYrqINJpW1x/k3xyCtAFV+8lEct2Ac8+6uS0N+0F4Yuy6Y3V5hhpjUyHIo14IJ2FbKd1XWCPPRr0bk=</elem>
 </table>
 <table>
 <elem key="type">ssh-ed25519</elem>
-<elem key="key">AAAAC3NzaC1lZDI1NTE5AAAAIHCGHtGNjVvF8/3+Wt7p4FbEB5492lo8OCemJbHJ3AN2</elem>
-<elem key="bits">256</elem>
 <elem key="fingerprint">918d3a535cb22ae4eec2b7bdae0afcb6</elem>
+<elem key="bits">256</elem>
+<elem key="key">AAAAC3NzaC1lZDI1NTE5AAAAIHCGHtGNjVvF8/3+Wt7p4FbEB5492lo8OCemJbHJ3AN2</elem>
 </table>
 </script></port>
 <port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Apache httpd" version="2.4.49" extrainfo="(Unix)" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.49</cpe></service><script id="http-title" output="Lab Nmap"><elem key="title">Lab Nmap</elem>
@@ -39,12 +39,9 @@
 <elem>TRACE</elem>
 </table>
 </script></port>
-<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.27.5" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.27.5</cpe></service><script id="ssl-date" output="TLS randomness does not represent time"></script><script id="tls-alpn" output="&#xa;  http/1.1&#xa;  http/1.0&#xa;  http/0.9"><elem>http/1.1</elem>
-<elem>http/1.0</elem>
-<elem>http/0.9</elem>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.27.5" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.27.5</cpe></service><script id="http-title" output="Welcome to nginx!"><elem key="title">Welcome to nginx!</elem>
 </script><script id="http-server-header" output="nginx/1.27.5"><elem>nginx/1.27.5</elem>
-</script><script id="http-title" output="Welcome to nginx!"><elem key="title">Welcome to nginx!</elem>
-</script><script id="ssl-cert" output="Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap&#xa;Not valid before: 2026-11-25T15:49:39&#xa;Not valid after:  2027-11-25T15:49:39"><table key="subject">
+</script><script id="ssl-date" output="TLS randomness does not represent time"></script><script id="ssl-cert" output="Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap&#xa;Not valid before: 2026-11-25T15:49:39&#xa;Not valid after:  2027-11-25T15:49:39"><table key="subject">
 <elem key="commonName">ubuntu-target.lab</elem>
 <elem key="organizationName">Lab Nmap</elem>
 </table>
@@ -82,60 +79,63 @@
 <elem key="sha1">c6cb02c9e8c66b94f60a70788192d5a725e911ee</elem>
 <elem key="sha256">39274ac2ba9f93fff6f26c0abdea9abe07c71b6748dc7a5ff163536a7115d0dd</elem>
 <elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIIDPzCCAiegAwIBAgIUB9uTBZTMAjsFNeg5aD41R2cPp48wDQYJKoZIhvcNAQEL&#xa;BQAwLzEaMBgGA1UEAwwRdWJ1bnR1LXRhcmdldC5sYWIxETAPBgNVBAoMCExhYiBO&#xa;bWFwMB4XDTI2MTEyNTE1NDkzOVoXDTI3MTEyNTE1NDkzOVowLzEaMBgGA1UEAwwR&#xa;dWJ1bnR1LXRhcmdldC5sYWIxETAPBgNVBAoMCExhYiBObWFwMIIBIjANBgkqhkiG&#xa;9w0BAQEFAAOCAQ8AMIIBCgKCAQEA663J4ArC2Mh3wqfYskk8tSCTUKHohsL0oVQ+&#xa;jF+3Tu+NoNz0QhmIjx9upQZ0ogzozvzokMjVcKEGzUgPGL+pCTSENYNKIIg1RQZQ&#xa;e8f5d7MH/ZurU4shsZjU4SFqdve1rjO1OGLiC56ERiKGoZ6PsRxQe8L+ST1HvaRA&#xa;MXvCSiLeK6dfa3fhfeA4qPCPP4pUUs7/xIJ7WFnoiNwOmERFGigRxPeo/zdgnV9I&#xa;wCjyYHlZJg/Dowo2qw7Fsxoxea6HIY54mfWnuuCMhA9LQghWrdw0ZAmjyQIBpZC0&#xa;VauOWH0qiKHnk41NjMgjbrdnda2EEb2Z9Tb92uXd8joG+x1y/wIDAQABo1MwUTAd&#xa;BgNVHQ4EFgQU1I0sda6U8pSw/tEOypxr5nyuC4swHwYDVR0jBBgwFoAU1I0sda6U&#xa;8pSw/tEOypxr5nyuC4swDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOC&#xa;AQEAxTuA0xq4VhxARyCCd09591bflEjegKEdGF3a2xGcjDyq9rHDnOEX0DoUq2sB&#xa;mvi84TzUbFe8KSn0686M8WeTRRkjPpFiWxt3veyQHWCkOtubnyJXre4wINPxuAOU&#xa;6Jw6ld8j/hjcnW3nbASNUwZZjjgMgDLEtI49+733jEU/aBv1S+dxwOUtngqXunu1&#xa;caiWtKrEcqhSzS/wJmmGTs5ILdh9+bNnItDeA6XtwYNbXbg93p7938kbvoQzWCqb&#xa;J0IFE5zmNhwsi+hV8chwpTSBpc/+4Crq+Gos1UYwztk+QhGtvbJ/M88lt690IeNG&#xa;Z2CQqu1WZUAyVyhrRpr8YPT0OQ==&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="tls-alpn" output="&#xa;  http/1.1&#xa;  http/1.0&#xa;  http/0.9"><elem>http/1.1</elem>
+<elem>http/1.0</elem>
+<elem>http/0.9</elem>
 </script></port>
-<port protocol="tcp" portid="1883"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="mosquitto version 2.0.23" method="probed" conf="10"/><script id="mqtt-subscribe" output="&#xa;  Topics and their most recent payloads: &#xa;    $SYS/broker/load/publish/received/5min: 0.20&#xa;    $SYS/broker/clients/active: 1&#xa;    $SYS/broker/publish/messages/received: 1&#xa;    $SYS/broker/load/bytes/sent/5min: 980.47&#xa;    $SYS/broker/clients/maximum: 3&#xa;    $SYS/broker/load/bytes/received/5min: 35.89&#xa;    $SYS/broker/load/bytes/sent/15min: 387.02&#xa;    $SYS/broker/load/publish/received/1min: 0.06&#xa;    $SYS/broker/load/connections/1min: 2.20&#xa;    $SYS/broker/clients/inactive: 2&#xa;    $SYS/broker/bytes/sent: 7479&#xa;    $SYS/broker/clients/connected: 1&#xa;    $SYS/broker/load/publish/dropped/15min: 0.00&#xa;    lab/sensor/temp: 23.5&#xa;    $SYS/broker/version: mosquitto version 2.0.23&#xa;    $SYS/broker/load/publish/dropped/1min: 0.00&#xa;    $SYS/broker/store/messages/bytes: 201&#xa;    $SYS/broker/uptime: 363 seconds&#xa;    $SYS/broker/load/sockets/1min: 2.09&#xa;    $SYS/broker/subscriptions/count: 6&#xa;    $SYS/broker/store/messages/count: 52&#xa;    $SYS/broker/load/connections/5min: 1.08&#xa;    $SYS/broker/clients/disconnected: 2&#xa;    $SYS/broker/shared_subscriptions/count: 0&#xa;    $SYS/broker/load/publish/dropped/5min: 0.00&#xa;    $SYS/broker/load/messages/sent/15min: 10.43&#xa;    $SYS/broker/load/bytes/sent/1min: 2556.88&#xa;    $SYS/broker/publish/messages/sent: 185&#xa;    $SYS/broker/publish/messages/dropped: 0&#xa;    $SYS/broker/messages/sent: 196&#xa;    $SYS/broker/load/bytes/received/1min: 78.45&#xa;    $SYS/broker/messages/stored: 52&#xa;    $SYS/broker/clients/expired: 0&#xa;    $SYS/broker/bytes/received: 260&#xa;    $SYS/broker/publish/bytes/sent: 703&#xa;    $SYS/broker/load/publish/received/15min: 0.07&#xa;    $SYS/broker/load/sockets/15min: 0.61&#xa;    $SYS/broker/load/messages/received/15min: 0.81&#xa;    $SYS/broker/load/messages/received/1min: 3.61&#xa;    $SYS/broker/publish/bytes/received: 1&#xa;    $SYS/broker/load/publish/sent/1min: 64.84&#xa;    $SYS/broker/messages/received: 14&#xa;    $SYS/broker/load/sockets/5min: 1.30&#xa;    $SYS/broker/load/publish/sent/5min: 24.72&#xa;    $SYS/broker/load/bytes/received/15min: 15.15&#xa;    $SYS/broker/load/messages/sent/5min: 26.32&#xa;    $SYS/broker/load/connections/15min: 0.46&#xa;    $SYS/broker/clients/total: 3&#xa;    $SYS/broker/load/messages/received/5min: 1.86&#xa;    $SYS/broker/retained messages/count: 52&#xa;    $SYS/broker/load/publish/sent/15min: 9.74&#xa;    $SYS/broker/load/messages/sent/1min: 68.20"><table key="Topics and their most recent payloads">
-<elem key="$SYS/broker/load/publish/received/5min">0.20</elem>
-<elem key="$SYS/broker/clients/active">1</elem>
-<elem key="$SYS/broker/publish/messages/received">1</elem>
-<elem key="$SYS/broker/load/bytes/sent/5min">980.47</elem>
-<elem key="$SYS/broker/clients/maximum">3</elem>
-<elem key="$SYS/broker/load/bytes/received/5min">35.89</elem>
-<elem key="$SYS/broker/load/bytes/sent/15min">387.02</elem>
-<elem key="$SYS/broker/load/publish/received/1min">0.06</elem>
-<elem key="$SYS/broker/load/connections/1min">2.20</elem>
+<port protocol="tcp" portid="1883"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="mosquitto version 2.0.23" method="probed" conf="10"/><script id="mqtt-subscribe" output="&#xa;  Topics and their most recent payloads: &#xa;    $SYS/broker/load/messages/received/5min: 1.94&#xa;    $SYS/broker/clients/maximum: 2&#xa;    $SYS/broker/clients/inactive: 2&#xa;    $SYS/broker/messages/stored: 52&#xa;    $SYS/broker/subscriptions/count: 4&#xa;    $SYS/broker/load/messages/received/1min: 4.40&#xa;    $SYS/broker/clients/total: 2&#xa;    $SYS/broker/load/connections/15min: 0.44&#xa;    $SYS/broker/load/bytes/sent/15min: 271.75&#xa;    $SYS/broker/load/bytes/received/1min: 76.33&#xa;    $SYS/broker/publish/messages/sent: 141&#xa;    $SYS/broker/messages/sent: 153&#xa;    $SYS/broker/load/bytes/sent/5min: 712.62&#xa;    $SYS/broker/load/publish/received/5min: 0.20&#xa;    $SYS/broker/load/bytes/received/5min: 33.81&#xa;    $SYS/broker/load/publish/dropped/15min: 0.00&#xa;    $SYS/broker/load/publish/dropped/1min: 0.00&#xa;    lab/sensor/temp: 23.5&#xa;    $SYS/broker/load/publish/sent/1min: 41.31&#xa;    $SYS/broker/version: mosquitto version 2.0.23&#xa;    $SYS/broker/uptime: 6930 seconds&#xa;    $SYS/broker/store/messages/count: 52&#xa;    $SYS/broker/store/messages/bytes: 201&#xa;    $SYS/broker/clients/disconnected: 2&#xa;    $SYS/broker/load/sockets/15min: 0.46&#xa;    $SYS/broker/publish/bytes/received: 2&#xa;    $SYS/broker/retained messages/count: 52&#xa;    $SYS/broker/load/bytes/received/15min: 12.98&#xa;    $SYS/broker/messages/received: 14&#xa;    $SYS/broker/publish/messages/dropped: 0&#xa;    $SYS/broker/publish/bytes/sent: 519&#xa;    $SYS/broker/publish/messages/received: 2&#xa;    $SYS/broker/load/messages/received/15min: 0.75&#xa;    $SYS/broker/load/sockets/1min: 2.54&#xa;    $SYS/broker/clients/expired: 0&#xa;    $SYS/broker/load/publish/received/1min: 0.21&#xa;    $SYS/broker/shared_subscriptions/count: 0&#xa;    $SYS/broker/load/publish/sent/5min: 18.30&#xa;    $SYS/broker/load/connections/5min: 1.14&#xa;    $SYS/broker/bytes/sent: 5641&#xa;    $SYS/broker/load/messages/sent/15min: 7.66&#xa;    $SYS/broker/load/connections/1min: 2.64&#xa;    $SYS/broker/load/publish/sent/15min: 6.98&#xa;    $SYS/broker/load/messages/sent/5min: 20.07&#xa;    $SYS/broker/bytes/received: 240&#xa;    $SYS/broker/load/sockets/5min: 1.13&#xa;    $SYS/broker/clients/active: 0&#xa;    $SYS/broker/load/messages/sent/1min: 45.27&#xa;    $SYS/broker/clients/connected: 0&#xa;    $SYS/broker/load/bytes/sent/1min: 1611.37&#xa;    $SYS/broker/load/publish/received/15min: 0.07&#xa;    $SYS/broker/load/publish/dropped/5min: 0.00"><table key="Topics and their most recent payloads">
+<elem key="$SYS/broker/load/messages/received/5min">1.94</elem>
+<elem key="$SYS/broker/clients/maximum">2</elem>
 <elem key="$SYS/broker/clients/inactive">2</elem>
-<elem key="$SYS/broker/bytes/sent">7479</elem>
-<elem key="$SYS/broker/clients/connected">1</elem>
-<elem key="$SYS/broker/load/publish/dropped/15min">0.00</elem>
-<elem key="lab/sensor/temp">23.5</elem>
-<elem key="$SYS/broker/version">mosquitto version 2.0.23</elem>
-<elem key="$SYS/broker/load/publish/dropped/1min">0.00</elem>
-<elem key="$SYS/broker/store/messages/bytes">201</elem>
-<elem key="$SYS/broker/uptime">363 seconds</elem>
-<elem key="$SYS/broker/load/sockets/1min">2.09</elem>
-<elem key="$SYS/broker/subscriptions/count">6</elem>
-<elem key="$SYS/broker/store/messages/count">52</elem>
-<elem key="$SYS/broker/load/connections/5min">1.08</elem>
-<elem key="$SYS/broker/clients/disconnected">2</elem>
-<elem key="$SYS/broker/shared_subscriptions/count">0</elem>
-<elem key="$SYS/broker/load/publish/dropped/5min">0.00</elem>
-<elem key="$SYS/broker/load/messages/sent/15min">10.43</elem>
-<elem key="$SYS/broker/load/bytes/sent/1min">2556.88</elem>
-<elem key="$SYS/broker/publish/messages/sent">185</elem>
-<elem key="$SYS/broker/publish/messages/dropped">0</elem>
-<elem key="$SYS/broker/messages/sent">196</elem>
-<elem key="$SYS/broker/load/bytes/received/1min">78.45</elem>
 <elem key="$SYS/broker/messages/stored">52</elem>
-<elem key="$SYS/broker/clients/expired">0</elem>
-<elem key="$SYS/broker/bytes/received">260</elem>
-<elem key="$SYS/broker/publish/bytes/sent">703</elem>
-<elem key="$SYS/broker/load/publish/received/15min">0.07</elem>
-<elem key="$SYS/broker/load/sockets/15min">0.61</elem>
-<elem key="$SYS/broker/load/messages/received/15min">0.81</elem>
-<elem key="$SYS/broker/load/messages/received/1min">3.61</elem>
-<elem key="$SYS/broker/publish/bytes/received">1</elem>
-<elem key="$SYS/broker/load/publish/sent/1min">64.84</elem>
-<elem key="$SYS/broker/messages/received">14</elem>
-<elem key="$SYS/broker/load/sockets/5min">1.30</elem>
-<elem key="$SYS/broker/load/publish/sent/5min">24.72</elem>
-<elem key="$SYS/broker/load/bytes/received/15min">15.15</elem>
-<elem key="$SYS/broker/load/messages/sent/5min">26.32</elem>
-<elem key="$SYS/broker/load/connections/15min">0.46</elem>
-<elem key="$SYS/broker/clients/total">3</elem>
-<elem key="$SYS/broker/load/messages/received/5min">1.86</elem>
+<elem key="$SYS/broker/subscriptions/count">4</elem>
+<elem key="$SYS/broker/load/messages/received/1min">4.40</elem>
+<elem key="$SYS/broker/clients/total">2</elem>
+<elem key="$SYS/broker/load/connections/15min">0.44</elem>
+<elem key="$SYS/broker/load/bytes/sent/15min">271.75</elem>
+<elem key="$SYS/broker/load/bytes/received/1min">76.33</elem>
+<elem key="$SYS/broker/publish/messages/sent">141</elem>
+<elem key="$SYS/broker/messages/sent">153</elem>
+<elem key="$SYS/broker/load/bytes/sent/5min">712.62</elem>
+<elem key="$SYS/broker/load/publish/received/5min">0.20</elem>
+<elem key="$SYS/broker/load/bytes/received/5min">33.81</elem>
+<elem key="$SYS/broker/load/publish/dropped/15min">0.00</elem>
+<elem key="$SYS/broker/load/publish/dropped/1min">0.00</elem>
+<elem key="lab/sensor/temp">23.5</elem>
+<elem key="$SYS/broker/load/publish/sent/1min">41.31</elem>
+<elem key="$SYS/broker/version">mosquitto version 2.0.23</elem>
+<elem key="$SYS/broker/uptime">6930 seconds</elem>
+<elem key="$SYS/broker/store/messages/count">52</elem>
+<elem key="$SYS/broker/store/messages/bytes">201</elem>
+<elem key="$SYS/broker/clients/disconnected">2</elem>
+<elem key="$SYS/broker/load/sockets/15min">0.46</elem>
+<elem key="$SYS/broker/publish/bytes/received">2</elem>
 <elem key="$SYS/broker/retained messages/count">52</elem>
-<elem key="$SYS/broker/load/publish/sent/15min">9.74</elem>
-<elem key="$SYS/broker/load/messages/sent/1min">68.20</elem>
+<elem key="$SYS/broker/load/bytes/received/15min">12.98</elem>
+<elem key="$SYS/broker/messages/received">14</elem>
+<elem key="$SYS/broker/publish/messages/dropped">0</elem>
+<elem key="$SYS/broker/publish/bytes/sent">519</elem>
+<elem key="$SYS/broker/publish/messages/received">2</elem>
+<elem key="$SYS/broker/load/messages/received/15min">0.75</elem>
+<elem key="$SYS/broker/load/sockets/1min">2.54</elem>
+<elem key="$SYS/broker/clients/expired">0</elem>
+<elem key="$SYS/broker/load/publish/received/1min">0.21</elem>
+<elem key="$SYS/broker/shared_subscriptions/count">0</elem>
+<elem key="$SYS/broker/load/publish/sent/5min">18.30</elem>
+<elem key="$SYS/broker/load/connections/5min">1.14</elem>
+<elem key="$SYS/broker/bytes/sent">5641</elem>
+<elem key="$SYS/broker/load/messages/sent/15min">7.66</elem>
+<elem key="$SYS/broker/load/connections/1min">2.64</elem>
+<elem key="$SYS/broker/load/publish/sent/15min">6.98</elem>
+<elem key="$SYS/broker/load/messages/sent/5min">20.07</elem>
+<elem key="$SYS/broker/bytes/received">240</elem>
+<elem key="$SYS/broker/load/sockets/5min">1.13</elem>
+<elem key="$SYS/broker/clients/active">0</elem>
+<elem key="$SYS/broker/load/messages/sent/1min">45.27</elem>
+<elem key="$SYS/broker/clients/connected">0</elem>
+<elem key="$SYS/broker/load/bytes/sent/1min">1611.37</elem>
+<elem key="$SYS/broker/load/publish/received/15min">0.07</elem>
+<elem key="$SYS/broker/load/publish/dropped/5min">0.00</elem>
 </table>
 </script></port>
 <port protocol="tcp" portid="6379"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="redis" method="table" conf="3"/></port>
@@ -148,9 +148,9 @@
 <osmatch name="Linux 5.0 - 5.14" accuracy="98" line="72205">
 <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="98"><cpe>cpe:/o:linux:linux_kernel:5</cpe></osclass>
 </osmatch>
-<osmatch name="MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)" accuracy="97" line="92909">
-<osclass type="router" vendor="MikroTik" osfamily="RouterOS" osgen="7.X" accuracy="97"><cpe>cpe:/o:mikrotik:routeros:7</cpe></osclass>
-<osclass type="router" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="97"><cpe>cpe:/o:linux:linux_kernel:5.6.3</cpe></osclass>
+<osmatch name="MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)" accuracy="98" line="92909">
+<osclass type="router" vendor="MikroTik" osfamily="RouterOS" osgen="7.X" accuracy="98"><cpe>cpe:/o:mikrotik:routeros:7</cpe></osclass>
+<osclass type="router" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="98"><cpe>cpe:/o:linux:linux_kernel:5.6.3</cpe></osclass>
 </osmatch>
 <osmatch name="OpenWrt 21.02 (Linux 5.4)" accuracy="95" line="73083">
 <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="95"><cpe>cpe:/o:linux:linux_kernel:5.4</cpe></osclass>
@@ -170,27 +170,27 @@
 <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:5</cpe></osclass>
 <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="6.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:6</cpe></osclass>
 </osmatch>
-<osmatch name="OpenWrt 22.03 (Linux 5.10)" accuracy="94" line="73138">
-<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:5.10</cpe></osclass>
-</osmatch>
 <osmatch name="Linux 6.0" accuracy="94" line="73210">
 <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="6.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:6.0</cpe></osclass>
 </osmatch>
-<osmatch name="Linux 6.18" accuracy="93" line="73499">
-<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="6.X" accuracy="93"><cpe>cpe:/o:linux:linux_kernel:6.18</cpe></osclass>
+<osmatch name="OpenWrt 22.03 (Linux 5.10)" accuracy="94" line="73138">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:5.10</cpe></osclass>
 </osmatch>
-<osfingerprint fingerprint="OS:SCAN(V=7.991%E=4%D=11/25%OT=21%CT=8888%CU=9999%PV=Y%DS=1%DC=D%G=Y%M=0050&#xa;OS:56%TM=6B070589%P=x86_64-pc-linux-gnu)SEQ(SP=101%GCD=1%ISR=10F%TI=Z%CI=Z%&#xa;OS:TS=A)SEQ(SP=102%GCD=1%ISR=10E%TI=Z%CI=Z%TS=A)SEQ(SP=105%GCD=1%ISR=108%TI&#xa;OS:=Z%CI=Z%TS=A)SEQ(SP=107%GCD=1%ISR=109%TI=Z%CI=Z%TS=A)SEQ(SP=FF%GCD=1%ISR&#xa;OS:=108%TI=Z%CI=Z%II=I%TS=A)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11N&#xa;OS:W7%O4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE88&#xa;OS:%W4=FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW7%CC=Y%Q=)T&#xa;OS:1(R=Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0&#xa;OS:%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=&#xa;OS:B1C2A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=N)U1&#xa;OS:(R=Y%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(&#xa;OS:R=Y%DFI=N%T=40%CD=S)&#xa;"/>
+<osmatch name="Linux 6.18" accuracy="94" line="73499">
+<osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="6.X" accuracy="94"><cpe>cpe:/o:linux:linux_kernel:6.18</cpe></osclass>
+</osmatch>
+<osfingerprint fingerprint="OS:SCAN(V=7.991%E=4%D=12/17%OT=21%CT=8888%CU=9999%PV=Y%DS=1%DC=D%G=Y%M=0050&#xa;OS:56%TM=6B22DBD7%P=x86_64-pc-linux-gnu)SEQ(SP=103%GCD=1%ISR=109%TI=Z%CI=Z%&#xa;OS:TS=A)SEQ(SP=103%GCD=1%ISR=10D%TI=Z%CI=Z%TS=A)SEQ(SP=104%GCD=1%ISR=10A%TI&#xa;OS:=Z%CI=Z%TS=A)SEQ(SP=106%GCD=1%ISR=10C%TI=Z%CI=Z%TS=A)SEQ(SP=107%GCD=1%IS&#xa;OS:R=10B%TI=Z%CI=Z%TS=A)OPS(O1=M5B4ST11NW7%O2=M5B4ST11NW7%O3=M5B4NNT11NW7%O&#xa;OS:4=M5B4ST11NW7%O5=M5B4ST11NW7%O6=M5B4ST11)WIN(W1=FE88%W2=FE88%W3=FE88%W4=&#xa;OS:FE88%W5=FE88%W6=FE88)ECN(R=Y%DF=Y%T=40%W=FAF0%O=M5B4NNSNW7%CC=Y%Q=)T1(R=&#xa;OS:Y%DF=Y%T=40%S=O%A=S+%F=AS%RD=0%Q=)T2(R=N)T3(R=N)T4(R=Y%DF=Y%T=40%W=0%S=A&#xa;OS:%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T5(R=Y%DF=Y%T=40%W=0%S=Z%A=S+%F=AR%O=%RD=B1C2&#xa;OS:A1A3%Q=)T6(R=Y%DF=Y%T=40%W=0%S=A%A=Z%F=R%O=%RD=B1C2A1A3%Q=)T7(R=N)U1(R=Y&#xa;OS:%DF=N%T=40%IPL=164%UN=0%RIPL=G%RID=G%RIPCK=G%RUCK=G%RUD=G)IE(R=N)IE(R=Y%&#xa;OS:DFI=N%T=40%CD=S)&#xa;"/>
 </os>
-<uptime seconds="2762245" lastboot="Sat Oct 24 12:40:36 2026"/>
+<uptime seconds="3812248" lastboot="Mon Nov  2 22:46:07 2026"/>
 <distance value="1"/>
-<tcpsequence index="258" difficulty="Good luck!" values="85F3F75A,14159B16,C633EB69,52F764C2,13BB3E9C,3F4F6AB6"/>
+<tcpsequence index="262" difficulty="Good luck!" values="2A358DC2,D6024CEF,90B70274,49A5314,FF0FE605,A27CFFCD"/>
 <ipidsequence class="All zeros" values="0,0,0,0,0,0"/>
-<tcptssequence class="1000HZ" values="A4A458F6,A4A4595B,A4A459BF,A4A45A23,A4A45A88,A4A45AEC"/>
+<tcptssequence class="1000HZ" values="E33A2B78,E33A2BDD,E33A2C41,E33A2CA5,E33A2D09,E33A2D6D"/>
 <trace>
-<hop ttl="1" ipaddr="192.168.56.20" rtt="0.63"/>
+<hop ttl="1" ipaddr="192.168.56.20" rtt="0.59"/>
 </trace>
-<times srtt="626" rttvar="110" to="100000"/>
+<times srtt="586" rttvar="184" to="100000"/>
 </host>
-<runstats><finished time="1795622281" timestr="Wed Nov 25 10:58:01 2026" summary="Nmap done at Wed Nov 25 10:58:01 2026; 1 IP address (1 host up) scanned in 36.27 seconds" elapsed="36.27" exit="success"/><hosts up="1" down="0" total="1"/>
+<runstats><finished time="1797446615" timestr="Thu Dec 17 01:43:35 2026" summary="Nmap done at Thu Dec 17 01:43:35 2026; 1 IP address (1 host up) scanned in 32.86 seconds" elapsed="32.86" exit="success"/><hosts up="1" down="0" total="1"/>
 </runstats>
 </nmaprun>

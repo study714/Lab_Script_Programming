@@ -1,10 +1,10 @@
-# Nmap 7.991 scan initiated Wed Nov 25 10:53:34 2026 as: /usr/lib/nmap/nmap -n -sn -PE --disable-arp-ping --reason -oA scans/tn1/t1-sn-icmp-on 192.168.56.0/24
+# Nmap 7.991 scan initiated Thu Dec 17 01:24:06 2026 as: /usr/lib/nmap/nmap -n -sn -PE --disable-arp-ping --reason -oA scans/tn1/t1-sn-icmp-on 192.168.56.0/24
 Nmap scan report for 192.168.56.1
 Host is up, received echo-reply ttl 64 (0.00023s latency).
 MAC Address: 00:50:56:C0:00:01 (VMware)
 Nmap scan report for 192.168.56.20
-Host is up, received echo-reply ttl 64 (0.00017s latency).
+Host is up, received echo-reply ttl 64 (0.00011s latency).
 MAC Address: 00:50:56:3A:56:20 (VMware)
 Nmap scan report for 192.168.56.10
 Host is up, received localhost-response.
-# Nmap done at Wed Nov 25 10:53:39 2026 -- 256 IP addresses (3 hosts up) scanned in 4.79 seconds
+# Nmap done at Thu Dec 17 01:24:11 2026 -- 256 IP addresses (3 hosts up) scanned in 4.75 seconds

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
 <?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
-<!-- Nmap 7.991 scan initiated Wed Nov 25 10:53:11 2026 as: /usr/lib/nmap/nmap -n -sn -&#45;reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24 -->
-<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sn -&#45;reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24" start="1795621991" startstr="Wed Nov 25 10:53:11 2026" version="7.991" xmloutputversion="1.05">
+<!-- Nmap 7.991 scan initiated Thu Dec 17 00:33:45 2026 as: /usr/lib/nmap/nmap -n -sn -&#45;reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -n -sn -&#45;reason -oA scans/tn1/t1-sn-arp-off 192.168.56.0/24" start="1797442425" startstr="Thu Dec 17 00:33:45 2026" version="7.991" xmloutputversion="1.05">
 <verbose level="0"/>
 <debugging level="0"/>
 <host><status state="up" reason="arp-response" reason_ttl="0"/>
@@ -10,20 +10,20 @@
 <address addr="00:50:56:C0:00:01" addrtype="mac" vendor="VMware"/>
 <hostnames>
 </hostnames>
-<times srtt="154" rttvar="5000" to="100000"/>
+<times srtt="93" rttvar="5000" to="100000"/>
 </host>
 <host><status state="up" reason="arp-response" reason_ttl="0"/>
 <address addr="192.168.56.20" addrtype="ipv4"/>
 <address addr="00:50:56:3A:56:20" addrtype="mac" vendor="VMware"/>
 <hostnames>
 </hostnames>
-<times srtt="555" rttvar="1651" to="100000"/>
+<times srtt="298" rttvar="1259" to="100000"/>
 </host>
 <host><status state="up" reason="localhost-response" reason_ttl="0"/>
 <address addr="192.168.56.10" addrtype="ipv4"/>
 <hostnames>
 </hostnames>
 </host>
-<runstats><finished time="1795621993" timestr="Wed Nov 25 10:53:13 2026" summary="Nmap done at Wed Nov 25 10:53:13 2026; 256 IP addresses (3 hosts up) scanned in 1.91 seconds" elapsed="1.91" exit="success"/><hosts up="3" down="253" total="256"/>
+<runstats><finished time="1797442427" timestr="Thu Dec 17 00:33:47 2026" summary="Nmap done at Thu Dec 17 00:33:47 2026; 256 IP addresses (3 hosts up) scanned in 1.91 seconds" elapsed="1.91" exit="success"/><hosts up="3" down="253" total="256"/>
 </runstats>
 </nmaprun>

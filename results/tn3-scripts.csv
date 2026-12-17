@@ -1,95 +1,96 @@
 scan,proto,port,script_id,output_first_line
-t3-default,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
 t3-default,tcp,21,ftp-syst,STAT: 
+t3-default,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
 t3-default,tcp,22,ssh-hostkey,256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
-t3-default,tcp,80,http-methods,Potentially risky methods: TRACE
-t3-default,tcp,80,http-server-header,Apache/2.4.49 (Unix)
 t3-default,tcp,80,http-title,Lab Nmap
-t3-default,tcp,443,http-server-header,nginx/1.27.5
-t3-default,tcp,443,ssl-cert,Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
-t3-default,tcp,443,http-title,Welcome to nginx!
+t3-default,tcp,80,http-server-header,Apache/2.4.49 (Unix)
+t3-default,tcp,80,http-methods,Potentially risky methods: TRACE
 t3-default,tcp,443,tls-alpn,http/1.1
+t3-default,tcp,443,http-title,Welcome to nginx!
+t3-default,tcp,443,ssl-cert,Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
 t3-default,tcp,443,ssl-date,TLS randomness does not represent time
+t3-default,tcp,443,http-server-header,nginx/1.27.5
 t3-default,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
-t3-default,udp,161,snmp-info,enterprise: net-snmp
 t3-default,udp,161,snmp-netstat,TCP  0.0.0.0:21           0.0.0.0:0
-t3-default,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
-t3-default,udp,161,snmp-interfaces,lo
 t3-default,udp,161,snmp-win32-software,adduser_3.137ubuntu1_all; 2026-10-17T19:55:11
 t3-default,udp,161,snmp-processes,1: 
-t3-safe,tcp,21,banner,220 (vsFTPd 3.0.3)
-t3-safe,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
-t3-safe,tcp,21,ftp-syst,STAT: 
-t3-safe,tcp,21,vulners,vsftpd 3.0.3: 
-t3-safe,tcp,22,vulners,cpe:/a:openbsd:openssh:9.6p1: 
-t3-safe,tcp,22,ssh2-enum-algos,kex_algorithms: (12)
-t3-safe,tcp,22,banner,SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
-t3-safe,tcp,22,ssh-hostkey,256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
-t3-safe,tcp,80,http-referer-checker,Couldn't find any cross-domain scripts.
-t3-safe,tcp,80,http-trace,TRACE is enabled
-t3-safe,tcp,80,http-title,Lab Nmap
-t3-safe,tcp,80,http-comments-displayer,Couldn't find any comments.
-t3-safe,tcp,80,http-useragent-tester,Status for browser useragent: 200
-t3-safe,tcp,80,http-date,"Wed, 25 Nov 2026 16:01:29 GMT; -1s from local time."
-t3-safe,tcp,80,http-fetch,Please enter the complete path of the directory to save data in.
-t3-safe,tcp,80,http-xssed,No previously reported XSS vuln.
-t3-safe,tcp,80,http-headers,"Date: Wed, 25 Nov 2026 16:01:29 GMT"
-t3-safe,tcp,80,http-mobileversion-checker,No mobile version detected.
-t3-safe,tcp,80,http-server-header,Apache/2.4.49 (Unix)
-t3-safe,tcp,80,vulners,cpe:/a:apache:http_server:2.4.49: 
-t3-safe,tcp,80,http-security-headers,
-t3-safe,tcp,80,http-methods,Potentially risky methods: TRACE
-t3-safe,tcp,443,tls-alpn,http/1.1
-t3-safe,tcp,443,http-headers,Server: nginx/1.27.5
-t3-safe,tcp,443,http-title,Welcome to nginx!
-t3-safe,tcp,443,ssl-cert,Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
-t3-safe,tcp,443,http-mobileversion-checker,No mobile version detected.
-t3-safe,tcp,443,http-xssed,No previously reported XSS vuln.
-t3-safe,tcp,443,http-useragent-tester,Status for browser useragent: 200
-t3-safe,tcp,443,http-server-header,nginx/1.27.5
-t3-safe,tcp,443,ssl-date,TLS randomness does not represent time
-t3-safe,tcp,443,http-referer-checker,Couldn't find any cross-domain scripts.
-t3-safe,tcp,443,http-fetch,Please enter the complete path of the directory to save data in.
-t3-safe,tcp,443,http-vuln-cve2011-3192,VULNERABLE:
-t3-safe,tcp,443,http-date,"Wed, 25 Nov 2026 16:01:28 GMT; -1s from local time."
-t3-safe,tcp,443,http-security-headers,Strict_Transport_Security: 
-t3-safe,tcp,443,http-comments-displayer,Couldn't find any comments.
-t3-safe,tcp,443,vulners,cpe:/a:igor_sysoev:nginx:1.27.5: 
-t3-safe,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
-t3-safe,udp,161,snmp-info,enterprise: net-snmp
-t3-safe,udp,161,snmp-processes,1: 
-t3-safe,udp,161,snmp-netstat,TCP  0.0.0.0:21           0.0.0.0:0
-t3-safe,udp,161,snmp-interfaces,lo
-t3-safe,udp,161,snmp-win32-software,adduser_3.137ubuntu1_all; 2026-10-17T19:55:11
-t3-safe,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
-t3-vuln,tcp,21,vulners,vsftpd 3.0.3: 
-t3-vuln,tcp,22,vulners,cpe:/a:openbsd:openssh:9.6p1: 
-t3-vuln,tcp,80,vulners,cpe:/a:apache:http_server:2.4.49: 
-t3-vuln,tcp,80,http-enum,/files/: Potentially interesting folder w/ directory listing
-t3-vuln,tcp,80,http-server-header,Apache/2.4.49 (Unix)
-t3-vuln,tcp,80,http-trace,TRACE is enabled
-t3-vuln,tcp,80,http-csrf,Couldn't find any CSRF vulnerabilities.
-t3-vuln,tcp,80,http-dombased-xss,Couldn't find any DOM based XSS.
-t3-vuln,tcp,80,http-stored-xss,Couldn't find any stored XSS vulnerabilities.
-t3-vuln,tcp,443,http-dombased-xss,Couldn't find any DOM based XSS.
-t3-vuln,tcp,443,http-vuln-cve2011-3192,VULNERABLE:
-t3-vuln,tcp,443,http-server-header,nginx/1.27.5
-t3-vuln,tcp,443,http-csrf,Couldn't find any CSRF vulnerabilities.
-t3-vuln,tcp,443,http-stored-xss,Couldn't find any stored XSS vulnerabilities.
-t3-vuln,tcp,443,vulners,cpe:/a:igor_sysoev:nginx:1.27.5: 
-t3-vuln,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
-t3-vuln,udp,161,snmp-info,enterprise: net-snmp
-t3-dichvu,tcp,21,vulners,vsftpd 3.0.3: 
+t3-default,udp,161,snmp-interfaces,lo
+t3-default,udp,161,snmp-info,enterprise: net-snmp
+t3-default,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
 t3-dichvu,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
+t3-dichvu,tcp,21,vulners,vsftpd 3.0.3: 
 t3-dichvu,tcp,22,vulners,cpe:/a:openbsd:openssh:9.6p1: 
 t3-dichvu,tcp,22,ssh-auth-methods,Supported authentication methods: 
 t3-dichvu,tcp,22,ssh2-enum-algos,kex_algorithms: (12)
 t3-dichvu,tcp,80,http-server-header,Apache/2.4.49 (Unix)
-t3-dichvu,tcp,80,http-enum,/files/: Potentially interesting folder w/ directory listing
 t3-dichvu,tcp,80,vulners,cpe:/a:apache:http_server:2.4.49: 
+t3-dichvu,tcp,80,http-enum,/files/: Potentially interesting folder w/ directory listing
 t3-dichvu,tcp,443,ssl-enum-ciphers,TLSv1.0: 
 t3-dichvu,tcp,443,vulners,cpe:/a:igor_sysoev:nginx:1.27.5: 
 t3-dichvu,tcp,443,http-server-header,nginx/1.27.5
 t3-dichvu,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
-t3-dichvu,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
 t3-dichvu,udp,161,snmp-info,enterprise: net-snmp
+t3-dichvu,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
+t3-mqtt-anon,tcp,1883,mqtt-anon,anonymous_allowed: true
+t3-safe,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
+t3-safe,tcp,21,ftp-syst,STAT: 
+t3-safe,tcp,21,banner,220 (vsFTPd 3.0.3)
+t3-safe,tcp,21,vulners,vsftpd 3.0.3: 
+t3-safe,tcp,22,ssh-hostkey,256 a3:51:e3:4c:0e:e7:5b:ec:99:51:d7:d3:81:48:d9:80 (ECDSA)
+t3-safe,tcp,22,ssh2-enum-algos,kex_algorithms: (12)
+t3-safe,tcp,22,banner,SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+t3-safe,tcp,22,vulners,cpe:/a:openbsd:openssh:9.6p1: 
+t3-safe,tcp,80,http-useragent-tester,Status for browser useragent: 200
+t3-safe,tcp,80,http-headers,"Date: Wed, 16 Dec 2026 18:58:38 GMT"
+t3-safe,tcp,80,http-fetch,Please enter the complete path of the directory to save data in.
+t3-safe,tcp,80,http-comments-displayer,Couldn't find any comments.
+t3-safe,tcp,80,http-referer-checker,Couldn't find any cross-domain scripts.
+t3-safe,tcp,80,http-xssed,No previously reported XSS vuln.
+t3-safe,tcp,80,http-server-header,Apache/2.4.49 (Unix)
+t3-safe,tcp,80,vulners,cpe:/a:apache:http_server:2.4.49: 
+t3-safe,tcp,80,http-mobileversion-checker,No mobile version detected.
+t3-safe,tcp,80,http-trace,TRACE is enabled
+t3-safe,tcp,80,http-title,Lab Nmap
+t3-safe,tcp,80,http-methods,Potentially risky methods: TRACE
+t3-safe,tcp,80,http-date,"Wed, 16 Dec 2026 18:58:36 GMT; +59m59s from local time."
+t3-safe,tcp,80,http-security-headers,
+t3-safe,tcp,443,http-fetch,Please enter the complete path of the directory to save data in.
+t3-safe,tcp,443,tls-alpn,http/1.1
+t3-safe,tcp,443,http-mobileversion-checker,No mobile version detected.
+t3-safe,tcp,443,ssl-cert,Subject: commonName=ubuntu-target.lab/organizationName=Lab Nmap
+t3-safe,tcp,443,http-security-headers,Strict_Transport_Security: 
+t3-safe,tcp,443,http-date,"Wed, 16 Dec 2026 18:58:37 GMT; +59m59s from local time."
+t3-safe,tcp,443,http-xssed,No previously reported XSS vuln.
+t3-safe,tcp,443,http-vuln-cve2011-3192,VULNERABLE:
+t3-safe,tcp,443,http-server-header,nginx/1.27.5
+t3-safe,tcp,443,http-headers,Server: nginx/1.27.5
+t3-safe,tcp,443,http-referer-checker,Couldn't find any cross-domain scripts.
+t3-safe,tcp,443,http-useragent-tester,Status for browser useragent: 200
+t3-safe,tcp,443,http-title,Welcome to nginx!
+t3-safe,tcp,443,http-comments-displayer,Couldn't find any comments.
+t3-safe,tcp,443,ssl-date,TLS randomness does not represent time
+t3-safe,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
+t3-safe,udp,161,snmp-netstat,TCP  0.0.0.0:21           0.0.0.0:0
+t3-safe,udp,161,snmp-win32-software,adduser_3.137ubuntu1_all; 2026-10-17T19:55:11
+t3-safe,udp,161,snmp-info,enterprise: net-snmp
+t3-safe,udp,161,snmp-sysdescr,Linux ubuntu-target 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64
+t3-safe,udp,161,snmp-interfaces,lo
+t3-safe,udp,161,snmp-processes,1: 
+t3-trace,tcp,21,ftp-anon,Anonymous FTP login allowed (FTP code 230)
+t3-vuln,tcp,21,vulners,vsftpd 3.0.3: 
+t3-vuln,tcp,22,vulners,cpe:/a:openbsd:openssh:9.6p1: 
+t3-vuln,tcp,80,http-stored-xss,Couldn't find any stored XSS vulnerabilities.
+t3-vuln,tcp,80,http-csrf,Couldn't find any CSRF vulnerabilities.
+t3-vuln,tcp,80,vulners,cpe:/a:apache:http_server:2.4.49: 
+t3-vuln,tcp,80,http-server-header,Apache/2.4.49 (Unix)
+t3-vuln,tcp,80,http-dombased-xss,Couldn't find any DOM based XSS.
+t3-vuln,tcp,80,http-enum,/files/: Potentially interesting folder w/ directory listing
+t3-vuln,tcp,80,http-trace,TRACE is enabled
+t3-vuln,tcp,443,http-server-header,nginx/1.27.5
+t3-vuln,tcp,443,http-vuln-cve2011-3192,VULNERABLE:
+t3-vuln,tcp,443,vulners,cpe:/a:igor_sysoev:nginx:1.27.5: 
+t3-vuln,tcp,443,http-csrf,Couldn't find any CSRF vulnerabilities.
+t3-vuln,tcp,443,http-dombased-xss,Couldn't find any DOM based XSS.
+t3-vuln,tcp,443,http-stored-xss,Couldn't find any stored XSS vulnerabilities.
+t3-vuln,tcp,1883,mqtt-subscribe,Topics and their most recent payloads: 
+t3-vuln,udp,161,snmp-info,enterprise: net-snmp

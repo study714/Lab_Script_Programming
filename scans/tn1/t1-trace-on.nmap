@@ -1,16 +1,16 @@
-# Nmap 7.991 scan initiated Wed Nov 25 10:53:49 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21,8888 --packet-trace --reason -oA scans/tn1/t1-trace-on 192.168.56.20
-SENT (0.0533s) ARP who-has 192.168.56.20 tell 192.168.56.10
-RCVD (0.0541s) ARP reply 192.168.56.20 is-at 00:50:56:3A:56:20
-SENT (0.1452s) TCP [192.168.56.10:37366 > 192.168.56.20:21 S seq=2637126549 <mss 1460,wscale 5>] IP [ttl=49 id=45548 iplen=44 ]
-SENT (0.1453s) TCP [192.168.56.10:37366 > 192.168.56.20:8888 S seq=2637126549 <mss 1460,wscale 5>] IP [ttl=55 id=4381 iplen=44 ]
-RCVD (0.1457s) TCP [192.168.56.20:21 > 192.168.56.10:37366 SA seq=2007878785 ack=2637126550 <mss 1460,wscale 5>] IP [ttl=64 id=0 iplen=44 ]
-SENT (1.2470s) TCP [192.168.56.10:37368 > 192.168.56.20:8888 S seq=2636995479 <mss 1460,wscale 5>] IP [ttl=49 id=29993 iplen=44 ]
+# Nmap 7.991 scan initiated Thu Dec 17 01:24:21 2026 as: /usr/lib/nmap/nmap -n -sS -Pn -p 21,8888 --packet-trace --reason -oA scans/tn1/t1-trace-on 192.168.56.20
+SENT (0.0447s) ARP who-has 192.168.56.20 tell 192.168.56.10
+RCVD (0.0452s) ARP reply 192.168.56.20 is-at 00:50:56:3A:56:20
+SENT (0.1252s) TCP [192.168.56.10:61277 > 192.168.56.20:8888 S seq=600876906 <mss 1460,wscale 5>] IP [ttl=53 id=1310 iplen=44 ]
+SENT (0.1252s) TCP [192.168.56.10:61277 > 192.168.56.20:21 S seq=600876906 <mss 1460,wscale 5>] IP [ttl=49 id=34091 iplen=44 ]
+RCVD (0.1258s) TCP [192.168.56.20:21 > 192.168.56.10:61277 SA seq=2193671075 ack=600876907 <mss 1460,wscale 5>] IP [ttl=64 id=0 iplen=44 ]
+SENT (1.2268s) TCP [192.168.56.10:61279 > 192.168.56.20:8888 S seq=601007976 <mss 1460,wscale 5>] IP [ttl=55 id=50821 iplen=44 ]
 Nmap scan report for 192.168.56.20
-Host is up, received arp-response (0.00077s latency).
+Host is up, received arp-response (0.00051s latency).
 
 PORT     STATE    SERVICE        REASON
 21/tcp   open     ftp            syn-ack ttl 64
 8888/tcp filtered sun-answerbook no-response
 MAC Address: 00:50:56:3A:56:20 (VMware)
 
-# Nmap done at Wed Nov 25 10:53:50 2026 -- 1 IP address (1 host up) scanned in 1.38 seconds
+# Nmap done at Thu Dec 17 01:24:22 2026 -- 1 IP address (1 host up) scanned in 1.36 seconds

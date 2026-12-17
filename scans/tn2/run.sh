@@ -12,7 +12,7 @@ cd "$(dirname "$0")/../.."
 
 run() { local name=$1; shift
   echo ">>> nmap $* ($name)"
-  nmap -n "$@" --reason -oA "$OUT/$name" | { grep -E '^([0-9]+/(tcp|udp)|Running|OS details|Aggressive OS|No exact|Too many|Warning|Device type|OS CPE|Service Info|Nmap done)' || true; }  # || true chỉ cho grep; pipefail giữ mã lỗi của nmap
+  nmap -n "$@" --reason -oN "$OUT/$name.nmap" -oX "$OUT/$name.xml" | { grep -E '^([0-9]+/(tcp|udp)|Running|OS details|Aggressive OS|No exact|Too many|Warning|Device type|OS CPE|Service Info|Nmap done)' || true; }  # || true chỉ cho grep; pipefail giữ mã lỗi của nmap
 }
 
 case "${1:-}" in

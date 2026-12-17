@@ -15,7 +15,7 @@ cd "$(dirname "$0")/../.."
 
 run() { local name=$1; shift
   echo ">>> nmap $* ($name)"
-  nmap -n -Pn --reason "$@" -oA "$OUT/$name" "$T" > /dev/null
+  nmap -n -Pn --reason "$@" -oN "$OUT/$name.nmap" -oX "$OUT/$name.xml" "$T" > /dev/null
   grep -E '^[0-9]+/(tcp|udp)|Nmap done' "$OUT/$name.nmap" | grep -vE 'filtered +[a-z-]+ +no-response$' || true
 }
 

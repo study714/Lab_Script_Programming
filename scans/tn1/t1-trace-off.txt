@@ -1,16 +1,16 @@
-Starting Nmap 7.991 ( https://nmap.org ) at 2026-11-25 10:53 -0500
-SENT (0.0516s) ARP who-has 192.168.56.20 tell 192.168.56.10
-RCVD (0.0521s) ARP reply 192.168.56.20 is-at 00:50:56:3A:56:20
-SENT (0.1438s) TCP [192.168.56.10:56747 > 192.168.56.20:21 S seq=231719144 <mss 1460,wscale 5>] IP [ttl=37 id=27366 iplen=44 ]
-SENT (0.1438s) TCP [192.168.56.10:56747 > 192.168.56.20:8888 S seq=231719144 <mss 1460,wscale 5>] IP [ttl=46 id=29796 iplen=44 ]
-RCVD (0.1442s) TCP [192.168.56.20:21 > 192.168.56.10:56747 SA seq=2221953725 ack=231719145 <mss 1460,wscale 5>] IP [ttl=64 id=0 iplen=44 ]
-RCVD (0.1443s) TCP [192.168.56.20:8888 > 192.168.56.10:56747 RA seq=0 ack=231719145] IP [ttl=64 id=0 iplen=40 ]
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-17 00:33 +0700
+SENT (0.0384s) ARP who-has 192.168.56.20 tell 192.168.56.10
+RCVD (0.0389s) ARP reply 192.168.56.20 is-at 00:50:56:3A:56:20
+SENT (0.1146s) TCP [192.168.56.10:47794 > 192.168.56.20:8888 S seq=3414011399 <mss 1460,wscale 5>] IP [ttl=37 id=54909 iplen=44 ]
+SENT (0.1146s) TCP [192.168.56.10:47794 > 192.168.56.20:21 S seq=3414011399 <mss 1460,wscale 5>] IP [ttl=37 id=3787 iplen=44 ]
+RCVD (0.1150s) TCP [192.168.56.20:8888 > 192.168.56.10:47794 RA seq=0 ack=3414011400] IP [ttl=64 id=0 iplen=40 ]
+RCVD (0.1150s) TCP [192.168.56.20:21 > 192.168.56.10:47794 SA seq=3035735848 ack=3414011400 <mss 1460,wscale 5>] IP [ttl=64 id=0 iplen=44 ]
 Nmap scan report for 192.168.56.20
-Host is up, received arp-response (0.00053s latency).
+Host is up, received arp-response (0.00045s latency).
 
 PORT     STATE  SERVICE        REASON
 21/tcp   open   ftp            syn-ack ttl 64
 8888/tcp closed sun-answerbook reset ttl 64
 MAC Address: 00:50:56:3A:56:20 (VMware)
 
-Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
+Nmap done: 1 IP address (1 host up) scanned in 0.15 seconds

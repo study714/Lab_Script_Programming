@@ -13,6 +13,6 @@ W5 mqtt-anon (tự viết): anonymous_allowed,có,không
 W5 mqtt-subscribe: đọc được lab/sensor/temp,có,không
 W6 trạng thái 6379/tcp,filtered,filtered
 W7 -sV thấy community public,có,không
-vulners: số dòng CVE (mọi cổng),215,188
-vulners: số CVE khác nhau (mọi cổng),164,132
-Thời gian quét (s),29.85,26.84
+vulners: số dòng CVE (mọi cổng),232,209
+vulners: số CVE khác nhau (mọi cổng),180,152
+Thời gian quét (s),28.44,25.46
